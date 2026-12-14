@@ -1,0 +1,162 @@
+"use client";
+
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { localeNames, locales, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/en";
+import { loginUrl, signupUrl } from "@/lib/config";
+import { ButtonLink, cx, Logo } from "./ui/primitives";
+
+type Props = { lang: Locale; nav: Dictionary["nav"]; common: Dictionary["common"] };
+
+export function ThemeToggle({ common }: { common: Dictionary["common"] }) {
+  const toggle = () => {
+    const root = document.documentElement;
+    const dark = !root.classList.contains("dark");
+    root.classList.toggle("dark", dark);
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch {}
+  };
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      className="grid size-10 place-items-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-foreground"
+    >
+      <Sun className="hidden size-[18px] dark:block" aria-hidden />
+      <Moon className="size-[18px] dark:hidden" aria-hidden />
+      <span className="sr-only dark:hidden">{common.themeDark}</span>
+      <span className="sr-only hidden dark:inline">{common.themeLight}</span>
+    </button>
+  );
+}
+
+function rememberLocale(l: Locale) {
+  document.cookie = `NEXT_LOCALE=${l}; path=/; max-age=31536000; samesite=lax`;
+}
+
+export function LangSwitcher({ lang, label, className }: { lang: Locale; label: string; className?: string }) {
+  return (
+    <nav aria-label={label} className={cx("flex items-center rounded-full border border-border bg-surface p-0.5", className)}>
+      {locales.map((l) => (
+        <a
+          key={l}
+          href={`/${l}`}
+          hrefLang={l}
+          lang={l}
+          onClick={() => rememberLocale(l)}
+          data-track="language_switch"
+          data-track-location={l}
+          aria-current={l === lang ? "true" : undefined}
+          title={localeNames[l].native}
+          className={cx(
+            "rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors",
+            l === lang ? "bg-foreground text-background" : "text-muted hover:text-foreground",
+          )}
+        >
+          {localeNames[l].short}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+export function Header({ lang, nav, common }: Props) {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const links = [
+    { href: "#how", label: nav.howItWorks },
+    { href: "#features", label: nav.features },
+    { href: "#coverage", label: nav.coverage },
+    { href: "#faq", label: nav.faq },
+  ];
+
+  return (
+    <header
+      className={cx(
+        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        scrolled || open ? "border-b border-border bg-background/80 backdrop-blur-xl" : "border-b border-transparent",
+      )}
+    >
+      <div className="container-x flex h-16 items-center justify-between gap-4">
+        <a href={`/${lang}`} className="shrink-0" aria-label="CargoRain">
+          <Logo priority />
+        </a>
+
+        <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
+          {links.map((l) => (
+            <a key={l.href} href={l.href} className="rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap text-muted transition-colors hover:text-foreground">
+              {l.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-1.5">
+          <LangSwitcher lang={lang} label={common.language} className="hidden sm:flex" />
+          <ThemeToggle common={common} />
+          <a href={loginUrl} className="hidden px-3 text-sm font-semibold text-foreground hover:text-accent-strong md:inline">
+            {common.signIn}
+          </a>
+          <span className="hidden sm:block">
+            <ButtonLink href={signupUrl} data-track="start_free" data-track-location="header">
+              {common.startFree}
+            </ButtonLink>
+          </span>
+          <button
+            type="button"
+            className="grid size-10 place-items-center rounded-full hover:bg-surface-2 xl:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
+            <span className="sr-only">{open ? common.closeMenu : common.openMenu}</span>
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <div id="mobile-menu" className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background xl:hidden">
+          <nav aria-label="Mobile" className="container-x flex flex-col py-4">
+            {links.map((l, i) => (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="anim-fade-up border-b border-border py-4 text-lg font-semibold"
+                style={{ animationDelay: `${i * 40}ms` }}
+              >
+                {l.label}
+              </a>
+            ))}
+            <div className="mt-6 flex items-center justify-between">
+              <LangSwitcher lang={lang} label={common.language} />
+              <a href={loginUrl} className="text-sm font-semibold">
+                {common.signIn}
+              </a>
+            </div>
+            <ButtonLink href={signupUrl} size="lg" className="mt-6 w-full" data-track="start_free" data-track-location="mobile_menu">
+              {common.startFree}
+            </ButtonLink>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}

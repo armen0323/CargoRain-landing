@@ -1,0 +1,574 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Design tokens ---------- */
+:root {
+  --brand: #0041ff;
+  --accent: oklch(0.62 0.195 254);
+  --accent-strong: oklch(0.5 0.22 262);
+  --accent-soft: oklch(0.95 0.03 254);
+
+  --background: oklch(0.99 0.003 250);
+  --surface: #ffffff;
+  --surface-2: oklch(0.97 0.006 250);
+  --foreground: oklch(0.2 0.03 262);
+  --muted: oklch(0.47 0.025 260);
+  --border: oklch(0.91 0.01 255);
+  --border-strong: oklch(0.84 0.015 255);
+
+  --success: oklch(0.52 0.14 155);
+  --success-soft: oklch(0.95 0.04 155);
+  --warning: oklch(0.72 0.15 70);
+  --danger: oklch(0.55 0.2 25);
+  --danger-soft: oklch(0.95 0.03 25);
+  --whatsapp: #25d366;
+  --viber: #7360f2;
+
+  --shadow-color: 230 60% 20%;
+  --grid-line: oklch(0.2 0.03 262 / 0.05);
+}
+
+.dark {
+  --accent: oklch(0.68 0.18 254);
+  --accent-strong: oklch(0.78 0.13 254);
+  --accent-soft: oklch(0.3 0.08 262);
+
+  --background: oklch(0.15 0.02 265);
+  --surface: oklch(0.2 0.025 265);
+  --surface-2: oklch(0.24 0.028 265);
+  --foreground: oklch(0.97 0.005 260);
+  --muted: oklch(0.74 0.02 260);
+  --border: oklch(0.3 0.03 265);
+  --border-strong: oklch(0.38 0.035 265);
+
+  --success: oklch(0.72 0.15 155);
+  --success-soft: oklch(0.3 0.06 155);
+  --danger: oklch(0.72 0.16 25);
+  --danger-soft: oklch(0.3 0.07 25);
+
+  --shadow-color: 230 60% 2%;
+  --grid-line: oklch(0.97 0.005 260 / 0.05);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-whatsapp: var(--whatsapp);
+  --color-viber: var(--viber);
+
+  --font-sans: var(--font-inter), var(--font-armenian), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 24px;
+  --shadow-soft: 0 1px 2px hsl(var(--shadow-color) / 0.06), 0 8px 24px -6px hsl(var(--shadow-color) / 0.1);
+  --shadow-lift: 0 2px 4px hsl(var(--shadow-color) / 0.06), 0 24px 60px -12px hsl(var(--shadow-color) / 0.22);
+  --shadow-glow: 0 10px 30px -8px color-mix(in oklab, var(--brand) 60%, transparent);
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-wrap: break-word;
+  background: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "cv11", "ss01";
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--brand) 25%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* ---------- Utilities ---------- */
+@utility container-x {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--brand) 0%, var(--accent) 55%, #3aa0ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@utility card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ---------- Motion ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes slide-in-card {
+  from {
+    opacity: 0;
+    transform: translateX(28px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.92);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: var(--len, 1000);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes aurora {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) rotate(8deg) scale(1.08);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes typing {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.anim-fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.anim-slide-card {
+  animation: slide-in-card 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.anim-pop {
+  animation: pop-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.anim-draw {
+  stroke-dasharray: var(--len, 1000);
+  animation: draw 1.8s cubic-bezier(0.6, 0.1, 0.2, 1) both;
+}
+.anim-float {
+  animation: float 6s ease-in-out infinite;
+}
+.anim-ring {
+  animation: pulse-ring 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.anim-aurora {
+  animation: aurora 18s ease-in-out infinite;
+}
+.anim-marquee {
+  animation: marquee 40s linear infinite;
+}
+.anim-shimmer {
+  background: linear-gradient(90deg, transparent 0%, color-mix(in oklab, var(--surface) 70%, transparent) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2.4s linear infinite;
+}
+.caret::after {
+  content: "";
+  display: inline-block;
+  width: 1.5px;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: -0.15em;
+  background: var(--accent);
+  animation: blink 1s step-end infinite;
+}
+
+/* Scroll-reveal: elements start hidden only once JS marks the document ready */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.js [data-reveal][data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+/* Animations inside a reveal block wait until it is on screen */
+.js [data-reveal]:not([data-visible="true"]) .wait-reveal,
+.js [data-reveal]:not([data-visible="true"]).wait-reveal {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  .motion-dot {
+    display: none;
+  }
+}
+
+@keyframes rain {
+  0% {
+    transform: translateY(-12rem);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+.rain-streak {
+  animation: rain 6s linear infinite;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rain-streak {
+    display: none;
+  }
+}
+
+/* ---------- Product film ---------- */
+.anim-type {
+  animation: typing 0.55s steps(14, end) both;
+}
+.film[data-paused="true"] *,
+.film[data-paused="true"] *::before,
+.film[data-paused="true"] *::after {
+  animation-play-state: paused !important;
+}
+@keyframes cursor-1 {
+  0% { left: 78%; top: 30%; opacity: 0; }
+  8% { opacity: 1; }
+  58% { left: 24%; top: 88%; transform: scale(1); }
+  63% { transform: scale(0.8); }
+  68% { transform: scale(1); }
+  100% { left: 24%; top: 88%; opacity: 1; }
+}
+@keyframes cursor-2 {
+  0% { left: 60%; top: 60%; opacity: 0; }
+  8% { opacity: 1; }
+  25% { left: 12%; top: 13%; transform: scale(1); }
+  29% { transform: scale(0.8); }
+  33% { transform: scale(1); left: 12%; top: 13%; }
+  50% { left: 33%; top: 13%; transform: scale(1); }
+  54% { transform: scale(0.8); }
+  58% { transform: scale(1); left: 33%; top: 13%; }
+  100% { left: 70%; top: 70%; opacity: 0.9; }
+}
+@keyframes cursor-4 {
+  0% { left: 80%; top: 25%; opacity: 0; }
+  8% { opacity: 1; }
+  45% { left: 22%; top: 74%; transform: scale(1); }
+  50% { transform: scale(0.8); }
+  55% { transform: scale(1); }
+  100% { left: 22%; top: 74%; }
+}
+@keyframes press {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.94); }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-14deg); }
+  40% { transform: rotate(12deg); }
+  60% { transform: rotate(-8deg); }
+  80% { transform: rotate(6deg); }
+}
+.anim-wiggle {
+  animation: wiggle 0.9s ease-in-out infinite;
+}
+
+.dark .text-gradient {
+  background-image: linear-gradient(100deg, #4d7dff 0%, #6aa8ff 55%, #8fd0ff 100%);
+}
+
+/* Armenian words run long: tone the hero headline down a notch */
+html[lang="hy"] .hero-title {
+  font-size: 2.3rem;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  @media (width >= 40rem) { font-size: 3.25rem; }
+  @media (width >= 64rem) { font-size: 3.6rem; }
+}
+html[lang="ru"] .hero-title {
+  @media (width >= 64rem) { font-size: 3.9rem; }
+}
+
+@keyframes jitter {
+  0%, 100% { transform: translate(0, 0) rotate(var(--r, 0deg)); }
+  25% { transform: translate(-1.5px, 1px) rotate(var(--r, 0deg)); }
+  50% { transform: translate(1.5px, -1px) rotate(var(--r, 0deg)); }
+  75% { transform: translate(-1px, -1px) rotate(var(--r, 0deg)); }
+}
+.anim-jitter {
+  animation: jitter 0.5s linear infinite;
+}
+@keyframes slide-up-bar {
+  from { transform: translateY(110%); }
+  to { transform: none; }
+}
+
+/* Like fade-up but always visible, so the headline counts as painted immediately (better LCP) */
+@keyframes rise {
+  from { transform: translateY(14px); }
+  to { transform: none; }
+}
+.anim-rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* ---------- Mascot ---------- */
+/* Calm, slow motion: a dispatcher, not a cartoon. Everything stops under prefers-reduced-motion. */
+.mascot * {
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+.mascot-body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: mascot-float 4.8s ease-in-out infinite;
+}
+.mascot-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascot-shadow 4.8s ease-in-out infinite;
+}
+.mascot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascot-blink 6s ease-in-out infinite;
+}
+.mascot-wave {
+  animation: mascot-wave 2.4s ease-out infinite;
+}
+.mascot-wave--2 {
+  animation-delay: 0.4s;
+}
+/* found: the match ring slowly turns and the route "flows" toward the load */
+.mascot-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascot-spin 8s linear infinite;
+}
+.mascot-route {
+  animation: mascot-flow 1.2s linear infinite;
+}
+.mascot-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: mascot-ping 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+.mascot-ping--2 {
+  animation-delay: 1.2s;
+}
+.mascot--found .mascot-eyes {
+  animation-duration: 8s;
+}
+.mascot--sleep .mascot-body {
+  animation-duration: 7s;
+}
+.mascot-z {
+  opacity: 0;
+  animation: mascot-z 3.6s ease-in-out infinite;
+}
+.mascot-badge {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop-in 0.5s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes mascot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes mascot-shadow {
+  0%, 100% { transform: scaleX(1); opacity: 0.14; }
+  50% { transform: scaleX(0.88); opacity: 0.09; }
+}
+@keyframes mascot-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.15); }
+}
+@keyframes mascot-wave {
+  0% { opacity: 0; transform: translateY(4px); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-3px); }
+}
+@keyframes mascot-ping {
+  0% { transform: scale(1); opacity: 0.85; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+@keyframes mascot-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes mascot-flow {
+  to { stroke-dashoffset: -8; }
+}
+@keyframes mascot-z {
+  0% { opacity: 0; transform: translate(0, 4px); }
+  40% { opacity: 0.55; }
+  100% { opacity: 0; transform: translate(4px, -6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascot,
+  .mascot * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .mascot-z {
+    opacity: 0.5;
+  }
+  .mascot-ping {
+    opacity: 0;
+  }
+}
+
+/* A/B experiment: variant without the mascot shows the plain icon instead */
+.mascot-alt {
+  display: none;
+}
+html.no-mascot .mascot-slot {
+  display: none !important;
+}
+html.no-mascot .mascot-alt {
+  display: revert-layer;
+}
+
+/* Soft, contained halo (stays within ~25% of its box, never over nearby text) */
+@keyframes halo {
+  0% { transform: scale(0.92); opacity: 0.9; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+.anim-halo {
+  animation: halo 3.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+/* Armenian words are long: keep section titles inside 320px screens */
+@media (width < 40rem) {
+  html[lang="hy"] h2 {
+    font-size: 1.65rem;
+    line-height: 1.15;
+  }
+}
