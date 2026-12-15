@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu, Moon, Sun, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { localeNames, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { loginUrl, signupUrl } from "@/lib/config";
@@ -87,6 +87,35 @@ export function Header({ lang, nav, common }: Props) {
     { href: "#faq", label: nav.faq },
   ];
 
+  // Scroll-spy: highlight the section in view with a sliding pill
+  const [active, setActive] = useState<string | null>(null);
+  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const ids = ["how", "features", "coverage", "faq"];
+    const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+    if (!els.length || !("IntersectionObserver" in window)) return;
+    const visible = new Map<string, boolean>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) visible.set(e.target.id, e.isIntersecting);
+        setActive(ids.find((id) => visible.get(id)) ?? null);
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    const measure = () => {
+      const el = active ? navRef.current?.querySelector<HTMLElement>(`a[href="#${active}"]`) : null;
+      setPill(el ? { x: el.offsetLeft, w: el.offsetWidth } : null);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [active]);
+
   return (
     <header
       className={cx(
@@ -99,9 +128,22 @@ export function Header({ lang, nav, common }: Props) {
           <Logo priority />
         </a>
 
-        <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
+        <nav ref={navRef} aria-label="Main" className="relative hidden items-center gap-0.5 xl:flex">
+          <span
+            aria-hidden
+            className="nav-spy absolute inset-y-0 left-0 rounded-full bg-surface-2"
+            style={{ width: pill?.w ?? 0, transform: `translateX(${pill?.x ?? 0}px)`, opacity: pill ? 1 : 0 }}
+          />
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap text-muted transition-colors hover:text-foreground">
+            <a
+              key={l.href}
+              href={l.href}
+              aria-current={active === l.href.slice(1) ? "location" : undefined}
+              className={cx(
+                "relative rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors hover:text-foreground",
+                active === l.href.slice(1) ? "text-foreground" : "text-muted",
+              )}
+            >
               {l.label}
             </a>
           ))}

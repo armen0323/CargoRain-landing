@@ -116,6 +116,7 @@ export function FloatingActions({ contact, startFree }: Props) {
 
       {/* Phone: sticky bottom bar */}
       <div
+        data-floating
         className={cx(
           "fixed inset-x-0 bottom-0 z-[65] border-t border-border bg-background/90 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl transition-transform duration-300 sm:hidden",
           showBar || open ? "translate-y-0" : "translate-y-full",

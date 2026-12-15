@@ -1,5 +1,6 @@
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import { cityPoint, lanePath, MAP_H, MAP_W, seas, type CityKey } from "@/lib/geo";
+import { cityPoint, lanePath, MAP_H, MAP_W, type CityKey } from "@/lib/geo";
+import { MapBase } from "../RouteMap";
 import { delay, SectionHeading } from "../ui/primitives";
 
 const lanes: { from: CityKey; to: CityKey; bend: number }[] = [
@@ -41,19 +42,6 @@ export function Coverage({ t }: { t: Dictionary }) {
               aria-label={`${c.title}: ${c.countries.join(", ")}`}
             >
               <defs>
-                <pattern id="cov-dots" width="13" height="13" patternUnits="userSpaceOnUse">
-                  <circle cx="2" cy="2" r="1.7" fill="var(--border-strong)" />
-                </pattern>
-                <mask id="cov-land">
-                  <rect width={MAP_W} height={MAP_H} fill="url(#cov-fade)" />
-                  {seas.map((s, i) => (
-                    <ellipse key={i} cx={s.x} cy={s.y} rx={s.rx} ry={s.ry} fill="black" />
-                  ))}
-                </mask>
-                <radialGradient id="cov-fade" cx="0.5" cy="0.55" r="0.65">
-                  <stop offset="0.55" stopColor="white" />
-                  <stop offset="1" stopColor="black" />
-                </radialGradient>
                 <linearGradient id="cov-lane" x1="0" x2="1">
                   <stop offset="0" stopColor="var(--brand)" />
                   <stop offset="1" stopColor="var(--accent)" />
@@ -64,10 +52,7 @@ export function Coverage({ t }: { t: Dictionary }) {
                 </radialGradient>
               </defs>
 
-              <rect width={MAP_W} height={MAP_H} fill="url(#cov-dots)" mask="url(#cov-land)" />
-              {seas.slice(0, 1).concat(seas.slice(2, 3)).map((s, i) => (
-                <ellipse key={i} cx={s.x} cy={s.y} rx={s.rx * 0.98} ry={s.ry * 0.98} fill="none" stroke="var(--border)" strokeDasharray="3 5" />
-              ))}
+              <MapBase view="region" />
               <circle cx={cityPoint("yerevan").x} cy={cityPoint("yerevan").y} r="140" fill="url(#cov-glow)" />
 
               {lanes.map((l, i) => {

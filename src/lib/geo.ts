@@ -43,12 +43,3 @@ export function lanePath(from: CityKey, to: CityKey, bend = 0.18) {
   const approx = (len + Math.hypot(cx - a.x, cy - a.y) + Math.hypot(b.x - cx, b.y - cy)) / 2;
   return { d: `M${a.x.toFixed(1)} ${a.y.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`, length: Math.ceil(approx) + 4 };
 }
-
-/** Seas cut out of the dot-matrix land: Black Sea and Caspian Sea, as rough ellipses. */
-export const seas = [
-  { ...project(34.6, 43.4), rx: (6.6 / (LON1 - LON0)) * MAP_W, ry: (2.6 / (LAT1 - LAT0)) * MAP_H },
-  { ...project(35.6, 46.1), rx: (1.6 / (LON1 - LON0)) * MAP_W, ry: (0.9 / (LAT1 - LAT0)) * MAP_H },
-  { ...project(50.6, 41.6), rx: (2.6 / (LON1 - LON0)) * MAP_W, ry: (4.2 / (LAT1 - LAT0)) * MAP_H },
-  { ...project(50.2, 45.6), rx: (3.4 / (LON1 - LON0)) * MAP_W, ry: (1.6 / (LAT1 - LAT0)) * MAP_H },
-  { ...project(52.2, 38.6), rx: (1.6 / (LON1 - LON0)) * MAP_W, ry: (1.6 / (LAT1 - LAT0)) * MAP_H },
-];

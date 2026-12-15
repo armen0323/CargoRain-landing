@@ -15,7 +15,7 @@ export type MockLoad = {
 };
 
 export const heroLoads: MockLoad[] = [
-  { from: "yerevan", to: "moscow", truck: "tent", weight: 20, volume: 86, distance: 2000, price: 2400, isNew: true },
+  { from: "yerevan", to: "moscow", truck: "tent", weight: 20, volume: 86, distance: 2240, price: 2400, isNew: true },
   { from: "gyumri", to: "tbilisi", truck: "reefer", weight: 12, volume: 45, distance: 170 },
   { from: "almaty", to: "bishkek", truck: "container", weight: 18, volume: 67, distance: 240, price: 650 },
   { from: "minsk", to: "moscow", truck: "flatbed", weight: 22, distance: 720, price: 1100 },

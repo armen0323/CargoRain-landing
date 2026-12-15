@@ -66,9 +66,15 @@ export const en = {
     badge: "Free during early access",
     titleTop: "One board.",
     titleAccent: "Every load, every lane.",
+    category: "Freight exchange · Armenia & CIS",
     subtitle:
-      "CargoRain connects shippers and carriers across Armenia and the CIS on one verified load board. Post freight or a free truck, get matched in real time, and call the other side directly — no phone tag.",
+      "The load board for verified companies across Armenia and the CIS. Post a load or a truck, get matched and call directly.",
+    trust: ["Only verified companies", "Free during early access", "Web, iOS & Android"],
+    now: "now",
     platforms: "Web · iOS · Android",
+    roles: { label: "I'm here to", shipper: "Ship freight", carrier: "Find loads", combo: "Do both" },
+    factsLabel: "CargoRain at a glance",
+    facts: [{ value: "~1 min", label: "to post a load" }, { value: "7", label: "countries in the region" }, { value: "~50 km", label: "match radius, pickup ±2 days" }, { value: "6 / day", label: "max alerts, quiet 22:00–08:00" }, { value: "HY · RU · EN", label: "web, iOS & Android" }],
     visual: {
       boardTitle: "Live board",
       tabLoads: "Loads",
@@ -79,10 +85,11 @@ export const en = {
       matchBody: "Tent · 20 t — Yerevan → Moscow, pickup tomorrow",
       call: "Call",
       routeLabel: "Route",
-      driveTime: "≈ 30 h drive",
+      driveTime: "≈ 32 h drive",
     },
   },
   audience: {
+    tabs: { shipper: "Shippers", carrier: "Carriers", combo: "Combo" },
     eyebrow: "Built for both sides of the deal",
     title: "Whichever side you're on, the board works for you",
     shippers: "For shippers",
@@ -99,6 +106,7 @@ export const en = {
       cta: "Post your first load",
     },
     carrier: {
+      anyDirection: "Any direction",
       title: "Book your next haul before you're empty",
       lead: "Post your free truck once and let the loads that fit your route come to you — not the other way round.",
       points: [
@@ -112,6 +120,13 @@ export const en = {
     combo: {
       title: "Forwarder, 3PL or mixed fleet?",
       body: "Combo accounts do both — with a separate board for loads and for trucks, so nothing gets mixed up.",
+      points: [
+        "Post loads and free trucks from the same company account",
+        "A separate board for loads and for trucks — nothing gets mixed up",
+        "Match alerts for your loads and for your trucks",
+        "Add admins and dispatchers, each with their own login",
+      ],
+      cta: "Start as a combo company",
     },
   },
   how: {
@@ -173,6 +188,9 @@ export const en = {
     title: "Tools built by people who run freight every day",
     subtitle: "CargoRain also works as a 3PL on its own platform — so every feature is one we use ourselves.",
     board: {
+      demoLabel: "Try it — tap a filter",
+      reset: "Reset",
+      empty: "No loads match — try another filter",
       title: "A live board with filters that remember you",
       body: "Loads and free trucks update in real time. Filter by location and radius, truck type, freight type, price, weight and volume — or show only saved companies. Save any filter as a one-tap chip, sort the results and search by route.",
     },
@@ -218,7 +236,7 @@ export const en = {
     title: "Built for the lanes of Armenia and the CIS",
     subtitle: "Road freight across seven countries of the region — from short cross-border runs to long-haul lanes.",
     countries: ["Armenia", "Russia", "Belarus", "Kazakhstan", "Kyrgyzstan", "Georgia", "Ukraine"],
-    note: "Stylised map. Lanes shown are examples.",
+    note: "Map: Natural Earth. Lanes shown are examples.",
   },
   trust: {
     eyebrow: "Trust & verification",
@@ -328,6 +346,8 @@ export const en = {
     close: "Close",
   },
   consent: {
+    short: "Analytics cookies only with your consent.",
+    policyShort: "Privacy",
     text: "We'd like to use analytics cookies (Google Analytics, Yandex Metrica) to understand which parts of the site are useful. Nothing is loaded unless you agree.",
     accept: "Accept",
     decline: "Decline",
@@ -343,6 +363,7 @@ export const en = {
     contact: "Contact",
     about: "CargoRain is a B2B freight marketplace for road freight in Armenia and the CIS, operated by a team that also runs 3PL logistics.",
     rights: "All rights reserved.",
+    mapCredit: "Map data: Natural Earth. Road routes © OpenStreetMap contributors.",
   },
 };
 

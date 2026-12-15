@@ -107,9 +107,18 @@ export function Footer({ t, lang }: { t: Dictionary; lang: Locale }) {
       </div>
       <div className="border-t border-border">
         <div className="container-x flex flex-col items-center justify-between gap-4 py-6 text-sm text-muted sm:flex-row">
-          <p>
-            © {year} CargoRain. {f.rights}
-          </p>
+          <div>
+            <p>
+              © {year} CargoRain. {f.rights}
+            </p>
+            <p className="mt-1 text-xs">
+              {f.mapCredit.split("OpenStreetMap")[0]}
+              <a href="https://www.openstreetmap.org/copyright" className="underline-offset-2 hover:text-foreground hover:underline" rel="noopener">
+                OpenStreetMap
+              </a>
+              {f.mapCredit.split("OpenStreetMap")[1]}
+            </p>
+          </div>
           <div className="flex items-center gap-4">
             <a href={`mailto:${siteConfig.contactEmail}`} className="inline-flex items-center gap-1.5 hover:text-foreground">
               <Mail className="size-4" aria-hidden /> {siteConfig.contactEmail}

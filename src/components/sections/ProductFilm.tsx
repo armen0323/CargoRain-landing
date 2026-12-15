@@ -3,6 +3,7 @@
 import { ArrowRight, BadgeCheck, BellRing, Check, Mail, MapPin, MousePointer2, Pause, Phone, Play, SlidersHorizontal, Star, Truck } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
+import { RouteMap } from "../RouteMap";
 import { siteConfig } from "@/lib/config";
 import { LoadCard, type MockLoad } from "../mock/LoadCard";
 import { ViberIcon, WhatsAppIcon } from "../ui/icons";
@@ -222,44 +223,25 @@ function ScenePost({ t }: { t: Dictionary }) {
         </div>
       </div>
       <div className="anim-fade-up relative hidden overflow-hidden rounded-2xl border border-border bg-surface-2 sm:block" style={{ animationDelay: "200ms" }}>
-        <MiniRouteMap from={t.cities.yerevan} to={t.cities.moscow} km={t.common.km} startDelay={900} />
+        <RouteMap
+          view="corridor"
+          route="yerevanMoscow"
+          idPrefix="film"
+          viewBox={[215, 22, 230, 518]}
+          u={1.1}
+          from={{ key: "yerevan", label: t.cities.yerevan, dx: 12, dy: 18 }}
+          to={{ key: "moscow", label: t.cities.moscow, dx: 0, dy: -14, anchor: "middle" }}
+          badge={{ text: `≈ 2 240 ${t.common.km}`, x: 352, y: 262 }}
+          delay={900}
+          className="absolute inset-0 size-full"
+        />
       </div>
     </div>
   );
 }
 
-function MiniRouteMap({ from, to, km, startDelay }: { from: string; to: string; km: string; startDelay: number }) {
-  const d = "M70 300 C 140 260, 120 150, 220 120 S 330 60, 360 50";
-  return (
-    <svg viewBox="0 0 420 340" className="absolute inset-0 size-full" preserveAspectRatio="xMidYMid slice" aria-hidden>
-      <defs>
-        <pattern id="film-dots" width="14" height="14" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="1.3" fill="var(--border-strong)" />
-        </pattern>
-      </defs>
-      <rect width="420" height="340" fill="url(#film-dots)" />
-      <path d="M0 230 C 90 210, 150 250, 240 220 S 380 180, 420 200" fill="none" stroke="var(--border)" strokeWidth="14" />
-      <path d={d} fill="none" stroke="var(--brand)" strokeWidth="5" strokeLinecap="round" className="anim-draw" style={{ ["--len" as string]: 420, animationDelay: `${startDelay}ms` }} />
-      <circle cx="70" cy="300" r="8" fill="var(--brand)" stroke="var(--surface)" strokeWidth="3" />
-      <circle cx="360" cy="50" r="8" fill="var(--accent)" stroke="var(--surface)" strokeWidth="3" />
-      <text x="86" y="305" className="fill-foreground text-[13px] font-semibold">
-        {from}
-      </text>
-      <text x="290" y="38" className="fill-foreground text-[13px] font-semibold">
-        {to}
-      </text>
-      <g className="anim-pop" style={{ animationDelay: `${startDelay + 1400}ms` }}>
-        <rect x="150" y="170" width="128" height="34" rx="17" fill="var(--surface)" stroke="var(--border)" />
-        <text x="214" y="192" textAnchor="middle" className="fill-foreground text-[12px] font-semibold">
-          ≈ 2 000 {km}
-        </text>
-      </g>
-    </svg>
-  );
-}
-
 const filmLoads: MockLoad[] = [
-  { from: "yerevan", to: "moscow", truck: "tent", weight: 20, volume: 86, distance: 2000, price: 2400 },
+  { from: "yerevan", to: "moscow", truck: "tent", weight: 20, volume: 86, distance: 2240, price: 2400 },
   { from: "yerevan", to: "krasnodar", truck: "tent", weight: 18, volume: 82, distance: 1100 },
   { from: "gyumri", to: "minsk", truck: "tent", weight: 16, volume: 80, distance: 2600, price: 2900 },
   { from: "yerevan", to: "tbilisi", truck: "tent", weight: 10, volume: 40, distance: 280, price: 450 },
@@ -314,7 +296,7 @@ function SceneMatch({ t, cardT }: { t: Dictionary; cardT: CardT }) {
         <TruckRow t={t} city={t.cities.gyumri} dest={t.cities.tbilisi} cap={12} dim />
         <TruckRow t={t} city={t.cities.tbilisi} dest={t.cities.minsk} cap={24} dim />
         <div className="opacity-50">
-          <LoadCard load={{ from: "yerevan", to: "moscow", truck: "tent", weight: 20, distance: 2000, price: 2400 }} t={cardT} compact />
+          <LoadCard load={{ from: "yerevan", to: "moscow", truck: "tent", weight: 20, distance: 2240, price: 2400 }} t={cardT} compact />
         </div>
       </div>
       {/* Phone with push */}

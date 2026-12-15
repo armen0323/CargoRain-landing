@@ -1,10 +1,11 @@
-import { ArrowDownUp, BadgeCheck, BellRing, Check, Clock, Mail, MapPin, MessagesSquare, Phone, Search, SlidersHorizontal, Star, Users } from "lucide-react";
+import { BadgeCheck, BellRing, Check, Clock, Mail, MapPin, MessagesSquare, Phone, SlidersHorizontal, Star, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { Mascot } from "../Mascot";
-import { LoadCard } from "../mock/LoadCard";
+import { RouteMap } from "../RouteMap";
 import { ViberIcon, WhatsAppIcon } from "../ui/icons";
 import { cx, delay, SectionHeading } from "../ui/primitives";
+import { BoardDemo } from "./BoardDemo";
 
 function Tile({ icon, title, body, children, className, d = 0 }: { icon: ReactNode; title: string; body: string; children?: ReactNode; className?: string; d?: number }) {
   return (
@@ -19,7 +20,6 @@ function Tile({ icon, title, body, children, className, d = 0 }: { icon: ReactNo
 
 export function Features({ t }: { t: Dictionary }) {
   const f = t.features;
-  const cardT = { cities: t.cities, trucks: t.trucks, common: t.common, newBadge: t.hero.visual.newBadge };
 
   return (
     <section id="features" className="relative py-20 sm:py-28">
@@ -29,36 +29,16 @@ export function Features({ t }: { t: Dictionary }) {
         <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
           {/* Board */}
           <Tile icon={<SlidersHorizontal className="size-5" />} title={f.board.title} body={f.board.body} className="md:col-span-2 lg:col-span-4">
-            <div className="wait-reveal rounded-2xl border border-border bg-surface-2 p-3 sm:p-4" aria-hidden>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex h-9 flex-1 items-center gap-2 rounded-full border border-border bg-surface px-3 text-xs text-muted">
-                  <Search className="size-3.5" /> {t.cities.yerevan} → {t.cities.moscow}
-                </span>
-                <span className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-surface px-3 text-xs font-semibold">
-                  <ArrowDownUp className="size-3.5" /> $
-                </span>
-              </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {t.film.chips.map((c, i) => (
-                  <span key={c} className={cx("shrink-0 rounded-full px-3 py-1 text-xs font-semibold", i === 0 ? "bg-brand text-white" : "border border-border bg-surface")}>
-                    {c}
-                  </span>
-                ))}
-              </div>
-              <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                <LoadCard load={{ from: "yerevan", to: "moscow", truck: "tent", weight: 20, volume: 86, distance: 2000, price: 2400 }} t={cardT} />
-                <LoadCard load={{ from: "yerevan", to: "minsk", truck: "reefer", weight: 15, volume: 70, distance: 2700 }} t={cardT} className="hidden sm:block" />
-              </div>
-            </div>
+            <BoardDemo t={t} />
           </Tile>
 
           {/* Matching */}
           <Tile icon={<BellRing className="size-5" />} title={f.matching.title} body={f.matching.body} className="lg:col-span-2 lg:row-span-2" d={100}>
             <p className="text-xs font-semibold tracking-wide text-muted uppercase">{f.matching.rulesTitle}</p>
             <ul className="mt-3 space-y-2.5">
-              {f.matching.rules.map((r) => (
+              {f.matching.rules.map((r, i) => (
                 <li key={r} className="flex gap-2.5 text-sm">
-                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand text-white">
+                  <span className="wait-reveal anim-check mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand text-white" style={{ animationDelay: `${300 + i * 180}ms` }}>
                     <Check className="size-3" strokeWidth={3} aria-hidden />
                   </span>
                   {r}
@@ -81,7 +61,7 @@ export function Features({ t }: { t: Dictionary }) {
                 <div
                   key={i}
                   className="wait-reveal anim-pop flex items-center gap-2.5 rounded-2xl border border-border bg-surface p-3 shadow-soft"
-                  style={{ animationDelay: `${600 + i * 500}ms`, opacity: i ? 0.7 : 1 }}
+                  style={{ animationDelay: `${1100 + i * 500}ms`, opacity: i ? 0.7 : 1 }}
                 >
                   <span className="grid size-8 place-items-center rounded-xl bg-brand text-white">
                     <BellRing className="size-4" />
@@ -97,21 +77,18 @@ export function Features({ t }: { t: Dictionary }) {
 
           {/* Map */}
           <Tile icon={<MapPin className="size-5" />} title={f.map.title} body={f.map.body} className="lg:col-span-2" d={50}>
-            <svg viewBox="0 0 300 130" className="w-full rounded-2xl bg-surface-2" aria-hidden>
-              <defs>
-                <pattern id="f-dots" width="10" height="10" patternUnits="userSpaceOnUse">
-                  <circle cx="1.5" cy="1.5" r="1" fill="var(--border-strong)" />
-                </pattern>
-              </defs>
-              <rect width="300" height="130" fill="url(#f-dots)" />
-              <path d="M30 100 C 90 110, 120 30, 180 50 S 250 40, 270 25" fill="none" stroke="var(--brand)" strokeWidth="4" strokeLinecap="round" className="wait-reveal anim-draw" style={{ ["--len" as string]: 300, animationDelay: "300ms" }} />
-              <circle cx="30" cy="100" r="6" fill="var(--brand)" stroke="var(--surface)" strokeWidth="2.5" />
-              <circle cx="270" cy="25" r="6" fill="var(--accent)" stroke="var(--surface)" strokeWidth="2.5" />
-              <rect x="105" y="86" width="96" height="26" rx="13" fill="var(--surface)" stroke="var(--border)" />
-              <text x="153" y="103" textAnchor="middle" className="fill-foreground text-[11px] font-semibold">
-                ≈ 280 {t.common.km}
-              </text>
-            </svg>
+            <RouteMap
+              view="caucasus"
+              route="yerevanTbilisi"
+              idPrefix="feat"
+              viewBox={[352, 455, 86, 66]}
+              u={0.42}
+              from={{ key: "yerevan", label: t.cities.yerevan, dx: -10, dy: 4, anchor: "end" }}
+              to={{ key: "tbilisi", label: t.cities.tbilisi, dx: 10, dy: 4 }}
+              badge={{ text: `≈ 280 ${t.common.km}`, x: 414, y: 494 }}
+              delay={300}
+              className="block aspect-[300/150] w-full overflow-hidden rounded-2xl border border-border"
+            />
           </Tile>
 
           {/* Verified */}

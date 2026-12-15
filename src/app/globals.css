@@ -285,6 +285,71 @@ body {
   animation: blink 1s step-end infinite;
 }
 
+/* ---------- Product-showcase micro-interactions (Linear-style: short, crisp, purposeful) ---------- */
+@keyframes check-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes board-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes count {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anim-check {
+  animation: check-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.anim-board-in {
+  animation: board-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.anim-count {
+  animation: count 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.anim-connector {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: progress 1.4s cubic-bezier(0.6, 0.1, 0.2, 1) 0.2s both;
+}
+/* Staggered children of a reveal block (fact band cells, how-it-works steps) */
+.js [data-reveal]:not([data-visible="true"]) :is(.fact, .step) {
+  opacity: 0;
+}
+.js [data-reveal][data-visible="true"] :is(.fact, .step) {
+  animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+/* Header scroll-spy pill */
+.nav-spy {
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.2s;
+}
+
 /* Scroll-reveal: elements start hidden only once JS marks the document ready */
 .js [data-reveal] {
   opacity: 0;
@@ -316,8 +381,9 @@ body {
     animation-delay: 0ms !important;
     transition-duration: 0.001ms !important;
   }
-  .js [data-reveal] {
-    opacity: 1;
+  .js [data-reveal],
+  .js [data-reveal] :is(.fact, .step) {
+    opacity: 1 !important;
     transform: none;
   }
   .motion-dot {
@@ -570,5 +636,19 @@ html.no-mascot .mascot-alt {
   html[lang="hy"] h2 {
     font-size: 1.65rem;
     line-height: 1.15;
+  }
+}
+
+/* Cookie banner open: keep one layer at the bottom of the phone */
+@media (max-width: 639px) {
+  [data-floating] {
+    transition:
+      opacity 0.25s,
+      visibility 0.25s;
+  }
+  html[data-consent="open"] [data-floating] {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
 }
