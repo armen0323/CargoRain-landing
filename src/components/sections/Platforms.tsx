@@ -2,7 +2,7 @@ import QRCode from "qrcode";
 import { BellRing, Globe, Languages, Monitor, MoonStar, Smartphone } from "lucide-react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { heroLoads, LoadCard } from "../mock/LoadCard";
-import { siteConfig } from "@/lib/config";
+import { appsLive, siteConfig } from "@/lib/config";
 import { StoreBadges } from "../ui/StoreBadges";
 import { delay, SectionHeading } from "../ui/primitives";
 
@@ -37,18 +37,18 @@ export async function Platforms({ t }: { t: Dictionary }) {
           </ul>
           <div data-reveal className="mt-10 flex flex-wrap items-center gap-6">
             <StoreBadges t={t.common} />
-            <div className="hidden items-center gap-4 rounded-3xl border border-border bg-surface p-3 pr-5 shadow-soft lg:flex">
+            {appsLive && <div className="hidden items-center gap-4 rounded-3xl border border-border bg-surface p-3 pr-5 shadow-soft lg:flex">
               <div className="size-24 shrink-0 rounded-2xl bg-white p-2 [&_svg]:size-full" role="img" aria-label={p.scanTitle} dangerouslySetInnerHTML={{ __html: qrSvg }} />
               <div className="max-w-[12rem]">
                 <p className="text-sm font-semibold">{p.scanTitle}</p>
                 <p className="mt-1 text-xs leading-relaxed text-muted">{p.scanBody}</p>
               </div>
-            </div>
+            </div>}
           </div>
         </div>
 
         {/* Devices */}
-        <div data-reveal className="relative mx-auto w-full max-w-lg pb-10" aria-hidden>
+        <div data-reveal className="relative mx-auto mt-6 w-full max-w-lg pb-10" aria-hidden>
           <div className="card overflow-hidden">
             <div className="flex items-center gap-1.5 border-b border-border px-4 py-2.5">
               <span className="size-2.5 rounded-full bg-border-strong" />
@@ -58,14 +58,14 @@ export async function Platforms({ t }: { t: Dictionary }) {
                 <Globe className="size-3" /> app.cargorain.com
               </span>
             </div>
-            <div className="grid gap-2.5 bg-surface-2 p-4 pr-24 sm:pr-36">
+            <div className="grid gap-2.5 bg-surface-2 p-4 sm:pr-48">
               {heroLoads.slice(0, 3).map((l, i) => (
                 <LoadCard key={i} load={l} t={cardT} compact />
               ))}
             </div>
           </div>
 
-          <div className="anim-float absolute -right-2 -bottom-2 w-[42%] max-w-[12rem] sm:right-[-1.5rem]">
+          <div className="anim-float relative mx-auto mt-6 w-[52%] max-w-[12rem] sm:absolute sm:right-[-1.5rem] sm:-bottom-2 sm:mt-0 sm:w-[42%]">
             <div className="rounded-[2.2rem] border-[7px] border-foreground bg-foreground shadow-lift">
               <div className="relative aspect-[9/19] overflow-hidden rounded-[1.7rem] bg-gradient-to-b from-brand to-[oklch(0.42_0.2_264)]">
                 <div className="mx-auto mt-2 h-4 w-14 rounded-full bg-foreground" />
@@ -84,7 +84,7 @@ export async function Platforms({ t }: { t: Dictionary }) {
             </div>
           </div>
 
-          <div className="absolute -top-4 -left-2 flex gap-1 rounded-full border border-border bg-surface p-1 shadow-lift sm:-left-6">
+          <div className="absolute -top-12 left-0 flex gap-1 rounded-full border border-border bg-surface p-1 shadow-lift sm:-left-6">
             {["HY", "RU", "EN"].map((l, i) => (
               <span key={l} className={i === 0 ? "rounded-full bg-brand px-2.5 py-1 text-xs font-bold text-white" : "px-2.5 py-1 text-xs font-bold text-muted"}>
                 {l}

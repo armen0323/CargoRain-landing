@@ -3,7 +3,7 @@ import { Inter, Noto_Sans_Armenian } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, localeNames, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { mascotAbTest, siteConfig } from "@/lib/config";
+import { siteConfig } from "@/lib/config";
 import "../globals.css";
 
 const inter = Inter({ subsets: ["latin", "cyrillic"], variable: "--font-inter", display: "swap" });
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 }
 
 /** Sets the theme class before first paint so there is no light/dark flash. */
-const themeScript = `(function(){try{var d=document.documentElement;d.classList.add('js');var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');if(${mascotAbTest}){var v=localStorage.getItem('cr_mascot');if(v!=='mascot'&&v!=='no_mascot'){v=Math.random()<0.5?'mascot':'no_mascot';localStorage.setItem('cr_mascot',v);}d.dataset.mascot=v;if(v==='no_mascot')d.classList.add('no-mascot');}}catch(e){}})();`;
+const themeScript = `(function(){try{var d=document.documentElement;d.classList.add('js');var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');}catch(e){}})();`;
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;

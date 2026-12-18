@@ -6,7 +6,7 @@ export const siteConfig = {
   name: "CargoRain",
   /** Public URL of this landing site (used for canonical URLs, sitemap and Open Graph). TODO */
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://cargorain.com",
-  /** Web app base URL. "Start free" links to `${appUrl}/signup`. TODO */
+  /** Web app base URL. "Get Your Docket" links to `${appUrl}/signup`. TODO */
   appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "https://app.cargorain.com",
   /** App Store link. TODO */
   appStoreUrl: "#app-store",
@@ -22,7 +22,14 @@ export const siteConfig = {
   demoVideoPoster: "",
 } as const;
 
+/** True once a store link is a real URL. Until then the badges show "Coming soon" and the QR code is hidden. */
+export const appStoreLive = siteConfig.appStoreUrl.startsWith("http");
+export const googlePlayLive = siteConfig.googlePlayUrl.startsWith("http");
+export const appsLive = appStoreLive || googlePlayLive;
+
 export const signupUrl = `${siteConfig.appUrl}/signup`;
+/** Sign-up link that keeps the visitor's language. UTM and other attribution params are added on click (see AttributionLinks). */
+export const signupHref = (lang: string) => `${signupUrl}?lang=${lang}`;
 export const loginUrl = `${siteConfig.appUrl}/login`;
 
 /**
@@ -46,8 +53,14 @@ export const analyticsConfig = {
 export const analyticsEnabled = Boolean(analyticsConfig.gaId || analyticsConfig.ymId);
 
 /**
- * Mascot A/B test. When on, half of new visitors see the page without the mascot (plain icons instead),
- * and the variant ("mascot" / "no_mascot") is sent to GA4 and Yandex Metrica with every event.
- * Turn on with NEXT_PUBLIC_MASCOT_AB=1 once analytics IDs are set.
+ * Indicative plan prices shown in the Pricing section. Placeholders until the business sets real prices;
+ * planned to come from the admin panel later. `null` = "Custom" (contact us).
  */
-export const mascotAbTest = process.env.NEXT_PUBLIC_MASCOT_AB === "1";
+export const pricingConfig = {
+  currency: "USD",
+  symbol: "$",
+  plans: { free: 0, pro: 29, individual: null } as Record<string, number | null>,
+};
+
+/** Query parameters carried from the landing to sign-up, so each registration can be attributed to its channel. */
+export const attributionParams = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid", "yclid", "ref", "promo"];

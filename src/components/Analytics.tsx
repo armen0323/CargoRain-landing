@@ -19,8 +19,6 @@ declare global {
 
 /** Sends a conversion event to whichever analytics tools are loaded. Safe to call anytime. */
 export function track(name: string, params: Record<string, string> = {}) {
-  const variant = document.documentElement.dataset.mascot;
-  if (variant) params = { ...params, mascot_variant: variant };
   window.gtag?.("event", name, params);
   if (analyticsConfig.ymId) window.ym?.(Number(analyticsConfig.ymId), "reachGoal", name, params);
 }
@@ -89,13 +87,13 @@ export function Analytics({ t }: { t: Dictionary["consent"] }) {
         <>
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${analyticsConfig.gaId}`} strategy="afterInteractive" />
           <Script id="ga-init" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${analyticsConfig.gaId}',{anonymize_ip:true});var mv=document.documentElement.dataset.mascot;if(mv)gtag('set','user_properties',{mascot_variant:mv});`}
+            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${analyticsConfig.gaId}',{anonymize_ip:true});`}
           </Script>
         </>
       )}
       {consent === "granted" && !preview && analyticsConfig.ymId && (
         <Script id="ym-init" strategy="afterInteractive">
-          {`(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(${Number(analyticsConfig.ymId)},"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:false});var mv=document.documentElement.dataset.mascot;if(mv)ym(${Number(analyticsConfig.ymId)},"params",{mascot_variant:mv});`}
+          {`(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(${Number(analyticsConfig.ymId)},"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:false});`}
         </Script>
       )}
 

@@ -1,20 +1,33 @@
-import { BadgeCheck, BellRing, Check, Clock, Mail, MapPin, MessagesSquare, Phone, SlidersHorizontal, Star, Users } from "lucide-react";
+import { ArrowDownUp, BadgeCheck, Ban, BellRing, Bookmark, Check, Clock, Hash, LayoutGrid, Mail, MapPin, MessageCircle, MessagesSquare, Phone, Search, SlidersHorizontal, Star, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import { Mascot } from "../Mascot";
 import { RouteMap } from "../RouteMap";
-import { ViberIcon, WhatsAppIcon } from "../ui/icons";
 import { cx, delay, SectionHeading } from "../ui/primitives";
 import { BoardDemo } from "./BoardDemo";
 
-function Tile({ icon, title, body, children, className, d = 0 }: { icon: ReactNode; title: string; body: string; children?: ReactNode; className?: string; d?: number }) {
+function Tile({ icon, title, body, badge, children, className, d = 0 }: { icon: ReactNode; title: string; body: string; badge?: string; children?: ReactNode; className?: string; d?: number }) {
   return (
     <article data-reveal style={delay(d)} className={cx("card group relative flex flex-col overflow-hidden p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift sm:p-7", className)}>
-      <span className="grid size-11 place-items-center rounded-2xl bg-accent-soft text-accent-strong transition-colors duration-300 group-hover:bg-brand group-hover:text-white">{icon}</span>
-      <h3 className="mt-5 text-lg font-bold tracking-tight sm:text-xl">{title}</h3>
+      <div className="flex items-start justify-between gap-3">
+        <span className="grid size-11 place-items-center rounded-2xl bg-accent-soft text-accent-strong transition-colors duration-300 group-hover:bg-brand group-hover:text-white">{icon}</span>
+        {badge && <span className="rounded-full border border-border bg-surface-2 px-2.5 py-1 text-xs font-semibold text-muted">{badge}</span>}
+      </div>
+      <h4 className="mt-5 text-lg font-bold tracking-tight sm:text-xl">{title}</h4>
       <p className="mt-2 text-[15px] leading-relaxed text-muted">{body}</p>
       {children && <div className="mt-6 flex-1">{children}</div>}
     </article>
+  );
+}
+
+function Group({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
+  return (
+    <div className="mt-14">
+      <h3 data-reveal className="flex items-center gap-2.5 text-sm font-bold tracking-wide text-accent-strong uppercase">
+        <span className="grid size-7 place-items-center rounded-lg bg-accent-soft">{icon}</span>
+        {label}
+      </h3>
+      <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-6">{children}</div>
+    </div>
   );
 }
 
@@ -26,13 +39,12 @@ export function Features({ t }: { t: Dictionary }) {
       <div className="container-x">
         <SectionHeading eyebrow={f.eyebrow} title={f.title} subtitle={f.subtitle} />
 
-        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
-          {/* Board */}
+        {/* Pillar 1 — Board */}
+        <Group icon={<LayoutGrid className="size-4" aria-hidden />} label={f.groups.board}>
           <Tile icon={<SlidersHorizontal className="size-5" />} title={f.board.title} body={f.board.body} className="md:col-span-2 lg:col-span-4">
             <BoardDemo t={t} />
           </Tile>
 
-          {/* Matching */}
           <Tile icon={<BellRing className="size-5" />} title={f.matching.title} body={f.matching.body} className="lg:col-span-2 lg:row-span-2" d={100}>
             <p className="text-xs font-semibold tracking-wide text-muted uppercase">{f.matching.rulesTitle}</p>
             <ul className="mt-3 space-y-2.5">
@@ -46,9 +58,6 @@ export function Features({ t }: { t: Dictionary }) {
               ))}
             </ul>
             <div className="mt-5 flex flex-wrap items-center gap-2">
-              <span className="mascot-slot -my-3 text-foreground">
-                <Mascot state="sleep" size={40} />
-              </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1.5 text-xs font-semibold">
                 <Clock className="size-3.5 text-accent-strong" aria-hidden /> {f.matching.quiet}
               </span>
@@ -67,7 +76,7 @@ export function Features({ t }: { t: Dictionary }) {
                     <BellRing className="size-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-xs font-bold">{t.hero.visual.matchTitle}</p>
+                    <p className="truncate text-xs font-bold">{i ? t.platforms.pushTitle : t.hero.visual.matchTitle}</p>
                     <p className="truncate text-[11px] text-muted">{i ? t.platforms.pushBody : t.hero.visual.matchBody}</p>
                   </div>
                 </div>
@@ -75,8 +84,18 @@ export function Features({ t }: { t: Dictionary }) {
             </div>
           </Tile>
 
-          {/* Map */}
-          <Tile icon={<MapPin className="size-5" />} title={f.map.title} body={f.map.body} className="lg:col-span-2" d={50}>
+          <Tile icon={<ArrowDownUp className="size-5" />} title={f.sort.title} body={f.sort.body} className="lg:col-span-2" d={50}>
+            <ul className="space-y-1.5" aria-hidden>
+              {f.sort.options.map((o, i) => (
+                <li key={o} className={cx("flex items-center justify-between rounded-xl px-3 py-2 text-sm font-semibold", i === 1 ? "bg-brand text-white" : "bg-surface-2")}>
+                  {o}
+                  {i === 1 && <Check className="size-4" strokeWidth={3} />}
+                </li>
+              ))}
+            </ul>
+          </Tile>
+
+          <Tile icon={<MapPin className="size-5" />} title={f.map.title} body={f.map.body} className="lg:col-span-2" d={100}>
             <RouteMap
               view="caucasus"
               route="yerevanTbilisi"
@@ -90,29 +109,58 @@ export function Features({ t }: { t: Dictionary }) {
               className="block aspect-[300/150] w-full overflow-hidden rounded-2xl border border-border"
             />
           </Tile>
+        </Group>
 
-          {/* Verified */}
-          <Tile icon={<BadgeCheck className="size-5" />} title={f.verified.title} body={f.verified.body} className="lg:col-span-2" d={100}>
+        {/* Pillar 2 — Docket */}
+        <Group icon={<Hash className="size-4" aria-hidden />} label={f.groups.docket}>
+          <Tile icon={<Hash className="size-5" />} title={f.docket.title} body={f.docket.body} className="lg:col-span-3">
             <div className="flex items-center gap-3 rounded-2xl border border-border bg-surface-2 p-3" aria-hidden>
-              <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-brand to-accent text-sm font-bold text-white">CR</span>
+              <span className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-brand to-accent text-sm font-bold text-white">3PL</span>
               <div className="min-w-0 flex-1">
-                <p className="flex items-center gap-1 text-sm font-semibold">
-                  <MapPin className="size-3 text-muted" /> {t.cities.yerevan}
-                </p>
-                <p className="mt-0.5 flex gap-0.5">
-                  {[0, 1, 2, 3, 4].map((i) => (
-                    <Star key={i} className="size-3 fill-warning text-warning" />
-                  ))}
-                </p>
+                <p className="truncate text-sm font-semibold">{f.docket.company}</p>
+                <p className="mt-0.5 text-sm font-bold tracking-wide text-accent-strong tabular-nums">Docket № 702808</p>
               </div>
               <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2.5 py-1 text-xs font-bold text-success">
-                <BadgeCheck className="size-3.5" /> {f.verified.badge}
+                <BadgeCheck className="size-3.5" /> {f.docket.badge}
               </span>
             </div>
           </Tile>
 
-          {/* Teams */}
-          <Tile icon={<Users className="size-5" />} title={f.teams.title} body={f.teams.body} className="lg:col-span-2" d={50}>
+          <Tile icon={<Bookmark className="size-5" />} title={f.workspace.title} body={f.workspace.body} className="lg:col-span-3" d={80}>
+            <ul className="grid grid-cols-2 gap-2" aria-hidden>
+              {f.workspace.items.map((item, i) => (
+                <li key={item} className="flex items-center gap-2 rounded-xl bg-surface-2 px-3 py-2 text-sm font-semibold">
+                  {i === 3 ? <SlidersHorizontal className="size-4 text-accent-strong" /> : <Bookmark className="size-4 text-accent-strong" />}
+                  <span className="truncate">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </Tile>
+
+          <Tile icon={<Ban className="size-5" />} title={f.block.title} body={f.block.body} className="lg:col-span-3">
+            <ul className="space-y-2" aria-hidden>
+              {[
+                { name: "Docket № 418205", fav: true },
+                { name: "Docket № 553017", fav: true },
+                { name: "Docket № 290664", fav: false },
+              ].map((c) => (
+                <li key={c.name} className="flex items-center gap-2.5 rounded-xl bg-surface-2 px-3 py-2 text-sm">
+                  <span className="font-semibold tabular-nums">{c.name}</span>
+                  <span
+                    className={cx(
+                      "ml-auto inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold",
+                      c.fav ? "bg-warning/15 text-[color-mix(in_oklab,var(--warning)_70%,black)] dark:text-warning" : "bg-danger-soft text-danger",
+                    )}
+                  >
+                    {c.fav ? <Star className="size-3 fill-current" /> : <Ban className="size-3" />}
+                    {c.fav ? f.block.favorite : f.block.blocked}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Tile>
+
+          <Tile icon={<Users className="size-5" />} title={f.teams.title} body={f.teams.body} className="lg:col-span-3" d={80}>
             <ul className="space-y-2" aria-hidden>
               {(["owner", "admin", "dispatcher"] as const).map((r, i) => (
                 <li key={r} className="flex items-center gap-2.5 rounded-xl bg-surface-2 px-3 py-2">
@@ -125,9 +173,28 @@ export function Features({ t }: { t: Dictionary }) {
               ))}
             </ul>
           </Tile>
+        </Group>
 
-          {/* Forum */}
-          <Tile icon={<MessagesSquare className="size-5" />} title={f.forum.title} body={f.forum.body} className="lg:col-span-3" d={50}>
+        {/* Pillar 3 — Community */}
+        <Group icon={<Users className="size-4" aria-hidden />} label={f.groups.community}>
+          <Tile icon={<Search className="size-5" />} title={f.search.title} body={f.search.body} className="lg:col-span-2">
+            <div className="flex items-center gap-2 rounded-full border border-border bg-surface-2 px-4 py-2.5 text-sm text-muted" aria-hidden>
+              <Search className="size-4" /> {f.search.placeholder}
+            </div>
+          </Tile>
+
+          <Tile icon={<Phone className="size-5" />} title={f.contact.title} body={f.contact.body} className="lg:col-span-2" d={60}>
+            <div className="flex flex-wrap gap-2" aria-hidden>
+              {[Phone, MessageCircle, Mail].map((Icon, i) => (
+                <span key={i} className={cx("inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold", i === 0 ? "bg-brand text-white" : "bg-surface-2")}>
+                  <Icon className="size-4" />
+                  {f.contact.channels[i]}
+                </span>
+              ))}
+            </div>
+          </Tile>
+
+          <Tile icon={<MessagesSquare className="size-5" />} title={f.forum.title} body={f.forum.body} badge={f.forum.badge} className="md:col-span-2 lg:col-span-2" d={120}>
             <div className="relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
               <div className="anim-marquee flex w-max gap-2.5">
                 {[...f.forum.topics, ...f.forum.topics].map((topic, i) => (
@@ -138,27 +205,8 @@ export function Features({ t }: { t: Dictionary }) {
               </div>
             </div>
           </Tile>
-
-          {/* Direct contact */}
-          <Tile icon={<Phone className="size-5" />} title={f.contact.title} body={f.contact.body} className="lg:col-span-3" d={100}>
-            <div className="flex flex-wrap gap-2.5" aria-hidden>
-              <Channel className="bg-brand text-white" icon={<Phone className="size-4" />} label={t.film.contact.call} />
-              <Channel className="bg-whatsapp/15" icon={<WhatsAppIcon className="size-4 text-[#128c4a] dark:text-whatsapp" />} label="WhatsApp" />
-              <Channel className="bg-viber/15" icon={<ViberIcon className="size-4 text-viber" />} label="Viber" />
-              <Channel className="bg-surface-2" icon={<Mail className="size-4" />} label={t.film.contact.email} />
-            </div>
-          </Tile>
-        </div>
+        </Group>
       </div>
     </section>
-  );
-}
-
-function Channel({ icon, label, className }: { icon: ReactNode; label: string; className?: string }) {
-  return (
-    <span className={cx("inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-transform hover:-translate-y-0.5", className)}>
-      {icon}
-      {label}
-    </span>
   );
 }

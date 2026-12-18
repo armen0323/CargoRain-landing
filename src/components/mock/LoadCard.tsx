@@ -49,10 +49,10 @@ export function LoadCard({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="flex items-center gap-1.5 text-sm font-semibold sm:text-[15px]">
-            <span className="truncate">{t.cities[load.from]}</span>
+          <p className="flex flex-wrap items-center gap-x-1.5 text-sm font-semibold sm:text-[15px]">
+            <span>{t.cities[load.from]}</span>
             <ArrowRight className="size-3.5 shrink-0 text-accent" aria-hidden />
-            <span className="truncate">{t.cities[load.to]}</span>
+            <span>{t.cities[load.to]}</span>
           </p>
           {!compact && (
             <p className="mt-1 flex items-center gap-1 text-xs text-muted">

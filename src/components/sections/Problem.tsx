@@ -1,5 +1,4 @@
-import { ArrowRight, BellRing, Building2, Check, MessageCircle, PhoneMissed, X } from "lucide-react";
-import type { CSSProperties } from "react";
+import { ArrowDownUp, ArrowRight, Check, MessagesSquare, SlidersHorizontal, X } from "lucide-react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { delay, SectionHeading } from "../ui/primitives";
 
@@ -18,37 +17,27 @@ export function Problem({ t }: { t: Dictionary }) {
           <article data-reveal className="relative overflow-hidden rounded-[24px] border border-border bg-surface-2 p-6 sm:p-8">
             <p className="inline-flex rounded-full bg-danger-soft px-3 py-1 text-xs font-bold tracking-wide text-danger uppercase">{p.beforeLabel}</p>
 
-            <div className="relative mt-6 h-40" aria-hidden>
-              {[
-                { top: "0%", left: "0%", r: "-4deg", d: 0 },
-                { top: "34%", left: "28%", r: "3deg", d: 0.15 },
-                { top: "62%", left: "6%", r: "-2deg", d: 0.3 },
-              ].map((pos, i) => (
-                <span
-                  key={i}
-                  className="wait-reveal anim-jitter absolute inline-flex items-center gap-2 whitespace-nowrap rounded-2xl border border-border bg-surface px-3 py-2 text-xs font-semibold shadow-soft"
-                  style={{ top: pos.top, left: pos.left, ["--r" as string]: pos.r, animationDelay: `${pos.d}s` } as CSSProperties}
-                >
-                  <span className="grid size-6 place-items-center rounded-full bg-danger-soft text-danger">
-                    <PhoneMissed className="size-3.5" />
+            <div className="relative mt-6 flex h-44 flex-col overflow-hidden rounded-2xl border border-border bg-surface" aria-hidden>
+              <div className="relative z-10 flex shrink-0 items-center justify-between gap-2 border-b border-border bg-surface px-3 py-2 text-xs font-semibold">
+                <span className="inline-flex min-w-0 items-center gap-1.5 truncate">
+                  <MessagesSquare className="size-3.5 text-muted" /> Cargo · Group
+                </span>
+                <span className="shrink-0 rounded-full bg-danger px-2 py-0.5 text-[10px] text-white tabular-nums">
+                  999+ {p.unread}
+                </span>
+              </div>
+              <div className="min-h-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_70%,transparent)]">
+              <div className="anim-chat-scroll flex flex-col gap-1.5 p-3">
+                {[...p.chats, ...p.chats].map((msg, i) => (
+                  <span
+                    key={i}
+                    className={`max-w-[85%] truncate rounded-2xl px-3 py-1.5 text-xs ${i % 2 ? "self-end rounded-tr-sm bg-foreground/[0.06] text-muted" : "rounded-tl-sm bg-surface-2"} ${i % 5 === 4 ? "font-semibold text-danger" : ""}`}
+                  >
+                    {msg}
                   </span>
-                  {p.missed}
-                  <span className="rounded-full bg-danger px-1.5 text-[10px] text-white tabular-nums">{3 + i * 2}</span>
-                </span>
-              ))}
-              {[
-                { top: "8%", right: "0%", r: "3deg" },
-                { top: "52%", right: "4%", r: "-3deg" },
-              ].map((pos, i) => (
-                <span
-                  key={i}
-                  className="absolute inline-flex max-w-[60%] items-center gap-2 rounded-2xl max-sm:hidden rounded-tr-sm bg-foreground/[0.06] px-3 py-2 text-xs text-muted"
-                  style={{ top: pos.top, right: pos.right, transform: `rotate(${pos.r})` }}
-                >
-                  <MessageCircle className="size-3.5 shrink-0" />
-                  <span className="truncate">{p.chat}</span>
-                </span>
-              ))}
+                ))}
+              </div>
+              </div>
             </div>
 
             <ul className="mt-6 space-y-3">
@@ -76,18 +65,35 @@ export function Problem({ t }: { t: Dictionary }) {
             <div aria-hidden className="absolute -top-24 -right-24 size-64 rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--brand)_18%,transparent),transparent_70%)]" />
             <p className="relative inline-flex rounded-full bg-accent-soft px-3 py-1 text-xs font-bold tracking-wide text-accent-strong uppercase">{p.afterLabel}</p>
 
-            <div className="relative mt-6 grid h-40 grid-cols-[minmax(0,1fr)] place-items-center" aria-hidden>
-              <div className="wait-reveal anim-pop flex w-full max-w-sm items-center gap-3 rounded-2xl border border-border bg-surface p-3.5 shadow-lift" style={{ animationDelay: "500ms" }}>
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand text-white shadow-glow">
-                  <BellRing className="size-5" />
+            <div className="relative mt-6 h-44 overflow-hidden rounded-2xl border border-border bg-surface p-3 shadow-soft" aria-hidden>
+              <div className="flex flex-wrap gap-1.5">
+                <span className="inline-flex items-center gap-1 rounded-full border border-accent/40 bg-accent-soft px-2.5 py-1 text-[11px] font-semibold text-accent-strong">
+                  <SlidersHorizontal className="size-3" /> {t.hero.visual.filter}
                 </span>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold">{t.hero.visual.matchTitle}</p>
-                  <p className="truncate text-xs text-muted">{t.hero.visual.matchBody}</p>
-                </div>
-                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-success-soft text-success">
-                  <Check className="size-4" strokeWidth={3} />
+                <span className="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-[11px] font-semibold">
+                  <ArrowDownUp className="size-3" /> {t.hero.visual.sort}
                 </span>
+              </div>
+              <div className="mt-2.5 space-y-1.5">
+                {[
+                  [t.cities.yerevan, t.cities.moscow, t.trucks.tent, "20", "2 400"],
+                  [t.cities.gyumri, t.cities.tbilisi, t.trucks.reefer, "12", "450"],
+                  [t.cities.yerevan, t.cities.krasnodar, t.trucks.flatbed, "22", "1 300"],
+                ].map(([from, to, truck, w, price], i) => (
+                  <div
+                    key={i}
+                    className="wait-reveal anim-pop flex items-center gap-2 rounded-xl bg-surface-2 px-3 py-2 text-xs"
+                    style={{ animationDelay: `${400 + i * 160}ms` }}
+                  >
+                    <span className="truncate font-semibold">
+                      {from} → {to}
+                    </span>
+                    <span className="truncate text-muted">
+                      {truck} · {w} {t.common.t}
+                    </span>
+                    <span className="ml-auto shrink-0 font-bold tabular-nums">${price}</span>
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -104,16 +110,6 @@ export function Problem({ t }: { t: Dictionary }) {
           </article>
         </div>
 
-        {/* Insider story */}
-        <div data-reveal className="mx-auto mt-8 flex max-w-4xl flex-col gap-4 rounded-3xl border border-border bg-surface p-6 shadow-soft sm:flex-row sm:items-center sm:p-7">
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand to-accent text-white shadow-glow">
-            <Building2 className="size-6" aria-hidden />
-          </span>
-          <div>
-            <h3 className="font-bold">{p.insiderTitle}</h3>
-            <p className="mt-1 text-[15px] leading-relaxed text-muted">{p.insiderBody}</p>
-          </div>
-        </div>
       </div>
     </section>
   );

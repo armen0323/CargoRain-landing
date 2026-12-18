@@ -504,124 +504,6 @@ html[lang="ru"] .hero-title {
   animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-/* ---------- Mascot ---------- */
-/* Calm, slow motion: a dispatcher, not a cartoon. Everything stops under prefers-reduced-motion. */
-.mascot * {
-  transition:
-    opacity 0.3s ease,
-    transform 0.3s ease;
-}
-.mascot-body {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: mascot-float 4.8s ease-in-out infinite;
-}
-.mascot-shadow {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mascot-shadow 4.8s ease-in-out infinite;
-}
-.mascot-eyes {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mascot-blink 6s ease-in-out infinite;
-}
-.mascot-wave {
-  animation: mascot-wave 2.4s ease-out infinite;
-}
-.mascot-wave--2 {
-  animation-delay: 0.4s;
-}
-/* found: the match ring slowly turns and the route "flows" toward the load */
-.mascot-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mascot-spin 8s linear infinite;
-}
-.mascot-route {
-  animation: mascot-flow 1.2s linear infinite;
-}
-.mascot-ping {
-  transform-box: fill-box;
-  transform-origin: center;
-  opacity: 0;
-  animation: mascot-ping 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
-}
-.mascot-ping--2 {
-  animation-delay: 1.2s;
-}
-.mascot--found .mascot-eyes {
-  animation-duration: 8s;
-}
-.mascot--sleep .mascot-body {
-  animation-duration: 7s;
-}
-.mascot-z {
-  opacity: 0;
-  animation: mascot-z 3.6s ease-in-out infinite;
-}
-.mascot-badge {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: pop-in 0.5s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-@keyframes mascot-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
-}
-@keyframes mascot-shadow {
-  0%, 100% { transform: scaleX(1); opacity: 0.14; }
-  50% { transform: scaleX(0.88); opacity: 0.09; }
-}
-@keyframes mascot-blink {
-  0%, 94%, 100% { transform: scaleY(1); }
-  97% { transform: scaleY(0.15); }
-}
-@keyframes mascot-wave {
-  0% { opacity: 0; transform: translateY(4px); }
-  35% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(-3px); }
-}
-@keyframes mascot-ping {
-  0% { transform: scale(1); opacity: 0.85; }
-  100% { transform: scale(2.6); opacity: 0; }
-}
-@keyframes mascot-spin {
-  to { transform: rotate(360deg); }
-}
-@keyframes mascot-flow {
-  to { stroke-dashoffset: -8; }
-}
-@keyframes mascot-z {
-  0% { opacity: 0; transform: translate(0, 4px); }
-  40% { opacity: 0.55; }
-  100% { opacity: 0; transform: translate(4px, -6px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mascot,
-  .mascot * {
-    animation: none !important;
-    transition: none !important;
-  }
-  .mascot-z {
-    opacity: 0.5;
-  }
-  .mascot-ping {
-    opacity: 0;
-  }
-}
-
-/* A/B experiment: variant without the mascot shows the plain icon instead */
-.mascot-alt {
-  display: none;
-}
-html.no-mascot .mascot-slot {
-  display: none !important;
-}
-html.no-mascot .mascot-alt {
-  display: revert-layer;
-}
-
 /* Soft, contained halo (stays within ~25% of its box, never over nearby text) */
 @keyframes halo {
   0% { transform: scale(0.92); opacity: 0.9; }
@@ -650,5 +532,19 @@ html.no-mascot .mascot-alt {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
+  }
+}
+
+/* Problem section: an endless, generic chat feed (no real messenger UI) */
+@keyframes chat-scroll {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+.anim-chat-scroll {
+  animation: chat-scroll 18s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim-chat-scroll {
+    animation: none;
   }
 }

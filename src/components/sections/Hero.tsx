@@ -1,13 +1,12 @@
-import { ArrowRight, BadgeCheck, BellRing, Check, Layers, MapPin, Package, Phone, SlidersHorizontal, Truck } from "lucide-react";
+import { ArrowDownUp, ArrowRight, BadgeCheck, BellRing, Check, MapPin, Phone, SlidersHorizontal, Users } from "lucide-react";
 import type { CSSProperties } from "react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import { signupUrl } from "@/lib/config";
-import { Mascot } from "../Mascot";
+import { signupHref } from "@/lib/config";
 import { RouteMap } from "../RouteMap";
 import { heroLoads, LoadCard } from "../mock/LoadCard";
 import { ButtonLink, cx, delay } from "../ui/primitives";
 
-export function Hero({ t }: { t: Dictionary }) {
+export function Hero({ t, lang }: { t: Dictionary; lang: string }) {
   const h = t.hero;
   return (
     <section id="product" className="relative isolate overflow-hidden pt-24 pb-16 sm:pt-32 sm:pb-20">
@@ -17,12 +16,12 @@ export function Hero({ t }: { t: Dictionary }) {
         <div className="max-w-2xl">
           <p className="anim-fade-up inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 py-1 pr-3 pl-1 text-xs font-semibold shadow-soft backdrop-blur">
             <span className="grid size-5 place-items-center rounded-full bg-brand text-white">
-              <Truck className="size-3" aria-hidden />
+              <Users className="size-3" aria-hidden />
             </span>
             {h.category}
           </p>
 
-          <h1 className="hero-title anim-rise mt-5 text-[2.4rem] leading-[1.04] sm:mt-6 font-bold tracking-[-0.035em] text-balance sm:text-6xl lg:text-[4.25rem]" style={{ animationDelay: "80ms" }}>
+          <h1 className="hero-title anim-rise mt-5 text-[2.15rem] leading-[1.06] sm:mt-6 font-bold tracking-[-0.03em] text-balance sm:text-5xl lg:text-[3.6rem]" style={{ animationDelay: "80ms" }}>
             {h.titleTop} <span className="text-gradient">{h.titleAccent}</span>
           </h1>
 
@@ -31,54 +30,31 @@ export function Hero({ t }: { t: Dictionary }) {
           </p>
 
           <div className="anim-fade-up mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center sm:gap-6" style={{ animationDelay: "240ms" }}>
-            <ButtonLink href={signupUrl} size="lg" className="group" data-track="start_free" data-track-location="hero">
-              {t.common.startFree}
+            <ButtonLink href={signupHref(lang)} size="lg" className="group" data-track="get_docket" data-track-location="hero">
+              {t.common.getDocket}
               <ArrowRight className="size-[18px] transition-transform group-hover:translate-x-0.5" aria-hidden />
             </ButtonLink>
             <a
-              href="#apps"
-              data-track="get_app"
+              href="#how"
+              data-track="see_how"
               data-track-location="hero"
-              className="group hidden min-h-10 items-center gap-1.5 text-sm font-semibold text-muted transition-colors hover:text-foreground sm:inline-flex"
+              className="group inline-flex min-h-10 items-center justify-center gap-1.5 text-sm font-semibold text-muted transition-colors hover:text-foreground sm:justify-start"
             >
-              {t.common.getApp}
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+              {t.common.seeHow}
+              <ArrowRight className="size-4 rotate-90 transition-transform group-hover:translate-y-0.5" aria-hidden />
             </a>
           </div>
 
           <ul className="anim-fade-up mt-5 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-muted sm:text-sm" style={{ animationDelay: "300ms" }}>
-            {h.trust.map((item, i) => (
+            {h.micro.map((item, i) => (
               <li key={item} className="inline-flex items-center gap-1.5">
-                {i === 0 ? <BadgeCheck className="size-4 text-success" aria-hidden /> : <Check className="size-4 text-success" aria-hidden />}
+                {i === 1 ? <BadgeCheck className="size-4 text-success" aria-hidden /> : <Check className="size-4 text-success" aria-hidden />}
                 {item}
               </li>
             ))}
           </ul>
 
           <MatchToast t={t} className="anim-pop mt-6 sm:hidden" style={{ animationDelay: "700ms" }} />
-
-          <nav aria-label={h.roles.label} className="anim-fade-up mt-7 flex sm:mt-8 flex-wrap items-center gap-2 text-sm" style={{ animationDelay: "320ms" }}>
-            <span className="mr-1 font-medium text-muted">{h.roles.label}</span>
-            {(
-              [
-                ["shipper", h.roles.shipper, Package],
-                ["carrier", h.roles.carrier, Truck],
-                ["combo", h.roles.combo, Layers],
-              ] as const
-            ).map(([key, label, Icon]) => (
-              <a
-                key={key}
-                href={`#for-${key}`}
-                data-track="role_pick"
-                data-track-location={key}
-                className="group inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border bg-surface/80 px-3.5 py-2 font-semibold shadow-soft backdrop-blur transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-accent"
-              >
-                <Icon className="size-4 text-accent-strong" aria-hidden />
-                {label}
-                <ArrowRight className="size-3.5 -translate-x-1 opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100" aria-hidden />
-              </a>
-            ))}
-          </nav>
         </div>
 
         <HeroVisual t={t} />
@@ -144,7 +120,9 @@ function HeroVisual({ t }: { t: Dictionary }) {
           <span className="inline-flex items-center gap-1.5">
             <MapPin className="size-3.5 text-accent" aria-hidden /> {v.routeLabel}
           </span>
-          <span className="text-muted tabular-nums">≈ 2 240 {t.common.km}</span>
+          <span className="text-muted tabular-nums">
+            ≈ 2 240 {t.common.km} · {v.driveTime.replace(/^≈\s*/, "")}
+          </span>
         </div>
         <RouteMap
           view="corridor"
@@ -158,17 +136,10 @@ function HeroVisual({ t }: { t: Dictionary }) {
           motion
           className="block aspect-[260/505] h-auto w-full"
         />
-        <div className="flex items-center justify-between px-4 py-3 text-xs text-muted">
-          <span>{v.driveTime}</span>
-          <span className="inline-flex gap-1">
-            <span className="size-1.5 rounded-full bg-brand" />
-            <span className="size-1.5 rounded-full bg-accent" />
-          </span>
-        </div>
       </div>
 
       {/* Board card (front) */}
-      <div className="anim-fade-up card relative z-10 overflow-hidden p-3 shadow-lift sm:mt-28 sm:w-[74%] sm:p-4" style={{ animationDelay: "150ms" }}>
+      <div className="anim-fade-up card relative z-10 overflow-hidden p-3 shadow-lift sm:mt-28 sm:w-[74%] sm:p-4 sm:pb-16" style={{ animationDelay: "150ms" }}>
         <div className="flex items-center justify-between gap-2 px-1 pb-3">
           <p className="flex items-center gap-2 text-sm font-semibold">
             <span className="relative flex size-2.5">
@@ -186,6 +157,9 @@ function HeroVisual({ t }: { t: Dictionary }) {
           <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent-strong">
             <SlidersHorizontal className="size-3" aria-hidden /> {v.filter}
           </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 text-xs font-semibold">
+            <ArrowDownUp className="size-3" aria-hidden /> {v.sort}
+          </span>
           <span className="h-6 flex-1 rounded-full bg-surface-2" />
         </div>
         <div className="flex flex-col gap-2.5">
@@ -196,7 +170,7 @@ function HeroVisual({ t }: { t: Dictionary }) {
               t={cardT}
               compact={i > 1}
               highlight={i === 0}
-              className={`anim-slide-card ${i > 2 ? "hidden" : ""}`}
+              className={`anim-slide-card ${i > 2 ? "hidden" : i === 2 ? "sm:hidden" : ""}`}
               style={{ animationDelay: `${600 + i * 180}ms` }}
             />
           ))}
@@ -204,7 +178,7 @@ function HeroVisual({ t }: { t: Dictionary }) {
       </div>
 
       {/* Match notification: appears early and mid-board, so it lands inside the first screen */}
-      <MatchToast t={t} float className="anim-pop absolute top-[58%] -right-3 z-20 hidden w-[21rem] sm:block lg:-right-6" style={{ animationDelay: "1.1s" }} />
+      <MatchToast t={t} float className="anim-pop absolute -bottom-8 left-4 z-20 hidden w-[min(24rem,88%)] sm:block" style={{ animationDelay: "1.1s" }} />
     </div>
   );
 }
@@ -214,10 +188,7 @@ function MatchToast({ t, className, style, float }: { t: Dictionary; className?:
   return (
     <div className={className} style={style}>
       <div className={cx("flex items-start gap-3 rounded-2xl border border-border bg-surface/95 p-3.5 shadow-lift backdrop-blur", float && "anim-float")}>
-        <span className="mascot-slot -my-2 -ml-1 shrink-0">
-          <Mascot state="found" size={46} />
-        </span>
-        <span className="mascot-alt grid size-10 shrink-0 place-items-center rounded-xl bg-brand text-white shadow-glow">
+        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand text-white shadow-glow">
           <BellRing className="size-5" aria-hidden />
         </span>
         <div className="min-w-0 flex-1">

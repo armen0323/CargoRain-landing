@@ -4,7 +4,7 @@ import { Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { localeNames, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import { loginUrl, signupUrl } from "@/lib/config";
+import { loginUrl, signupHref } from "@/lib/config";
 import { ButtonLink, cx, Logo } from "./ui/primitives";
 
 type Props = { lang: Locale; nav: Dictionary["nav"]; common: Dictionary["common"] };
@@ -83,7 +83,7 @@ export function Header({ lang, nav, common }: Props) {
   const links = [
     { href: "#how", label: nav.howItWorks },
     { href: "#features", label: nav.features },
-    { href: "#coverage", label: nav.coverage },
+    { href: "#pricing", label: nav.pricing },
     { href: "#faq", label: nav.faq },
   ];
 
@@ -92,7 +92,7 @@ export function Header({ lang, nav, common }: Props) {
   const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
   const navRef = useRef<HTMLElement>(null);
   useEffect(() => {
-    const ids = ["how", "features", "coverage", "faq"];
+    const ids = ["how", "features", "pricing", "faq"];
     const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
     if (!els.length || !("IntersectionObserver" in window)) return;
     const visible = new Map<string, boolean>();
@@ -156,8 +156,8 @@ export function Header({ lang, nav, common }: Props) {
             {common.signIn}
           </a>
           <span className="hidden sm:block">
-            <ButtonLink href={signupUrl} data-track="start_free" data-track-location="header">
-              {common.startFree}
+            <ButtonLink href={signupHref(lang)} data-track="get_docket" data-track-location="header">
+              {common.getDocket}
             </ButtonLink>
           </span>
           <button
@@ -193,8 +193,8 @@ export function Header({ lang, nav, common }: Props) {
                 {common.signIn}
               </a>
             </div>
-            <ButtonLink href={signupUrl} size="lg" className="mt-6 w-full" data-track="start_free" data-track-location="mobile_menu">
-              {common.startFree}
+            <ButtonLink href={signupHref(lang)} size="lg" className="mt-6 w-full" data-track="get_docket" data-track-location="mobile_menu">
+              {common.getDocket}
             </ButtonLink>
           </nav>
         </div>

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "CargoRain — One board. Every load, every lane.";
+export const alt = "CargoRain — All-in-one platform for 3PL companies";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -27,10 +27,10 @@ export default function OpengraphImage() {
           CargoRain
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.02, letterSpacing: -2 }}>One board.</div>
-          <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.02, letterSpacing: -2, opacity: 0.85 }}>Every load, every lane.</div>
+          <div style={{ fontSize: 72, fontWeight: 800, lineHeight: 1.04, letterSpacing: -2 }}>Stop searching for loads</div>
+          <div style={{ fontSize: 72, fontWeight: 800, lineHeight: 1.04, letterSpacing: -2, opacity: 0.85 }}>in hundreds of chats.</div>
         </div>
-        <div style={{ display: "flex", gap: 16, fontSize: 28, opacity: 0.9 }}>Load board for Armenia & the CIS · Web · iOS · Android</div>
+        <div style={{ display: "flex", gap: 16, fontSize: 28, opacity: 0.9 }}>All-in-one platform for 3PL companies · Board · Docket · Community</div>
       </div>
     ),
     size,

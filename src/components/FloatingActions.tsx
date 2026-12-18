@@ -3,15 +3,14 @@
 import { ArrowRight, Mail, MessageCircle, Send, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import { contactChannels, signupUrl, siteConfig } from "@/lib/config";
-import { Mascot } from "./Mascot";
+import { contactChannels, signupHref, siteConfig } from "@/lib/config";
 import { WhatsAppIcon } from "./ui/icons";
 import { cx } from "./ui/primitives";
 
-type Props = { contact: Dictionary["contact"]; startFree: string };
+type Props = { contact: Dictionary["contact"]; getDocket: string; lang: string };
 
-/** Contact popover (all sizes) + sticky "Start free" bar on phones once the hero is scrolled past. */
-export function FloatingActions({ contact, startFree }: Props) {
+/** Contact popover (all sizes) + sticky "Get Your Docket" bar on phones once the hero is scrolled past. */
+export function FloatingActions({ contact, getDocket, lang }: Props) {
   const [open, setOpen] = useState(false);
   const [showBar, setShowBar] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -24,6 +23,18 @@ export function FloatingActions({ contact, startFree }: Props) {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Any element with data-open-contact (e.g. the Individual plan) opens this panel
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if ((e.target as HTMLElement).closest("[data-open-contact]")) {
+        e.stopPropagation();
+        setOpen(true);
+      }
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
   }, []);
 
   useEffect(() => {
@@ -69,9 +80,6 @@ export function FloatingActions({ contact, startFree }: Props) {
           className="anim-pop fixed right-4 bottom-24 z-[70] w-[min(20rem,calc(100vw-2rem))] rounded-3xl border border-border bg-surface p-5 shadow-lift sm:right-6 sm:bottom-24"
         >
           <div className="flex items-start justify-between gap-3">
-            <span className="mascot-slot -mt-1 -ml-1 text-foreground">
-              <Mascot state="greeting" size={44} />
-            </span>
             <div className="flex-1">
               <p className="font-bold">{contact.title}</p>
               <p className="mt-1 text-sm text-muted">{contact.subtitle}</p>
@@ -125,8 +133,8 @@ export function FloatingActions({ contact, startFree }: Props) {
         inert={!(showBar || open)}
       >
         <div className="flex gap-2">
-          <a href={signupUrl} data-track="start_free" data-track-location="sticky_bar" className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-brand font-semibold text-white shadow-glow">
-            {startFree}
+          <a href={signupHref(lang)} data-track="get_docket" data-track-location="sticky_bar" className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-brand font-semibold text-white shadow-glow">
+            {getDocket}
             <ArrowRight className="size-4" aria-hidden />
           </a>
           <button

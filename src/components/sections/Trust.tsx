@@ -1,14 +1,13 @@
-import { Ban, Building2, Eye, Package, ShieldCheck, Truck, UserCheck } from "lucide-react";
+import { Ban, EyeOff, Scale, ShieldCheck } from "lucide-react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import { Mascot } from "../Mascot";
 import { delay, Eyebrow } from "../ui/primitives";
 
-const stepIcons = [Building2, UserCheck, Eye, Ban];
+const stepIcons = [ShieldCheck, EyeOff, Scale, Ban];
 
 export function Trust({ t }: { t: Dictionary }) {
   const tr = t.trust;
   return (
-    <section aria-labelledby="trust-title" className="relative py-20 sm:py-28">
+    <section id="trust" aria-labelledby="trust-title" className="relative py-20 sm:py-28">
       <div className="container-x">
         <div className="relative overflow-hidden rounded-[32px] bg-[oklch(0.2_0.06_264)] px-6 py-14 text-white sm:px-12 sm:py-20 dark:bg-surface">
           <div aria-hidden className="bg-grid absolute inset-0 opacity-40 [--grid-line:rgb(255_255_255/0.06)]" />
@@ -25,10 +24,7 @@ export function Trust({ t }: { t: Dictionary }) {
               <div className="relative mx-auto mt-10 size-36 sm:mx-0 sm:mt-14 sm:size-44" aria-hidden>
                 <span className="anim-halo absolute inset-0 rounded-full border border-white/25" />
                 <span className="anim-halo absolute inset-0 rounded-full border border-white/20" style={{ animationDelay: "1.6s" }} />
-                <span className="mascot-slot absolute inset-3 grid place-items-center rounded-full bg-[radial-gradient(circle_at_50%_35%,rgb(255_255_255/0.2),rgb(255_255_255/0.05)_70%)] text-white ring-1 ring-white/20">
-                  <Mascot state="verified" size={100} className="h-auto w-20 translate-y-1 sm:w-auto drop-shadow-[0_6px_18px_rgb(80_130_255/0.55)]" />
-                </span>
-                <span className="mascot-alt absolute inset-6 grid place-items-center rounded-full bg-brand shadow-glow">
+                <span className="absolute inset-6 grid place-items-center rounded-full bg-brand shadow-glow">
                   <ShieldCheck className="size-16" strokeWidth={1.5} />
                 </span>
               </div>
@@ -55,19 +51,6 @@ export function Trust({ t }: { t: Dictionary }) {
                 })}
               </ol>
 
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                {[
-                  { icon: Package, title: tr.shippersTitle, body: tr.shippersBody },
-                  { icon: Truck, title: tr.carriersTitle, body: tr.carriersBody },
-                ].map(({ icon: Icon, title, body }, i) => (
-                  <div key={title} data-reveal style={delay(450 + i * 100)} className="rounded-2xl bg-white p-5 text-[oklch(0.2_0.03_262)] dark:bg-background dark:text-foreground">
-                    <p className="flex items-center gap-2 font-semibold">
-                      <Icon className="size-4 text-brand dark:text-accent" aria-hidden /> {title}
-                    </p>
-                    <p className="mt-2 text-sm leading-relaxed opacity-75">{body}</p>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         </div>

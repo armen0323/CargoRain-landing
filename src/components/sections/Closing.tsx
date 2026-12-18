@@ -1,15 +1,15 @@
 import { ArrowRight, Check, Mail, Plus } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import { loginUrl, signupUrl, siteConfig } from "@/lib/config";
+import { loginUrl, signupHref, siteConfig } from "@/lib/config";
 import { LangSwitcher } from "../Header";
 import { StoreBadges } from "../ui/StoreBadges";
 import { ButtonLink, delay, Logo, SectionHeading } from "../ui/primitives";
 
-export function EarlyAccess({ t }: { t: Dictionary }) {
+export function EarlyAccess({ t, lang }: { t: Dictionary; lang: string }) {
   const e = t.early;
   return (
-    <section aria-labelledby="early-title" className="relative py-20 sm:py-28">
+    <section id="get-started" aria-labelledby="early-title" className="relative py-20 sm:py-28">
       <div className="container-x">
         <div data-reveal className="relative isolate overflow-hidden rounded-[32px] bg-brand px-6 py-16 text-center text-white sm:px-12 sm:py-24">
           <div aria-hidden className="absolute inset-0 -z-10">
@@ -33,11 +33,10 @@ export function EarlyAccess({ t }: { t: Dictionary }) {
             ))}
           </ul>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <ButtonLink href={signupUrl} size="lg" variant="inverse" className="group" data-track="start_free" data-track-location="early_access">
-              {t.common.startFree}
+            <ButtonLink href={signupHref(lang)} size="lg" variant="inverse" className="group" data-track="get_docket" data-track-location="final_cta">
+              {t.common.getDocket}
               <ArrowRight className="size-[18px] transition-transform group-hover:translate-x-0.5" aria-hidden />
             </ButtonLink>
-            <StoreBadges t={t.common} tone="light" className="justify-center" />
           </div>
         </div>
       </div>
@@ -73,10 +72,10 @@ export function Footer({ t, lang }: { t: Dictionary; lang: Locale }) {
   const year = 2026;
   return (
     <footer className="border-t border-border bg-surface">
-      <div className="container-x grid grid-cols-2 gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div className="col-span-2 md:col-span-1">
+      <div className="container-x grid grid-cols-1 gap-10 py-14 min-[440px]:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="min-[440px]:col-span-2 md:col-span-1">
           <Logo />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">{f.about}</p>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">{f.blurb}</p>
           <p className="mt-4 text-sm font-semibold">{f.tagline}</p>
           <StoreBadges t={t.common} className="mt-6" />
         </div>
@@ -85,14 +84,14 @@ export function Footer({ t, lang }: { t: Dictionary; lang: Locale }) {
           links={[
             { href: "#how", label: t.nav.howItWorks },
             { href: "#features", label: t.nav.features },
-            { href: "#coverage", label: t.nav.coverage },
+            { href: "#pricing", label: t.nav.pricing },
             { href: "#faq", label: t.nav.faq },
           ]}
         />
         <FooterCol
           title={f.company}
           links={[
-            { href: signupUrl, label: t.common.startFree },
+            { href: signupHref(lang), label: t.common.getDocket },
             { href: loginUrl, label: t.common.signIn },
             { href: `mailto:${siteConfig.contactEmail}`, label: f.contact },
           ]}
@@ -100,13 +99,14 @@ export function Footer({ t, lang }: { t: Dictionary; lang: Locale }) {
         <FooterCol
           title={f.legal}
           links={[
-            { href: `${siteConfig.appUrl}/terms`, label: f.terms },
-            { href: `${siteConfig.appUrl}/privacy`, label: f.privacy },
+            { href: `${siteConfig.appUrl}/legal/terms`, label: f.terms },
+            { href: `${siteConfig.appUrl}/legal/privacy`, label: f.privacy },
+            { href: `${siteConfig.appUrl}/legal/about`, label: f.about },
           ]}
         />
       </div>
       <div className="border-t border-border">
-        <div className="container-x flex flex-col items-center justify-between gap-4 py-6 text-sm text-muted sm:flex-row">
+        <div className="container-x flex flex-col items-center justify-between gap-4 pt-6 pb-28 text-sm text-muted sm:flex-row sm:pb-24">
           <div>
             <p>
               © {year} CargoRain. {f.rights}

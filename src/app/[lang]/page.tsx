@@ -1,16 +1,17 @@
 import { notFound } from "next/navigation";
 import { Analytics } from "@/components/Analytics";
+import { AttributionLinks } from "@/components/AttributionLinks";
 import { FloatingActions } from "@/components/FloatingActions";
 import { Header } from "@/components/Header";
 import { RevealObserver } from "@/components/RevealObserver";
-import { Audience } from "@/components/sections/Audience";
 import { EarlyAccess, Faq, Footer } from "@/components/sections/Closing";
-import { Coverage } from "@/components/sections/Coverage";
 import { Features } from "@/components/sections/Features";
 import { Hero } from "@/components/sections/Hero";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Problem } from "@/components/sections/Problem";
+import { Solution } from "@/components/sections/Solution";
 import { Platforms } from "@/components/sections/Platforms";
+import { Pricing } from "@/components/sections/Pricing";
 import { ProductFilm } from "@/components/sections/ProductFilm";
 import { Trust } from "@/components/sections/Trust";
 import { hasLocale } from "@/i18n/config";
@@ -30,10 +31,9 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
         "@type": "SoftwareApplication",
         name: siteConfig.name,
         applicationCategory: "BusinessApplication",
-        operatingSystem: "Web, iOS, Android",
+        operatingSystem: "Web",
         description: t.meta.description,
         inLanguage: ["hy", "ru", "en"],
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: t.hero.badge },
       },
       {
         "@type": "FAQPage",
@@ -49,20 +49,21 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
       </a>
       <Header lang={lang} nav={t.nav} common={t.common} />
       <main id="main">
-        <Hero t={t} />
+        <Hero t={t} lang={lang} />
         <Problem t={t} />
-        <Audience t={t} />
-        <HowItWorks t={t} />
-        <ProductFilm t={t} />
+        <Solution t={t} />
         <Features t={t} />
-        <Coverage t={t} />
-        <Trust t={t} />
+        <ProductFilm t={t} />
+        <HowItWorks t={t} />
         <Platforms t={t} />
-        <EarlyAccess t={t} />
+        <Trust t={t} />
+        <Pricing t={t} lang={lang} />
         <Faq t={t} />
+        <EarlyAccess t={t} lang={lang} />
       </main>
       <Footer t={t} lang={lang} />
-      <FloatingActions contact={t.contact} startFree={t.common.startFree} />
+      <FloatingActions contact={t.contact} getDocket={t.common.getDocket} lang={lang} />
+      <AttributionLinks />
       <RevealObserver />
       <Analytics t={t.consent} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
