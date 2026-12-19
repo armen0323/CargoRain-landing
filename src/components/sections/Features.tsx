@@ -1,9 +1,23 @@
 import { ArrowDownUp, BadgeCheck, Ban, BellRing, Bookmark, Check, Clock, Hash, LayoutGrid, Mail, MapPin, MessageCircle, MessagesSquare, Phone, Search, SlidersHorizontal, Star, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import { RouteMap } from "../RouteMap";
+import { photos } from "@/lib/photos";
+import { Photo } from "../ui/Photo";
 import { cx, delay, SectionHeading } from "../ui/primitives";
 import { BoardDemo } from "./BoardDemo";
+import { CompassRadius } from "./CompassRadius";
+import { FilterLens } from "./FilterLens";
+
+/** The heading of a spotlight: icon, title, body — the same shape wherever it sits. */
+function Lead({ icon, title, body, className }: { icon: ReactNode; title: string; body: string; className?: string }) {
+  return (
+    <div className={className}>
+      <span className="grid size-11 place-items-center rounded-2xl bg-accent-soft text-accent-strong">{icon}</span>
+      <h4 className="mt-5 text-xl font-bold tracking-tight text-balance sm:text-2xl">{title}</h4>
+      <p className="mt-2.5 max-w-prose text-[15px] leading-relaxed text-pretty text-muted">{body}</p>
+    </div>
+  );
+}
 
 function Tile({ icon, title, body, badge, children, className, d = 0 }: { icon: ReactNode; title: string; body: string; badge?: string; children?: ReactNode; className?: string; d?: number }) {
   return (
@@ -41,11 +55,47 @@ export function Features({ t }: { t: Dictionary }) {
 
         {/* Pillar 1 — Board */}
         <Group icon={<LayoutGrid className="size-4" aria-hidden />} label={f.groups.board}>
-          <Tile icon={<SlidersHorizontal className="size-5" />} title={f.board.title} body={f.board.body} className="md:col-span-2 lg:col-span-4">
-            <BoardDemo t={t} />
-          </Tile>
+          {/* The filter is the pillar's headline: the words on one side, the same thing to try by hand on the other */}
+          <article data-reveal className="card overflow-hidden p-6 sm:p-8 md:col-span-2 lg:col-span-6">
+            <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-10">
+              {/* Every lane at once, seen from above — the view a filter gives a dispatcher; the words sit on it */}
+              <div className="relative isolate flex min-h-80 overflow-hidden rounded-2xl border border-border">
+                <Photo
+                  src={photos.interchange}
+                  sizes="(min-width: 1024px) 40vw, 92vw"
+                  position="absolute"
+                  className="inset-0 -z-10"
+                  imgClassName="object-[50%_45%]"
+                >
+                  <span className="absolute inset-0 bg-[linear-gradient(to_top,oklch(0.14_0.03_262/0.94),oklch(0.14_0.03_262/0.72)_46%,oklch(0.14_0.03_262/0.2))]" />
+                </Photo>
+                <div className="relative flex flex-1 flex-col justify-end p-6 sm:p-8">
+                  <span className="grid size-11 place-items-center rounded-2xl bg-brand text-white shadow-glow">
+                    <SlidersHorizontal className="size-5" aria-hidden />
+                  </span>
+                  <h4 className="mt-5 text-xl font-bold tracking-tight text-balance text-white sm:text-2xl">{f.board.title}</h4>
+                  <p className="mt-2.5 max-w-prose text-[15px] leading-relaxed text-pretty text-white/80">{f.board.body}</p>
+                </div>
+              </div>
+              <BoardDemo t={t} />
+            </div>
+          </article>
 
-          <Tile icon={<BellRing className="size-5" />} title={f.matching.title} body={f.matching.body} className="lg:col-span-2 lg:row-span-2" d={100}>
+          {/* Two things worth watching rather than reading, given equal room side by side */}
+          <article data-reveal className="card overflow-hidden p-6 sm:p-8 md:col-span-2 lg:col-span-6">
+            <div className="grid gap-10 lg:grid-cols-2">
+              <div>
+                <FilterLens t={t} />
+                <Lead className="mt-6" icon={<Search className="size-5" aria-hidden />} title={t.filterLens.title} body={t.filterLens.body} />
+              </div>
+              <div>
+                <CompassRadius t={t} />
+                <Lead className="mt-6" icon={<MapPin className="size-5" aria-hidden />} title={f.map.title} body={f.map.body} />
+              </div>
+            </div>
+          </article>
+
+          <Tile icon={<BellRing className="size-5" />} title={f.matching.title} body={f.matching.body} className="lg:col-span-3" d={100}>
             <p className="text-xs font-semibold tracking-wide text-muted uppercase">{f.matching.rulesTitle}</p>
             <ul className="mt-3 space-y-2.5">
               {f.matching.rules.map((r, i) => (
@@ -84,7 +134,7 @@ export function Features({ t }: { t: Dictionary }) {
             </div>
           </Tile>
 
-          <Tile icon={<ArrowDownUp className="size-5" />} title={f.sort.title} body={f.sort.body} className="lg:col-span-2" d={50}>
+          <Tile icon={<ArrowDownUp className="size-5" />} title={f.sort.title} body={f.sort.body} className="lg:col-span-3" d={50}>
             <ul className="space-y-1.5" aria-hidden>
               {f.sort.options.map((o, i) => (
                 <li key={o} className={cx("flex items-center justify-between rounded-xl px-3 py-2 text-sm font-semibold", i === 1 ? "bg-brand text-white" : "bg-surface-2")}>
@@ -95,20 +145,6 @@ export function Features({ t }: { t: Dictionary }) {
             </ul>
           </Tile>
 
-          <Tile icon={<MapPin className="size-5" />} title={f.map.title} body={f.map.body} className="lg:col-span-2" d={100}>
-            <RouteMap
-              view="caucasus"
-              route="yerevanTbilisi"
-              idPrefix="feat"
-              viewBox={[352, 455, 86, 66]}
-              u={0.42}
-              from={{ key: "yerevan", label: t.cities.yerevan, dx: -10, dy: 4, anchor: "end" }}
-              to={{ key: "tbilisi", label: t.cities.tbilisi, dx: 10, dy: 4 }}
-              badge={{ text: `≈ 280 ${t.common.km}`, x: 414, y: 494 }}
-              delay={300}
-              className="block aspect-[300/150] w-full overflow-hidden rounded-2xl border border-border"
-            />
-          </Tile>
         </Group>
 
         {/* Pillar 2 — Docket */}

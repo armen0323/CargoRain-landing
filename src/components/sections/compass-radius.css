@@ -1,0 +1,161 @@
+/*
+ * The radius compass (CompassRadius.tsx). Scoped under .cr-compass.
+ *
+ * The inner names (--cr-accent, --cr-brand …) are the ones the drawing code uses; here they are bound to the site's
+ * own tokens, so the whole scene follows the brand and flips with the dark theme on its own.
+ */
+
+.cr-compass {
+  --cr-bg: var(--background);
+  --cr-surface: var(--surface);
+  --cr-fg: var(--foreground);
+  --cr-muted: var(--muted);
+  --cr-border: var(--border);
+  --cr-border-strong: var(--border-strong);
+  --cr-brand: var(--brand);
+  --cr-accent: var(--accent);
+  --cr-accent-strong: var(--accent-strong);
+  --cr-accent-soft: var(--accent-soft);
+  /* The stage's scale factor, set from JS, so the small labels stay readable on a phone. */
+  --cc-s: 1;
+
+  position: relative;
+  width: 100%;
+  aspect-ratio: 560 / 440;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  color: var(--foreground);
+  background-color: var(--background);
+  background-image:
+    radial-gradient(60% 55% at 85% 10%, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 70%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:
+    auto,
+    40px 40px,
+    40px 40px;
+  box-shadow: var(--shadow-soft);
+}
+
+.cr-stage-compass {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 560px;
+  height: 440px;
+  transform-origin: 0 0;
+}
+
+.cr-compass .abs {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+.cr-compass .map {
+  top: 0;
+  left: 0;
+}
+
+/* Outside the radius the land is drained of colour; inside it the same map is alive. */
+.cr-compass .basemap {
+  filter: saturate(0.35) contrast(0.9);
+  opacity: 0.55;
+}
+
+.cr-compass .basemap-lit {
+  filter: saturate(1.45) contrast(1.08);
+}
+
+.cr-compass .city {
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: var(--cr-muted);
+}
+
+/* ---------- how many loads are inside ---------- */
+.cr-compass .counter {
+  top: 12px;
+  left: 14px;
+  z-index: 9;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 5px 11px;
+  font-size: max(12.5px, min(16px, calc(7.5px / var(--cc-s))));
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  box-shadow: var(--shadow-soft);
+}
+
+.cr-compass .counter strong {
+  margin-right: 5px;
+  font-size: 1.5em;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- one load on the map ---------- */
+.cr-compass .box {
+  z-index: 4;
+  width: 22px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--cr-border-strong);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+}
+
+.cr-compass .box::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 18%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.cr-compass .box.lit {
+  background: var(--cr-brand);
+  box-shadow:
+    inset 0 -3px 0 rgba(0, 0, 0, 0.15),
+    0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.cr-compass .km {
+  z-index: 5;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: 6px;
+  background: var(--accent-soft);
+  padding: 2px 6px;
+  font-size: max(10px, min(13px, calc(6px / var(--cc-s))));
+  font-weight: 800;
+  color: var(--accent-strong);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cr-compass .truck {
+  z-index: 6;
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--foreground);
+  box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--brand) 55%, transparent);
+}
+
+.cr-compass .rlabel {
+  z-index: 7;
+  border-radius: 999px;
+  background: var(--cr-brand);
+  padding: 4px 10px;
+  font-size: max(12px, min(15px, calc(7px / var(--cc-s))));
+  font-weight: 800;
+  color: #fff;
+  white-space: nowrap;
+}

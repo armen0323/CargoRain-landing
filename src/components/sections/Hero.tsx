@@ -1,8 +1,9 @@
-import { ArrowDownUp, ArrowRight, BadgeCheck, BellRing, Check, MapPin, Phone, SlidersHorizontal, Users } from "lucide-react";
+import { ArrowDownUp, ArrowRight, BadgeCheck, BellRing, Check, Phone, SlidersHorizontal, Users } from "lucide-react";
 import type { CSSProperties } from "react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { signupHref } from "@/lib/config";
-import { RouteMap } from "../RouteMap";
+import { photos } from "@/lib/photos";
+import { Photo } from "../ui/Photo";
 import { heroLoads, LoadCard } from "../mock/LoadCard";
 import { ButtonLink, cx, delay } from "../ui/primitives";
 
@@ -12,7 +13,7 @@ export function Hero({ t, lang }: { t: Dictionary; lang: string }) {
     <section id="product" className="relative isolate overflow-hidden pt-24 pb-16 sm:pt-32 sm:pb-20">
       <HeroBackdrop />
 
-      <div className="container-x grid grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-[1.02fr_1fr] lg:gap-10">
+      <div className="container-x grid grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-[0.9fr_1.2fr] lg:gap-10">
         <div className="max-w-2xl">
           <p className="anim-fade-up inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 py-1 pr-3 pl-1 text-xs font-semibold shadow-soft backdrop-blur">
             <span className="grid size-5 place-items-center rounded-full bg-brand text-white">
@@ -114,32 +115,19 @@ function HeroVisual({ t }: { t: Dictionary }) {
 
   return (
     <div className="relative mx-auto w-full max-w-xl lg:max-w-none" role="img" aria-label={`${v.boardTitle}: ${t.cities.yerevan} → ${t.cities.moscow}`}>
-      {/* Route map card (back) */}
-      <div className="anim-fade-up card absolute top-0 right-0 hidden w-[58%] overflow-hidden sm:block" style={{ animationDelay: "300ms" }}>
-        <div className="flex items-center justify-between border-b border-border px-4 py-3 text-xs font-semibold">
-          <span className="inline-flex items-center gap-1.5">
-            <MapPin className="size-3.5 text-accent" aria-hidden /> {v.routeLabel}
-          </span>
-          <span className="text-muted tabular-nums">
-            ≈ 2 240 {t.common.km} · {v.driveTime.replace(/^≈\s*/, "")}
-          </span>
-        </div>
-        <RouteMap
-          view="corridor"
-          route="yerevanMoscow"
-          idPrefix="hero"
-          viewBox={[205, 30, 260, 505]}
-          u={0.85}
-          from={{ key: "yerevan", label: t.cities.yerevan, dx: -12, dy: 20, anchor: "end" }}
-          to={{ key: "moscow", label: t.cities.moscow, dx: 12, dy: -10 }}
-          delay={700}
-          motion
-          className="block aspect-[260/505] h-auto w-full"
-        />
-      </div>
+      {/* The road itself: a full photo panel, with the live board laid over its lower half */}
+      <Photo
+        src={photos.heroRoad}
+        priority
+        sizes="(min-width: 1024px) 48vw, 92vw"
+        className="aspect-[16/10] w-full rounded-[28px] border border-border/70 shadow-lift"
+        imgClassName="object-[50%_56%]"
+      >
+        <span className="absolute inset-0 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--background)_34%,transparent),transparent_42%)]" />
+      </Photo>
 
       {/* Board card (front) */}
-      <div className="anim-fade-up card relative z-10 overflow-hidden p-3 shadow-lift sm:mt-28 sm:w-[74%] sm:p-4 sm:pb-16" style={{ animationDelay: "150ms" }}>
+      <div className="anim-fade-up card relative z-10 mt-5 w-full overflow-hidden p-3 shadow-lift sm:p-4" style={{ animationDelay: "150ms" }}>
         <div className="flex items-center justify-between gap-2 px-1 pb-3">
           <p className="flex items-center gap-2 text-sm font-semibold">
             <span className="relative flex size-2.5">
@@ -178,16 +166,15 @@ function HeroVisual({ t }: { t: Dictionary }) {
       </div>
 
       {/* Match notification: appears early and mid-board, so it lands inside the first screen */}
-      <MatchToast t={t} float className="anim-pop absolute -bottom-8 left-4 z-20 hidden w-[min(24rem,88%)] sm:block" style={{ animationDelay: "1.1s" }} />
     </div>
   );
 }
 
-function MatchToast({ t, className, style, float }: { t: Dictionary; className?: string; style?: CSSProperties; float?: boolean }) {
+function MatchToast({ t, className, style }: { t: Dictionary; className?: string; style?: CSSProperties }) {
   const v = t.hero.visual;
   return (
     <div className={className} style={style}>
-      <div className={cx("flex items-start gap-3 rounded-2xl border border-border bg-surface/95 p-3.5 shadow-lift backdrop-blur", float && "anim-float")}>
+      <div className="flex items-start gap-3 rounded-2xl border border-border bg-surface/95 p-3.5 shadow-lift backdrop-blur">
         <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand text-white shadow-glow">
           <BellRing className="size-5" aria-hidden />
         </span>

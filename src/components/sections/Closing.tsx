@@ -1,7 +1,9 @@
-import { ArrowRight, Check, Mail, Plus } from "lucide-react";
+import { ArrowRight, Check, Mail, MessageCircle, Plus } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { loginUrl, signupHref, siteConfig } from "@/lib/config";
+import { photoCredits, photos } from "@/lib/photos";
+import { Photo } from "../ui/Photo";
 import { LangSwitcher } from "../Header";
 import { StoreBadges } from "../ui/StoreBadges";
 import { ButtonLink, delay, Logo, SectionHeading } from "../ui/primitives";
@@ -13,6 +15,10 @@ export function EarlyAccess({ t, lang }: { t: Dictionary; lang: string }) {
       <div className="container-x">
         <div data-reveal className="relative isolate overflow-hidden rounded-[32px] bg-brand px-6 py-16 text-center text-white sm:px-12 sm:py-24">
           <div aria-hidden className="absolute inset-0 -z-10">
+            {/* The open road under the brand blue — the page ends in motion, not on a button */}
+            <Photo src={photos.highwayTrucks} sizes="100vw" position="absolute" className="inset-0" imgClassName="object-[50%_58%]">
+              <span className="absolute inset-0 bg-[linear-gradient(color-mix(in_oklab,var(--brand)_62%,transparent),color-mix(in_oklab,var(--brand)_80%,transparent))]" />
+            </Photo>
             <div className="bg-grid absolute inset-0 [--grid-line:rgb(255_255_255/0.09)] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
             <div className="anim-aurora absolute -top-1/2 left-1/4 size-[36rem] rounded-full bg-[radial-gradient(circle,oklch(0.75_0.15_230/0.55),transparent_65%)]" />
             <svg className="absolute inset-0 size-full opacity-40" preserveAspectRatio="none" viewBox="0 0 800 400">
@@ -48,7 +54,37 @@ export function Faq({ t }: { t: Dictionary }) {
   return (
     <section id="faq" className="relative py-20 sm:py-28">
       <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-        <SectionHeading eyebrow={t.faq.eyebrow} title={t.faq.title} align="left" className="lg:sticky lg:top-28 lg:self-start" />
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <SectionHeading eyebrow={t.faq.eyebrow} title={t.faq.title} align="left" />
+
+          {/* The question the FAQ does not answer goes straight to a person */}
+          <div data-reveal className="card mt-8 overflow-hidden p-0">
+            <Photo src={photos.supportDesk} sizes="(min-width: 1024px) 30vw, 92vw" className="h-44 w-full" imgClassName="object-[50%_62%]" />
+            <div className="p-5">
+              <p className="font-semibold">{t.contact.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{t.contact.subtitle}</p>
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  data-open-contact
+                  data-track="contact_open"
+                  data-track-location="faq"
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-brand px-4 text-sm font-semibold text-white shadow-glow transition-transform hover:-translate-y-0.5"
+                >
+                  <MessageCircle className="size-4" aria-hidden />
+                  {t.contact.button}
+                </button>
+                <a
+                  href={`mailto:${siteConfig.contactEmail}`}
+                  className="inline-flex h-10 items-center gap-2 rounded-full border border-border px-4 text-sm font-semibold transition-colors hover:border-accent"
+                >
+                  <Mail className="size-4" aria-hidden />
+                  {t.contact.email}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
         <div className="space-y-3">
           {t.faq.items.map((item, i) => (
             <details key={item.q} data-reveal style={delay(i * 50)} className="group card overflow-hidden p-0 shadow-none open:shadow-soft" name="faq">
@@ -117,6 +153,13 @@ export function Footer({ t, lang }: { t: Dictionary; lang: Locale }) {
                 OpenStreetMap
               </a>
               {f.mapCredit.split("OpenStreetMap")[1]}
+            </p>
+            <p className="mt-1 text-xs">
+              {f.photoCredit}{" "}
+              <a href="https://unsplash.com" className="underline-offset-2 hover:text-foreground hover:underline" rel="noopener">
+                Unsplash
+              </a>{" "}
+              — {photoCredits.join(", ")}.
             </p>
           </div>
           <div className="flex items-center gap-4">

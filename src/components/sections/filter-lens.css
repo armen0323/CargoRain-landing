@@ -1,0 +1,216 @@
+/*
+ * The filter magnifier (FilterLens.tsx). Scoped under .cr-lens: the class names inside the stage are short and
+ * generic. Unlike the hero film this one draws the product's own light UI, so its surfaces come from the site's
+ * tokens and it follows the light and dark themes.
+ */
+
+.cr-lens {
+  --cl-blue: var(--brand);
+  --cl-amber: #f59e0b;
+  --cl-lens: #1e293b;
+  /* The stage's scale factor, set from JS, so small text stays readable on a phone. */
+  --cl-s: 1;
+
+  position: relative;
+  width: 100%;
+  aspect-ratio: 560 / 440;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface-2);
+  box-shadow: var(--shadow-soft);
+}
+
+.cr-stage-lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 560px;
+  height: 440px;
+  transform-origin: 0 0;
+  color: var(--foreground);
+}
+
+.cr-lens .abs {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+/* ---------- the counter that runs 128 → 3 ---------- */
+.cr-lens .counter {
+  top: 12px;
+  left: 14px;
+  z-index: 6;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--surface) 92%, transparent);
+  padding: 4px 10px;
+  font-size: max(13px, min(17px, calc(8px / var(--cl-s))));
+  font-weight: 600;
+  color: var(--muted);
+  box-shadow: var(--shadow-soft);
+}
+
+.cr-lens .counter strong {
+  margin-right: 4px;
+  font-size: 1.5em;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- the noise the magnifier searches through ---------- */
+.cr-lens .chaos,
+.cr-lens .clean {
+  top: 0;
+  left: 0;
+  width: 560px;
+  height: 440px;
+}
+
+.cr-lens .clean {
+  background: var(--background);
+}
+
+.cr-lens .bub {
+  overflow: hidden;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px hsl(var(--shadow-color) / 0.14);
+  padding: 4px 7px;
+  font-size: 8.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.cr-lens .ico {
+  width: 22px;
+  height: 18px;
+  border-radius: 4px;
+}
+
+.cr-lens .ico.t {
+  background: color-mix(in oklab, var(--cl-blue) 45%, white);
+}
+
+.cr-lens .ico.b {
+  background: #fcd34d;
+}
+
+/* ---------- what the lens reveals ---------- */
+.cr-lens .chips {
+  top: 112px;
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cr-lens .chip {
+  border-radius: 999px;
+  background: var(--cl-blue);
+  padding: 6px 12px;
+  font-size: max(12px, min(15px, calc(7px / var(--cl-s))));
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.cr-lens .res {
+  top: 150px;
+  right: 0;
+  left: 0;
+  text-align: center;
+  font-size: max(12.5px, min(16px, calc(7.5px / var(--cl-s))));
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.cr-lens .res strong {
+  color: var(--foreground);
+}
+
+.cr-lens .lcard {
+  left: 140px;
+  display: flex;
+  width: 280px;
+  height: 46px;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+  padding: 0 12px;
+  box-shadow: var(--shadow-soft);
+}
+
+.cr-lens .lcard .bx {
+  position: relative;
+  flex: none;
+  width: 26px;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--cl-amber);
+}
+
+.cr-lens .lcard .r {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.cr-lens .lcard .m {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.cr-lens .lcard .p {
+  margin-left: auto;
+  border-radius: 7px;
+  padding: 2px 7px;
+  font-size: 13.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.cr-lens .lcard .p.hl {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+/* ---------- the magnifier itself ---------- */
+.cr-lens .lens {
+  top: 0;
+  left: 0;
+  z-index: 7;
+  border: 7px solid var(--cl-lens);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.7),
+    0 14px 30px -8px rgba(0, 0, 0, 0.45);
+}
+
+.cr-lens .lens::before {
+  content: "";
+  position: absolute;
+  top: 10%;
+  left: 14%;
+  width: 30%;
+  height: 18%;
+  transform: rotate(-30deg);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  filter: blur(2px);
+}
+
+.cr-lens .handle {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 16px;
+  height: 78px;
+  transform: translateX(-50%) rotate(-40deg);
+  transform-origin: 50% -100%;
+  border-radius: 8px;
+  background: var(--cl-lens);
+}

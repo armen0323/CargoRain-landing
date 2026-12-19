@@ -7,6 +7,7 @@ import { RevealObserver } from "@/components/RevealObserver";
 import { EarlyAccess, Faq, Footer } from "@/components/sections/Closing";
 import { Features } from "@/components/sections/Features";
 import { Hero } from "@/components/sections/Hero";
+import { HeroAnimation } from "@/components/sections/HeroAnimation";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Problem } from "@/components/sections/Problem";
 import { Solution } from "@/components/sections/Solution";
@@ -50,6 +51,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
       <Header lang={lang} nav={t.nav} common={t.common} />
       <main id="main">
         <Hero t={t} lang={lang} />
+        <HeroAnimation t={t} />
         <Problem t={t} />
         <Solution t={t} />
         <Features t={t} />
