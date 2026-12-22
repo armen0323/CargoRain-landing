@@ -1,14 +1,13 @@
-import QRCode from "qrcode";
 import { Check } from "lucide-react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import { appsLive, siteConfig } from "@/lib/config";
+import { appsLive } from "@/lib/config";
 import { photos } from "@/lib/photos";
+import { AppQr } from "../ui/AppQr";
 import { Photo } from "../ui/Photo";
 import { StoreBadges } from "../ui/StoreBadges";
 import { SectionHeading } from "../ui/primitives";
 
-export async function Platforms({ t }: { t: Dictionary }) {
-  const qrSvg = await QRCode.toString(`${siteConfig.siteUrl}/app`, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#0b1220", light: "#ffffff" } });
+export function Platforms({ t }: { t: Dictionary }) {
   const p = t.platforms;
   return (
     <section id="apps" className="relative overflow-hidden py-20 sm:py-28">
@@ -18,7 +17,7 @@ export async function Platforms({ t }: { t: Dictionary }) {
           <div data-reveal className="mt-10 flex flex-wrap items-center gap-6">
             <StoreBadges t={t.common} />
             {appsLive && <div className="hidden items-center gap-4 rounded-3xl border border-border bg-surface p-3 pr-5 shadow-soft lg:flex">
-              <div className="size-24 shrink-0 rounded-2xl bg-white p-2 [&_svg]:size-full" role="img" aria-label={p.scanTitle} dangerouslySetInnerHTML={{ __html: qrSvg }} />
+              <AppQr label={p.scanTitle} />
               <div className="max-w-[12rem]">
                 <p className="text-sm font-semibold">{p.scanTitle}</p>
                 <p className="mt-1 text-xs leading-relaxed text-muted">{p.scanBody}</p>

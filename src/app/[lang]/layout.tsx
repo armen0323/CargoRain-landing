@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Sans_Armenian } from "next/font/google";
 import { notFound } from "next/navigation";
+import { PreviewMarker } from "@/components/PreviewMarker";
 import { hasLocale, localeNames, locales } from "@/i18n/config";
 import { siteConfig } from "@/lib/config";
 import { getSiteContent } from "@/lib/siteContent";
@@ -60,7 +61,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-dvh font-sans antialiased">{children}</body>
+      <body className="min-h-dvh font-sans antialiased">
+        {children}
+        <PreviewMarker />
+      </body>
     </html>
   );
 }

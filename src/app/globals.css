@@ -369,6 +369,19 @@ body {
   animation-play-state: paused;
 }
 
+/* The admin panel's preview rebuilds this page as someone types. Nothing there waits to be scrolled into
+   view: an element that appeared after the reveal observer ran would otherwise stay invisible for good. */
+html.preview-live [data-reveal],
+html.preview-live [data-reveal] :is(.fact, .step) {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+html.preview-live [data-reveal] .wait-reveal,
+html.preview-live [data-reveal].wait-reveal {
+  animation-play-state: running;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
