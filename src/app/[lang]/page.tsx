@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 import { Analytics } from "@/components/Analytics";
 import { AttributionLinks } from "@/components/AttributionLinks";
 import { FloatingActions } from "@/components/FloatingActions";
@@ -15,14 +16,15 @@ import { Platforms } from "@/components/sections/Platforms";
 import { Pricing } from "@/components/sections/Pricing";
 import { ProductFilm } from "@/components/sections/ProductFilm";
 import { Trust } from "@/components/sections/Trust";
-import { hasLocale } from "@/i18n/config";
-import { getDictionary } from "@/i18n/get-dictionary";
+import { hasLocale, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/get-dictionary";
 import { siteConfig } from "@/lib/config";
+import { getSiteContent, type FeatureCard } from "@/lib/siteContent";
 
 export default async function Page({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const t = await getDictionary(lang);
+  const { t, sections, extraFeatures } = await getSiteContent(lang);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -50,18 +52,9 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
       </a>
       <Header lang={lang} nav={t.nav} common={t.common} />
       <main id="main">
-        <Hero t={t} lang={lang} />
-        <HeroAnimation t={t} />
-        <Problem t={t} />
-        <Solution t={t} />
-        <Features t={t} />
-        <ProductFilm t={t} />
-        <HowItWorks t={t} />
-        <Platforms t={t} />
-        <Trust t={t} />
-        <Pricing t={t} lang={lang} />
-        <Faq t={t} />
-        <EarlyAccess t={t} lang={lang} />
+        {sections.map((key) => (
+          <Section key={key} name={key} t={t} lang={lang} extraFeatures={extraFeatures} />
+        ))}
       </main>
       <Footer t={t} lang={lang} />
       <FloatingActions contact={t.contact} getDocket={t.common.getDocket} lang={lang} />
@@ -71,4 +64,48 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </>
   );
+}
+
+/**
+ * One section of the page, picked by the key the API gave. The order and which of them appear are an admin's
+ * choice; a key this release has no component for is skipped rather than breaking the page, so the panel and
+ * the site can be deployed in either order.
+ */
+function Section({ name, t, lang, extraFeatures }: {
+  name: string;
+  t: Dictionary;
+  lang: Locale;
+  extraFeatures: FeatureCard[];
+}): ReactNode {
+  switch (name) {
+    case "hero":
+      return (
+        <>
+          <Hero t={t} lang={lang} />
+          <HeroAnimation t={t} />
+        </>
+      );
+    case "problem":
+      return <Problem t={t} />;
+    case "solution":
+      return <Solution t={t} />;
+    case "features":
+      return <Features t={t} extra={extraFeatures} />;
+    case "film":
+      return <ProductFilm t={t} />;
+    case "how":
+      return <HowItWorks t={t} />;
+    case "platforms":
+      return <Platforms t={t} />;
+    case "trust":
+      return <Trust t={t} />;
+    case "pricing":
+      return <Pricing t={t} lang={lang} />;
+    case "faq":
+      return <Faq t={t} />;
+    case "early":
+      return <EarlyAccess t={t} lang={lang} />;
+    default:
+      return null;
+  }
 }

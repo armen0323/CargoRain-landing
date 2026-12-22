@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Sans_Armenian } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, localeNames, locales } from "@/i18n/config";
-import { getDictionary } from "@/i18n/get-dictionary";
 import { siteConfig } from "@/lib/config";
+import { getSiteContent } from "@/lib/siteContent";
 import "../globals.css";
 
 const inter = Inter({ subsets: ["latin", "cyrillic"], variable: "--font-inter", display: "swap" });
@@ -23,7 +23,8 @@ export const viewport: Viewport = {
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  const dict = await getDictionary(lang);
+  // The search and social text is edited in the admin panel like any other section
+  const { t: dict } = await getSiteContent(lang);
   const languages = Object.fromEntries(locales.map((l) => [l, `/${l}`]));
 
   return {

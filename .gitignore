@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Marketing skills, cloned from github.com/coreyhaines31/marketingskills: a repo of its own, not part of the site
+/marketingskills

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // A marketing skills collection cloned into the project; its own repo, not ours to lint.
+    "marketingskills/**",
   ]),
 ]);
 

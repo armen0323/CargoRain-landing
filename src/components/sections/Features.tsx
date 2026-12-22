@@ -1,6 +1,7 @@
 import { ArrowDownUp, BadgeCheck, Ban, BellRing, Bookmark, Check, Clock, Hash, LayoutGrid, Mail, MapPin, MessageCircle, MessagesSquare, Phone, Search, SlidersHorizontal, Star, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
+import type { FeatureCard as ExtraFeature } from "@/lib/siteContent";
 import { photos } from "@/lib/photos";
 import { Photo } from "../ui/Photo";
 import { cx, delay, SectionHeading } from "../ui/primitives";
@@ -45,7 +46,31 @@ function Group({ icon, label, children }: { icon: ReactNode; label: string; chil
   );
 }
 
-export function Features({ t }: { t: Dictionary }) {
+/**
+ * A card an admin added in the panel beyond the ones this page has a hand-built block for. It carries its own
+ * photo, so a new feature can be shown without a release of the site.
+ */
+function ExtraCard({ card, index }: { card: ExtraFeature; index: number }) {
+  return (
+    <article data-reveal style={delay(index * 60)} className="card group flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lift md:col-span-1 lg:col-span-2">
+      {card.image && (
+        // Uploaded in the panel, so its size is not known at build time: a fixed frame keeps the page from jumping
+        <div aria-hidden className="relative aspect-[16/10] overflow-hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element -- the photo is uploaded in the panel and served
+              from whichever host the API runs on, which next/image would need listed at build time */}
+          <img src={card.image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover dark:brightness-[0.72] dark:saturate-[0.85]" />
+        </div>
+      )}
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+        {card.badge && <span className="mb-3 w-fit rounded-full border border-border bg-surface-2 px-2.5 py-1 text-xs font-semibold text-muted">{card.badge}</span>}
+        <h4 className="text-lg font-bold tracking-tight sm:text-xl">{card.title}</h4>
+        {card.body && <p className="mt-2 text-[15px] leading-relaxed text-muted">{card.body}</p>}
+      </div>
+    </article>
+  );
+}
+
+export function Features({ t, extra = [] }: { t: Dictionary; extra?: ExtraFeature[] }) {
   const f = t.features;
 
   return (
@@ -242,6 +267,14 @@ export function Features({ t }: { t: Dictionary }) {
             </div>
           </Tile>
         </Group>
+
+        {extra.length > 0 && (
+          <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+            {extra.map((card, index) => (
+              <ExtraCard key={card.slug} card={card} index={index} />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
