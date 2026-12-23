@@ -468,8 +468,6 @@ export const ru: Dictionary = {
     telegram: "",
     telegramLabel: "Написать в Telegram",
     email: "",
-    address: "",
-    hours: "",
     form: {
       name: "Ваше имя",
       company: "Компания",

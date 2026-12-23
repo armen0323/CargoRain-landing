@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, Phone, Send } from "lucide-react";
+import { Mail, Phone, Send } from "lucide-react";
 import { notFound } from "next/navigation";
 import { LeadForm } from "@/components/LeadForm";
 import { PageShell } from "@/components/PageShell";
@@ -11,14 +11,12 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   const { t } = await getSiteContent(lang);
   const c = t.contactPage;
 
-  /* Only the channels an admin actually filled in. An empty phone row is worse than no phone row. */
+  /* Only the channels an admin filled in, and each one is a link: a row you cannot act on is decoration. */
   const channels = [
     c.phone && { icon: Phone, label: c.phoneLabel, value: c.phone, href: `tel:${c.phone.replace(/[^+\d]/g, "")}` },
     c.telegram && { icon: Send, label: c.telegramLabel, value: c.telegram.replace(/^https?:\/\//, ""), href: c.telegram },
     c.email && { icon: Mail, label: "Email", value: c.email, href: `mailto:${c.email}` },
-    c.address && { icon: MapPin, label: "", value: c.address, href: null },
-    c.hours && { icon: Clock, label: "", value: c.hours, href: null },
-  ].filter(Boolean) as { icon: typeof Phone; label: string; value: string; href: string | null }[];
+  ].filter(Boolean) as { icon: typeof Phone; label: string; value: string; href: string }[];
 
   return (
     <PageShell t={t} lang={lang}>
@@ -53,31 +51,20 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
                     <h2 className="text-lg font-semibold">{c.channelsTitle}</h2>
 
                     <ul className="mt-7 flex flex-col gap-2">
-                      {channels.map(({ icon: Icon, label, value, href }) => {
-                        const inner = (
-                          <>
+                      {channels.map(({ icon: Icon, label, value, href }) => (
+                        <li key={value}>
+                          <a href={href} className="-mx-3 flex items-center gap-3.5 rounded-2xl px-3 py-2.5 transition-colors hover:bg-white/10">
                             <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 text-[oklch(0.85_0.1_254)]">
                               <Icon className="size-[18px]" aria-hidden />
                             </span>
                             <span className="min-w-0">
+                              {/* An admin may clear the label and keep the number; the row still reads */}
                               {label && <span className="block text-xs text-white/55">{label}</span>}
                               <span className="block break-words font-medium">{value}</span>
                             </span>
-                          </>
-                        );
-
-                        return (
-                          <li key={value}>
-                            {href ? (
-                              <a href={href} className="-mx-3 flex items-center gap-3.5 rounded-2xl px-3 py-2.5 transition-colors hover:bg-white/10">
-                                {inner}
-                              </a>
-                            ) : (
-                              <span className="-mx-3 flex items-center gap-3.5 px-3 py-2.5 text-white/85">{inner}</span>
-                            )}
-                          </li>
-                        );
-                      })}
+                          </a>
+                        </li>
+                      ))}
                     </ul>
                   </div>
                 </aside>

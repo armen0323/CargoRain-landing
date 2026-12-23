@@ -469,8 +469,6 @@ export const hy: Dictionary = {
     telegram: "",
     telegramLabel: "Գրել Telegram-ով",
     email: "",
-    address: "",
-    hours: "",
     form: {
       name: "Ձեր անունը",
       company: "Ընկերություն",

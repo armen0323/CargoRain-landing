@@ -470,8 +470,6 @@ export const en = {
     telegram: "",
     telegramLabel: "Write on Telegram",
     email: "",
-    address: "",
-    hours: "",
     form: {
       name: "Your name",
       company: "Company",
