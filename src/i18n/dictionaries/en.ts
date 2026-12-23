@@ -464,7 +464,7 @@ export const en = {
     subtitle: "Fill in the form and we will call you back within one working hour.",
     submit: "Request a call",
     consent: "We do not pass your details to anyone else and we do not send marketing email.",
-    channelsTitle: "Or reach us directly",
+    channelsTitle: "Reach us directly",
     phone: "",
     phoneLabel: "Phone",
     telegram: "",

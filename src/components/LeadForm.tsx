@@ -59,30 +59,36 @@ export function LeadForm({ t, lang }: { t: Dictionary; lang: Locale }) {
     }
   }
 
-  const field = "w-full rounded-xl border border-border bg-surface px-4 py-3 text-base outline-none transition focus:border-accent focus:ring-2 focus:ring-[color-mix(in_oklab,var(--brand)_25%,transparent)]";
+  /* The page is white and so is `surface`, so an input drawn on `surface` has no edges at all. These sit a
+     shade down from the page and keep a border that is actually visible. */
+  const field = "w-full rounded-xl border border-border-strong bg-surface-2 px-4 py-3 text-base outline-none transition placeholder:text-muted/70 focus:border-brand focus:bg-surface focus:ring-4 focus:ring-[color-mix(in_oklab,var(--brand)_14%,transparent)]";
   const label = "mb-1.5 block text-sm font-medium";
   const optional = <span className="ml-1 font-normal text-muted">({c.form.optional})</span>;
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-4">
-      <div>
-        <label className={label} htmlFor="lead-name">{c.form.name}</label>
-        <input id="lead-name" name="name" required minLength={2} maxLength={120} autoComplete="name" className={field} />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="flex flex-col justify-end">
+          <label className={label} htmlFor="lead-name">{c.form.name}</label>
+          <input id="lead-name" name="name" required minLength={2} maxLength={120} autoComplete="name" className={field} />
+        </div>
+
+        <div className="flex flex-col justify-end">
+          <label className={label} htmlFor="lead-company">{c.form.company}</label>
+          <input id="lead-company" name="company" required minLength={2} maxLength={160} autoComplete="organization" className={field} />
+        </div>
       </div>
 
-      <div>
-        <label className={label} htmlFor="lead-company">{c.form.company}</label>
-        <input id="lead-company" name="company" required minLength={2} maxLength={160} autoComplete="organization" className={field} />
-      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="flex flex-col justify-end">
+          <label className={label} htmlFor="lead-phone">{c.form.phone}</label>
+          <input id="lead-phone" name="phone" type="tel" required minLength={5} maxLength={40} autoComplete="tel" className={field} />
+        </div>
 
-      <div>
-        <label className={label} htmlFor="lead-phone">{c.form.phone}</label>
-        <input id="lead-phone" name="phone" type="tel" required minLength={5} maxLength={40} autoComplete="tel" className={field} />
-      </div>
-
-      <div>
-        <label className={label} htmlFor="lead-volume">{c.form.volume}{optional}</label>
-        <input id="lead-volume" name="volume" maxLength={120} className={field} />
+        <div className="flex flex-col justify-end">
+          <label className={label} htmlFor="lead-volume">{c.form.volume}{optional}</label>
+          <input id="lead-volume" name="volume" maxLength={120} className={field} />
+        </div>
       </div>
 
       <div>
