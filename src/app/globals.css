@@ -369,6 +369,23 @@ body {
   animation-play-state: paused;
 }
 
+/* Motion level, chosen in the admin panel. "off" leaves the page completely still: sections are simply there
+   rather than fading in, and nothing animates. A visitor's own reduced-motion setting still overrides this. */
+html[data-motion="off"] [data-reveal],
+html[data-motion="off"] [data-reveal] :is(.fact, .step) {
+  opacity: 1;
+  transform: none;
+  animation: none;
+  transition: none;
+}
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation-duration: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0s !important;
+}
+
 /* The admin panel's preview rebuilds this page as someone types. Nothing there waits to be scrolled into
    view: an element that appeared after the reveal observer ran would otherwise stay invisible for good. */
 html.preview-live [data-reveal],

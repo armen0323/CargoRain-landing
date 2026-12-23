@@ -89,6 +89,8 @@ export const en = {
       { value: "HY · RU · EN", label: "the whole platform in three languages" },
     ],
     visual: {
+      // Settings, not words: the admin panel writes the same value for every language
+      showMatch: true,
       boardTitle: "Live board",
       tabLoads: "Loads",
       tabTrucks: "Trucks",
@@ -101,6 +103,8 @@ export const en = {
     },
   },
   /** The opening animation (HeroAnimation.tsx). The chat noise inside it is mixed-language on purpose and lives in the component. */
+  /** How much the page moves: "full", "subtle" or "off". Set in the admin panel. */
+  motion: "full",
   heroAnim: {
     cap1: "Today: hundreds of chats, thousands of messages",
     cap1sub: "Loads get lost. Offers get missed.",
@@ -301,6 +305,7 @@ export const en = {
     },
   },
   platforms: {
+    showQr: true,
     eyebrow: "Web and mobile",
     title: "Never miss a matching load or truck.",
     subtitle:

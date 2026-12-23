@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { AttributionLinks } from "@/components/AttributionLinks";
 import { FloatingActions } from "@/components/FloatingActions";
 import { Header } from "@/components/Header";
+import { MotionLevel } from "@/components/MotionLevel";
 import { RevealObserver } from "@/components/RevealObserver";
 import { EarlyAccess, Faq, Footer } from "@/components/sections/Closing";
 import { Features } from "@/components/sections/Features";
@@ -46,6 +47,7 @@ export function SiteBody({ t, lang, sections, extraFeatures }: {
       <FloatingActions contact={t.contact} getDocket={t.common.getDocket} lang={lang} />
       <AttributionLinks />
       <RevealObserver />
+      <MotionLevel level={t.motion} />
     </>
   );
 }
@@ -66,7 +68,9 @@ function Section({ name, t, lang, extraFeatures }: {
       return (
         <>
           <Hero t={t} lang={lang} />
-          <HeroAnimation t={t} />
+          {/* The scrolling story below the hero is the page's heaviest piece of motion, so anything short of
+              "full" simply leaves it out rather than playing it more quietly. */}
+          {t.motion === "full" && <HeroAnimation t={t} />}
         </>
       );
     case "problem":

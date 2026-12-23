@@ -16,7 +16,7 @@ export function Platforms({ t }: { t: Dictionary }) {
           <SectionHeading eyebrow={p.eyebrow} title={p.title} subtitle={p.subtitle} align="left" />
           <div data-reveal className="mt-10 flex flex-wrap items-center gap-6">
             <StoreBadges t={t.common} />
-            {appsLive && <div className="hidden items-center gap-4 rounded-3xl border border-border bg-surface p-3 pr-5 shadow-soft lg:flex">
+            {appsLive && p.showQr && <div className="hidden items-center gap-4 rounded-3xl border border-border bg-surface p-3 pr-5 shadow-soft lg:flex">
               <AppQr label={p.scanTitle} />
               <div className="max-w-[12rem]">
                 <p className="text-sm font-semibold">{p.scanTitle}</p>

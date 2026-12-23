@@ -55,7 +55,7 @@ export function Hero({ t, lang }: { t: Dictionary; lang: string }) {
             ))}
           </ul>
 
-          <MatchToast t={t} className="anim-pop mt-6 sm:hidden" style={{ animationDelay: "700ms" }} />
+          {t.hero.visual.showMatch && <MatchToast t={t} className="anim-pop mt-6 sm:hidden" style={{ animationDelay: "700ms" }} />}
         </div>
 
         <HeroVisual t={t} />

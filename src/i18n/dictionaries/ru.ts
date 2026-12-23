@@ -90,6 +90,8 @@ export const ru: Dictionary = {
       { value: "HY · RU · EN", label: "вся платформа на трёх языках" },
     ],
     visual: {
+      // Settings, not words: the admin panel writes the same value for every language
+      showMatch: true,
       boardTitle: "Биржа онлайн",
       tabLoads: "Грузы",
       tabTrucks: "Машины",
@@ -101,6 +103,8 @@ export const ru: Dictionary = {
       call: "Позвонить",
     },
   },
+  /** How much the page moves: "full", "subtle" or "off". Set in the admin panel. */
+  motion: "full",
   heroAnim: {
     cap1: "Сегодня: сотни чатов, тысячи сообщений",
     cap1sub: "Грузы теряются, предложения упускаются",
@@ -299,6 +303,7 @@ export const ru: Dictionary = {
     },
   },
   platforms: {
+    showQr: true,
     eyebrow: "Веб и мобильные",
     title: "Не пропустите ни одного подходящего груза или машины.",
     subtitle:

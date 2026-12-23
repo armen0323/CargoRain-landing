@@ -91,6 +91,8 @@ export const hy: Dictionary = {
       { value: "HY · RU · EN", label: "ամբողջ հարթակը՝ երեք լեզվով" },
     ],
     visual: {
+      // Settings, not words: the admin panel writes the same value for every language
+      showMatch: true,
       boardTitle: "Կենդանի բորսա",
       tabLoads: "Բեռներ",
       tabTrucks: "Մեքենաներ",
@@ -102,6 +104,8 @@ export const hy: Dictionary = {
       call: "Զանգել",
     },
   },
+  /** How much the page moves: "full", "subtle" or "off". Set in the admin panel. */
+  motion: "full",
   heroAnim: {
     cap1: "Այսօր՝ հարյուրավոր չաթեր, հազարավոր հաղորդագրություններ",
     cap1sub: "Բեռները կորչում են, առաջարկները՝ բաց թողնվում",
@@ -300,6 +304,7 @@ export const hy: Dictionary = {
     },
   },
   platforms: {
+    showQr: true,
     eyebrow: "Վեբ և մոբայլ",
     title: "Բաց մի թողեք ոչ մի համապատասխան բեռ կամ մեքենա։",
     subtitle:
