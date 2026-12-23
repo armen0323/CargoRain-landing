@@ -337,6 +337,22 @@ export const en = {
       { title: "You control whom you work with", body: "Save trusted partners and block companies you don't want to see." },
     ],
   },
+  logos: {
+    eyebrow: "Trusted by",
+    title: "Companies that move freight with CargoRain every day",
+    companies: [] as { slug?: string; name: string; image: string | null }[],
+  },
+  numbers: {
+    eyebrow: "In numbers",
+    title: "What the platform carries today",
+    subtitle: "Figures from the board itself, not from a brochure.",
+    metrics: [] as { slug?: string; value: string; label: string }[],
+  },
+  voices: {
+    eyebrow: "Customer voices",
+    title: "Said by the people who move the loads",
+    quotes: [] as { slug?: string; body: string; name: string; role: string; company: string; image: string | null }[],
+  },
   pricing: {
     eyebrow: "Pricing",
     title: "Start free. Grow when you are ready.",

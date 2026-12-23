@@ -10,6 +10,7 @@ import { Hero } from "@/components/sections/Hero";
 import { HeroAnimation } from "@/components/sections/HeroAnimation";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Problem } from "@/components/sections/Problem";
+import { Logos, Numbers, Voices } from "@/components/sections/Proof";
 import { Solution } from "@/components/sections/Solution";
 import { Platforms } from "@/components/sections/Platforms";
 import { Pricing } from "@/components/sections/Pricing";
@@ -73,6 +74,8 @@ function Section({ name, t, lang, extraFeatures }: {
           {t.motion === "full" && <HeroAnimation t={t} />}
         </>
       );
+    case "logos":
+      return <Logos t={t} />;
     case "problem":
       return <Problem t={t} />;
     case "solution":
@@ -83,6 +86,10 @@ function Section({ name, t, lang, extraFeatures }: {
       return <ProductFilm t={t} />;
     case "how":
       return <HowItWorks t={t} />;
+    case "numbers":
+      return <Numbers t={t} />;
+    case "voices":
+      return <Voices t={t} />;
     case "platforms":
       return <Platforms t={t} />;
     case "trust":

@@ -11,7 +11,8 @@ import type { Dictionary } from "@/i18n/dictionaries/en";
 
 /** The sections the page shows, in the order it shows them, when the API has not said otherwise. */
 export const DEFAULT_SECTIONS = [
-  "hero", "problem", "solution", "features", "film", "how", "platforms", "trust", "pricing", "faq", "early",
+  "hero", "logos", "problem", "solution", "features", "film", "how", "numbers", "voices", "platforms",
+  "trust", "pricing", "faq", "early",
 ] as const;
 
 /** Feature cards the page has a hand-built block for; any other card is shown in the grid at the end. */
