@@ -37,7 +37,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
       <LiveEdits lang={lang}>
         <SiteBody t={t} lang={lang} sections={sections} extraFeatures={extraFeatures} />
       </LiveEdits>
-      <Analytics t={t.consent} />
+      <Analytics t={t.consent} lang={lang} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </>
   );

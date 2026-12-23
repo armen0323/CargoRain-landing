@@ -1,9 +1,18 @@
 import { notFound } from "next/navigation";
 import { LongText, PageShell } from "@/components/PageShell";
 import { hasLocale } from "@/i18n/config";
+import { pageMetadata } from "@/lib/pageMeta";
 import { getSiteContent } from "@/lib/siteContent";
 
 /** A legal page: one heading, one date, one long piece of text an admin pasted in. */
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/privacy">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) return {};
+  const { t } = await getSiteContent(lang);
+  return pageMetadata({ lang, path: "/privacy", title: t.privacy.title });
+}
+
 export default async function LegalPage({ params }: PageProps<"/[lang]/privacy">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();

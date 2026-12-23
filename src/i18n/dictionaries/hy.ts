@@ -459,6 +459,8 @@ export const hy: Dictionary = {
     close: "Փակել",
   },
   contactPage: {
+    metaTitle: "Կապ CargoRain-ի հետ",
+    metaDescription: "Պատմեք ձեր ավտոպարկի և բեռների մասին։ Կկապվենք աշխատանքային մեկ ժամվա ընթացքում։",
     title: "Խոսենք ձեր գործի մասին",
     subtitle: "Լրացրեք ձևը — կկապվենք աշխատանքային մեկ ժամվա ընթացքում։",
     submit: "Պատվիրել զանգ",
@@ -487,6 +489,8 @@ export const hy: Dictionary = {
     back: "Վերադառնալ կայք",
   },
   about: {
+    metaTitle: "CargoRain-ի մասին",
+    metaDescription: "Ովքեր ենք մենք, հարթակի թիմը և ընկերության տվյալները։",
     title: "Ովքեր ենք մենք",
     subtitle: "",
     body: "",
@@ -495,6 +499,12 @@ export const hy: Dictionary = {
     legalBody: "",
     team: [],
     image: null,
+  },
+  notFound: {
+    title: "Այս էջը այստեղ չէ",
+    body: "Հղումը կարող է հին լինել, կամ հասցեում վրիպակ կա։ Երկու ելքն էլ ներքևում են։",
+    home: "Գլխավոր էջ",
+    contact: "Կապվել մեզ հետ",
   },
   privacy: {
     title: "Գաղտնիության քաղաքականություն",

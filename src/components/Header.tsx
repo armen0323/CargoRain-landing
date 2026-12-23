@@ -1,13 +1,16 @@
 "use client";
 
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, Moon, Phone, Sun, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { localeNames, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { loginUrl, signupHref } from "@/lib/config";
 import { ButtonLink, cx, Logo } from "./ui/primitives";
 
-type Props = { lang: Locale; nav: Dictionary["nav"]; common: Dictionary["common"] };
+type Props = { lang: Locale; nav: Dictionary["nav"]; common: Dictionary["common"]
+  /** The number an admin put on the contact page; empty hides it */
+  phone: string;
+};
 
 export function ThemeToggle({ common }: { common: Dictionary["common"] }) {
   const toggle = () => {
@@ -62,7 +65,7 @@ export function LangSwitcher({ lang, label, className }: { lang: Locale; label: 
   );
 }
 
-export function Header({ lang, nav, common }: Props) {
+export function Header({ lang, nav, common, phone }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -152,6 +155,13 @@ export function Header({ lang, nav, common }: Props) {
         </nav>
 
         <div className="flex items-center gap-1.5">
+          {/* A freight company calls before it fills anything in, so the number is in reach on every page */}
+          {phone && (
+            <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="hidden items-center gap-1.5 px-3 text-sm font-semibold whitespace-nowrap text-foreground hover:text-accent-strong lg:inline-flex">
+              <Phone className="size-4" aria-hidden />
+              {phone}
+            </a>
+          )}
           <LangSwitcher lang={lang} label={common.language} className="hidden sm:flex" />
           <ThemeToggle common={common} />
           <a href={loginUrl} className="hidden px-3 text-sm font-semibold text-foreground hover:text-accent-strong md:inline">
@@ -189,6 +199,12 @@ export function Header({ lang, nav, common }: Props) {
                 {l.label}
               </a>
             ))}
+            {phone && (
+              <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="flex items-center gap-2 border-b border-border py-4 text-lg font-semibold">
+                <Phone className="size-5" aria-hidden />
+                {phone}
+              </a>
+            )}
             <div className="mt-6 flex items-center justify-between">
               <LangSwitcher lang={lang} label={common.language} />
               <a href={loginUrl} className="text-sm font-semibold">

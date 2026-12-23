@@ -458,6 +458,8 @@ export const ru: Dictionary = {
     close: "Закрыть",
   },
   contactPage: {
+    metaTitle: "Связаться с CargoRain",
+    metaDescription: "Расскажите о своём парке и грузах. Перезваниваем в течение одного рабочего часа.",
     title: "Поговорим о вашей работе",
     subtitle: "Заполните форму — перезвоним в течение одного рабочего часа.",
     submit: "Заказать звонок",
@@ -486,6 +488,8 @@ export const ru: Dictionary = {
     back: "Вернуться на сайт",
   },
   about: {
+    metaTitle: "О CargoRain",
+    metaDescription: "Кто мы, команда за платформой и реквизиты компании.",
     title: "Кто мы",
     subtitle: "",
     body: "",
@@ -494,6 +498,12 @@ export const ru: Dictionary = {
     legalBody: "",
     team: [],
     image: null,
+  },
+  notFound: {
+    title: "Такой страницы здесь нет",
+    body: "Возможно, ссылка устарела или в адресе опечатка. Оба пути дальше — ниже.",
+    home: "На главную",
+    contact: "Связаться",
   },
   privacy: {
     title: "Политика конфиденциальности",

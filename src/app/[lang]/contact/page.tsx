@@ -3,7 +3,17 @@ import { notFound } from "next/navigation";
 import { LeadForm } from "@/components/LeadForm";
 import { PageShell } from "@/components/PageShell";
 import { hasLocale } from "@/i18n/config";
+import { pageMetadata } from "@/lib/pageMeta";
 import { getSiteContent } from "@/lib/siteContent";
+
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/contact">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) return {};
+  const { t } = await getSiteContent(lang);
+  const c = t.contactPage;
+  return pageMetadata({ lang, path: "/contact", title: c.metaTitle || c.title, description: c.metaDescription || c.subtitle });
+}
 
 export default async function ContactPage({ params }: PageProps<"/[lang]/contact"> ) {
   const { lang } = await params;

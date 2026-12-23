@@ -2,8 +2,9 @@
 
 import Script from "next/script";
 import { useEffect, useState } from "react";
+import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import { analyticsConfig, analyticsEnabled, siteConfig } from "@/lib/config";
+import { analyticsConfig, analyticsEnabled } from "@/lib/config";
 
 type Consent = "granted" | "denied" | null;
 const KEY = "cr_consent";
@@ -28,7 +29,7 @@ export function track(name: string, params: Record<string, string> = {}) {
  * Nothing loads until the visitor accepts. Any element with data-track="event_name"
  * (and optional data-track-location) is tracked on click.
  */
-export function Analytics({ t }: { t: Dictionary["consent"] }) {
+export function Analytics({ t, lang }: { t: Dictionary["consent"]; lang: Locale }) {
   const [consent, setConsent] = useState<Consent>("denied");
   // ?consent-preview shows the banner without IDs (nothing is ever loaded or saved) to check the first screen.
   const [preview, setPreview] = useState(false);
@@ -107,7 +108,7 @@ export function Analytics({ t }: { t: Dictionary["consent"] }) {
           {/* Compact everywhere (~90px on phones, one row on desktop) so it never buries the hero */}
           <p className="text-[13px] leading-snug text-muted sm:max-w-xs">
             {t.short} <span className="hidden sm:inline">(Google Analytics, Yandex Metrica)</span>{" "}
-            <a href={`${siteConfig.appUrl}/privacy`} className="font-semibold whitespace-nowrap text-foreground underline underline-offset-2">
+            <a href={`/${lang}/privacy`} className="font-semibold whitespace-nowrap text-foreground underline underline-offset-2">
               {t.policyShort}
             </a>
           </p>

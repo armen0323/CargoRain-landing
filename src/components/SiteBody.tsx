@@ -38,7 +38,7 @@ export function SiteBody({ t, lang, sections, extraFeatures }: {
       <a href="#main" className="sr-only z-[60] rounded-full bg-brand px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
         {t.common.skip}
       </a>
-      <Header lang={lang} nav={t.nav} common={t.common} />
+      <Header lang={lang} nav={t.nav} common={t.common} phone={t.contactPage.phone} />
       <main id="main">
         {sections.map((key) => (
           <Section key={key} name={key} t={t} lang={lang} extraFeatures={extraFeatures} />

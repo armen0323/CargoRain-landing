@@ -3,9 +3,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/PageShell";
 import { hasLocale } from "@/i18n/config";
+import { pageMetadata } from "@/lib/pageMeta";
 import { getSiteContent } from "@/lib/siteContent";
 
 /** Where the form lands. Thin on purpose: it exists so a submission is a page view something can count. */
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/thank-you">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) return {};
+  const { t } = await getSiteContent(lang);
+  // Reachable only by filling the form, so it is kept out of search results
+  return pageMetadata({ lang, path: "/thank-you", title: t.thanks.title, noindex: true });
+}
+
 export default async function ThankYouPage({ params }: PageProps<"/[lang]/thank-you">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();

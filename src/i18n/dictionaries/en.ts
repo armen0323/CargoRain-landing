@@ -460,6 +460,8 @@ export const en = {
     close: "Close",
   },
   contactPage: {
+    metaTitle: "Contact CargoRain",
+    metaDescription: "Tell us about your fleet and your loads. We call back within one working hour.",
     title: "Let's talk about your operation",
     subtitle: "Fill in the form and we will call you back within one working hour.",
     submit: "Request a call",
@@ -488,6 +490,8 @@ export const en = {
     back: "Back to the site",
   },
   about: {
+    metaTitle: "About CargoRain",
+    metaDescription: "Who we are, the team behind the platform, and our company details.",
     title: "Who we are",
     subtitle: "",
     body: "",
@@ -496,6 +500,12 @@ export const en = {
     legalBody: "",
     team: [] as { slug?: string; name: string; role: string; image: string | null }[],
     image: null as string | null,
+  },
+  notFound: {
+    title: "This page is not here",
+    body: "The link may be old, or the address may have a typo in it. Both ways out are below.",
+    home: "Home page",
+    contact: "Contact us",
   },
   privacy: {
     title: "Privacy policy",

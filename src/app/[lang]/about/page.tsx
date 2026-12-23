@@ -1,7 +1,17 @@
 import { notFound } from "next/navigation";
 import { LongText, PageHeading, PageShell } from "@/components/PageShell";
 import { hasLocale } from "@/i18n/config";
+import { pageMetadata } from "@/lib/pageMeta";
 import { getSiteContent } from "@/lib/siteContent";
+
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/about">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) return {};
+  const { t } = await getSiteContent(lang);
+  const a = t.about;
+  return pageMetadata({ lang, path: "/about", title: a.metaTitle || a.title, description: a.metaDescription || a.subtitle });
+}
 
 export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {
   const { lang } = await params;

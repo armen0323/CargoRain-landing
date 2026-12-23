@@ -17,7 +17,7 @@ export function PageShell({ t, lang, children }: { t: Dictionary; lang: Locale; 
       <a href="#main" className="sr-only z-[60] rounded-full bg-brand px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
         {t.common.skip}
       </a>
-      <Header lang={lang} nav={t.nav} common={t.common} />
+      <Header lang={lang} nav={t.nav} common={t.common} phone={t.contactPage.phone} />
       <main id="main" className="pt-24 sm:pt-28">{children}</main>
       <Footer t={t} lang={lang} />
       <RevealObserver />
