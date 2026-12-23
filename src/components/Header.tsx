@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, Moon, Phone, Sun, X } from "lucide-react";
+import { ChevronDown, Menu, Moon, Phone, Sun, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { localeNames, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
@@ -10,6 +10,9 @@ import { ButtonLink, cx, Logo } from "./ui/primitives";
 type Props = { lang: Locale; nav: Dictionary["nav"]; common: Dictionary["common"]
   /** The number an admin put on the contact page; empty hides it */
   phone: string;
+  /** What the menu of solutions is called, and what is in it */
+  solutionsLabel: string;
+  solutions: { slug: string; title: string }[];
 };
 
 export function ThemeToggle({ common }: { common: Dictionary["common"] }) {
@@ -65,7 +68,7 @@ export function LangSwitcher({ lang, label, className }: { lang: Locale; label: 
   );
 }
 
-export function Header({ lang, nav, common, phone }: Props) {
+export function Header({ lang, nav, common, phone, solutionsLabel, solutions }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -84,20 +87,21 @@ export function Header({ lang, nav, common, phone }: Props) {
   }, [open]);
 
   // Absolute, not bare fragments: the header is on every page now, and "#how" from /contact goes nowhere.
-  const links = [
-    { href: `/${lang}#how`, label: nav.howItWorks },
-    { href: `/${lang}#features`, label: nav.features },
+  // The solutions are a menu of their own, between these two.
+  const before = [{ href: `/${lang}#how`, label: nav.howItWorks }];
+  const after = [
     { href: `/${lang}#pricing`, label: nav.pricing },
     { href: `/${lang}#faq`, label: nav.faq },
     { href: `/${lang}/contact`, label: nav.contact },
   ];
+  const [menu, setMenu] = useState(false);
 
   // Scroll-spy: highlight the section in view with a sliding pill
   const [active, setActive] = useState<string | null>(null);
   const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
   const navRef = useRef<HTMLElement>(null);
   useEffect(() => {
-    const ids = ["how", "features", "pricing", "faq"];
+    const ids = ["how", "pricing", "faq"];
     const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
     if (!els.length || !("IntersectionObserver" in window)) return;
     const visible = new Map<string, boolean>();
@@ -139,7 +143,54 @@ export function Header({ lang, nav, common, phone }: Props) {
             className="nav-spy absolute inset-y-0 left-0 rounded-full bg-surface-2"
             style={{ width: pill?.w ?? 0, transform: `translateX(${pill?.x ?? 0}px)`, opacity: pill ? 1 : 0 }}
           />
-          {links.map((l) => (
+          {before.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              aria-current={active === l.href.slice(1) ? "location" : undefined}
+              className={cx(
+                "relative rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors hover:text-foreground",
+                active === l.href.slice(1) ? "text-foreground" : "text-muted",
+              )}
+            >
+              {l.label}
+            </a>
+          ))}
+
+          {/* The solutions, one page each. Opens on hover and on focus, so a keyboard reaches it too. */}
+          {solutions.length > 0 && (
+            <div className="relative" onMouseEnter={() => setMenu(true)} onMouseLeave={() => setMenu(false)}>
+              <a
+                href={`/${lang}/solutions`}
+                aria-expanded={menu}
+                onFocus={() => setMenu(true)}
+                className="relative flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap text-muted transition-colors hover:text-foreground"
+              >
+                {solutionsLabel}
+                <ChevronDown className={cx("size-4 transition-transform", menu && "rotate-180")} aria-hidden />
+              </a>
+
+              {menu && (
+                <div className="absolute top-full left-1/2 w-[22rem] -translate-x-1/2 pt-2">
+                  <ul className="anim-fade-up max-h-[70vh] overflow-y-auto rounded-2xl border border-border bg-surface p-2 shadow-lift">
+                    {solutions.map((item) => (
+                      <li key={item.slug}>
+                        <a
+                          href={`/${lang}/solutions/${item.slug}`}
+                          onClick={() => setMenu(false)}
+                          className="block rounded-xl px-3 py-2.5 text-sm font-medium text-pretty transition-colors hover:bg-surface-2"
+                        >
+                          {item.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+
+          {after.map((l) => (
             <a
               key={l.href}
               href={l.href}
@@ -188,13 +239,46 @@ export function Header({ lang, nav, common, phone }: Props) {
       {open && (
         <div id="mobile-menu" className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background xl:hidden">
           <nav aria-label="Mobile" className="container-x flex flex-col py-4">
-            {links.map((l, i) => (
+            {before.map((l, i) => (
               <a
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
                 className="anim-fade-up border-b border-border py-4 text-lg font-semibold"
                 style={{ animationDelay: `${i * 40}ms` }}
+              >
+                {l.label}
+              </a>
+            ))}
+
+            {solutions.length > 0 && (
+              <div className="border-b border-border py-4">
+                <a href={`/${lang}/solutions`} onClick={() => setOpen(false)} className="text-lg font-semibold">
+                  {solutionsLabel}
+                </a>
+                <ul className="mt-3 flex flex-col gap-1">
+                  {solutions.map((item) => (
+                    <li key={item.slug}>
+                      <a
+                        href={`/${lang}/solutions/${item.slug}`}
+                        onClick={() => setOpen(false)}
+                        className="block py-1.5 text-[15px] text-muted"
+                      >
+                        {item.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {after.map((l, i) => (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="anim-fade-up border-b border-border py-4 text-lg font-semibold"
+                style={{ animationDelay: `${(i + 1) * 40}ms` }}
               >
                 {l.label}
               </a>

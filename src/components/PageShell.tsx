@@ -3,6 +3,7 @@ import { Footer } from "@/components/sections/Closing";
 import { Header } from "@/components/Header";
 import { RevealObserver } from "@/components/RevealObserver";
 import type { Locale } from "@/i18n/config";
+import { solutionsOf } from "@/lib/solutions";
 import type { Dictionary } from "@/i18n/get-dictionary";
 
 /**
@@ -17,7 +18,14 @@ export function PageShell({ t, lang, children }: { t: Dictionary; lang: Locale; 
       <a href="#main" className="sr-only z-[60] rounded-full bg-brand px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
         {t.common.skip}
       </a>
-      <Header lang={lang} nav={t.nav} common={t.common} phone={t.contactPage.phone} />
+      <Header
+        lang={lang}
+        nav={t.nav}
+        common={t.common}
+        phone={t.contactPage.phone}
+        solutionsLabel={t.solutions.navLabel}
+        solutions={solutionsOf(t).map(({ slug, title }) => ({ slug, title }))}
+      />
       <main id="main" className="pt-24 sm:pt-28">{children}</main>
       <Footer t={t} lang={lang} />
       <RevealObserver />

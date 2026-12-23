@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/i18n/config";
 import { siteConfig } from "@/lib/config";
+import { SOLUTION_SLUGS } from "@/lib/solutions";
 
 /** Every page, in every language, each listing the other languages as its alternates. */
 const PAGES: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
   { path: "", priority: 1, changeFrequency: "weekly" },
   { path: "/contact", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/solutions", priority: 0.8, changeFrequency: "monthly" },
+  ...SOLUTION_SLUGS.map((slug) => ({ path: `/solutions/${slug}`, priority: 0.7, changeFrequency: "monthly" as const })),
   { path: "/about", priority: 0.6, changeFrequency: "monthly" },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
   { path: "/terms", priority: 0.3, changeFrequency: "yearly" },
