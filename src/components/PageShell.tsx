@@ -22,6 +22,7 @@ export function PageShell({ t, lang, children }: { t: Dictionary; lang: Locale; 
         lang={lang}
         nav={t.nav}
         common={t.common}
+        announce={t.announce}
         solutionsLabel={t.solutions.navLabel}
         solutions={solutionsOf(t).map(({ slug, title, icon }) => ({ slug, title, icon }))}
       />

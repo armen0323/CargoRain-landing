@@ -40,6 +40,12 @@ export const ru: Dictionary = {
     openMenu: "Открыть меню",
     closeMenu: "Закрыть меню",
   },
+  announce: {
+    show: false,
+    text: "",
+    linkLabel: "Подробнее",
+    href: "",
+  },
   nav: {
     product: "Платформа",
     howItWorks: "Как это работает",

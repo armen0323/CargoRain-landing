@@ -38,6 +38,12 @@ export const en = {
     openMenu: "Open menu",
     closeMenu: "Close menu",
   },
+  announce: {
+    show: false,
+    text: "",
+    linkLabel: "Learn more",
+    href: "",
+  },
   nav: {
     product: "Product",
     howItWorks: "How it works",

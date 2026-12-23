@@ -44,6 +44,7 @@ export function SiteBody({ t, lang, sections, extraFeatures }: {
         lang={lang}
         nav={t.nav}
         common={t.common}
+        announce={t.announce}
         solutionsLabel={t.solutions.navLabel}
         solutions={solutionsOf(t).map(({ slug, title, icon }) => ({ slug, title, icon }))}
       />

@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronDown, Globe, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Globe, Menu, Moon, Sun, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { localeNames, locales, type Locale } from "@/i18n/config";
@@ -10,6 +10,8 @@ import { SolutionIcon } from "./SolutionIcon";
 import { ButtonLink, cx, Logo } from "./ui/primitives";
 
 type Props = { lang: Locale; nav: Dictionary["nav"]; common: Dictionary["common"]
+  /** The thin strip above the menu; `show` off draws nothing at all */
+  announce: { show: boolean; text: string; linkLabel: string; href: string };
   /** What the menu of solutions is called, and what is in it */
   solutionsLabel: string;
   solutions: { slug: string; title: string; icon: string }[];
@@ -96,7 +98,7 @@ export function LangSwitcher({ lang, label, className }: { lang: Locale; label: 
   );
 }
 
-export function Header({ lang, nav, common, solutionsLabel, solutions }: Props) {
+export function Header({ lang, nav, common, announce, solutionsLabel, solutions }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -153,6 +155,16 @@ export function Header({ lang, nav, common, solutionsLabel, solutions }: Props) 
     return () => window.removeEventListener("resize", measure);
   }, [active, lang]);
 
+  const strip = announce.show && announce.text !== "";
+
+  /* The strip is a row of the fixed header, so the page below has to start that much lower. A class on
+     <html> does it in one place rather than in every component that sits under the header. */
+  useEffect(() => {
+    const root = document.documentElement;
+    if (strip) root.dataset.announce = "on";
+    else delete root.dataset.announce;
+  }, [strip]);
+
   return (
     <header
       className={cx(
@@ -160,6 +172,17 @@ export function Header({ lang, nav, common, solutionsLabel, solutions }: Props) 
         scrolled || open ? "border-b border-border bg-background/80 backdrop-blur-xl" : "border-b border-transparent",
       )}
     >
+      {strip && (
+        <div className="flex h-9 items-center justify-center gap-2 bg-[oklch(0.18_0.05_264)] px-4 text-center text-[13px] text-white">
+          <span className="truncate">{announce.text}</span>
+          {announce.href && announce.linkLabel && (
+            <a href={announce.href} className="inline-flex shrink-0 items-center gap-1 font-semibold whitespace-nowrap underline-offset-2 hover:underline">
+              {announce.linkLabel}
+              <ArrowRight className="size-3.5" aria-hidden />
+            </a>
+          )}
+        </div>
+      )}
       <div className="container-x flex h-16 items-center justify-between gap-4">
         <a href={`/${lang}`} className="shrink-0" aria-label="CargoRain">
           <Logo priority />

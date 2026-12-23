@@ -578,3 +578,9 @@ html[lang="ru"] .hero-title {
     animation: none;
   }
 }
+
+/* The announcement strip adds a row to the fixed header, so everything that starts under it moves down by
+   exactly that much. One rule here beats a conditional padding in every component that sits below. */
+html[data-announce="on"] body {
+  padding-top: 2.25rem;
+}

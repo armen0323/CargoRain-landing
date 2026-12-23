@@ -40,6 +40,12 @@ export const hy: Dictionary = {
     openMenu: "Բացել ընտրացանկը",
     closeMenu: "Փակել ընտրացանկը",
   },
+  announce: {
+    show: false,
+    text: "",
+    linkLabel: "Մանրամասն",
+    href: "",
+  },
   nav: {
     product: "Հարթակ",
     howItWorks: "Ինչպես է աշխատում",

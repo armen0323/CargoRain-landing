@@ -4,20 +4,21 @@ import type { Dictionary } from "@/i18n/dictionaries/en";
 import { loginUrl, signupHref, siteConfig } from "@/lib/config";
 import { photoCredits, photos } from "@/lib/photos";
 import { Photo } from "../ui/Photo";
-import { LangSwitcher } from "../Header";
 import { StoreBadges } from "../ui/StoreBadges";
 import { ButtonLink, delay, Logo, SectionHeading } from "../ui/primitives";
 
 export function EarlyAccess({ t, lang }: { t: Dictionary; lang: string }) {
   const e = t.early;
   return (
-    <section id="get-started" aria-labelledby="early-title" className="relative py-20 sm:py-28">
-      <div className="container-x">
-        <div data-reveal className="relative isolate overflow-hidden rounded-[32px] bg-brand px-6 py-16 text-center text-white sm:px-12 sm:py-24">
+    /* Full width and deep navy, so the page ends in one dark block with the footer rather than on a card
+       floating in white. The road stays underneath it: the page ends in motion, not on a button. */
+    <section id="get-started" aria-labelledby="early-title" className="relative mt-20 sm:mt-28">
+      <div>
+        <div className="relative isolate overflow-hidden bg-[oklch(0.18_0.05_264)] px-6 py-20 text-center text-white sm:px-12 sm:py-28">
           <div aria-hidden className="absolute inset-0 -z-10">
             {/* The open road under the brand blue — the page ends in motion, not on a button */}
             <Photo src={photos.highwayTrucks} sizes="100vw" position="absolute" className="inset-0" imgClassName="object-[50%_58%]">
-              <span className="absolute inset-0 bg-[linear-gradient(color-mix(in_oklab,var(--brand)_62%,transparent),color-mix(in_oklab,var(--brand)_80%,transparent))]" />
+              <span className="absolute inset-0 bg-[linear-gradient(oklch(0.18_0.05_264/0.82),oklch(0.18_0.05_264/0.95))]" />
             </Photo>
             <div className="bg-grid absolute inset-0 [--grid-line:rgb(255_255_255/0.09)] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
             <div className="anim-aurora absolute -top-1/2 left-1/4 size-[36rem] rounded-full bg-[radial-gradient(circle,oklch(0.75_0.15_230/0.55),transparent_65%)]" />
@@ -107,19 +108,20 @@ export function Footer({ t, lang }: { t: Dictionary; lang: Locale }) {
   const f = t.footer;
   const year = 2026;
   return (
-    <footer className="border-t border-border bg-surface">
+    /* Always dark, in both themes: it is the end of the page, not a surface that follows the reader */
+    <footer className="bg-[oklch(0.18_0.05_264)] text-white">
       <div className="container-x grid grid-cols-1 gap-10 py-14 min-[440px]:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="min-[440px]:col-span-2 md:col-span-1">
           <Logo />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">{f.blurb}</p>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">{f.blurb}</p>
           <p className="mt-4 text-sm font-semibold">{f.tagline}</p>
-          <StoreBadges t={t.common} className="mt-6" />
+          <StoreBadges t={t.common} tone="light" className="mt-6" />
         </div>
         <FooterCol
           title={f.product}
           links={[
             { href: `/${lang}#how`, label: t.nav.howItWorks },
-            { href: `/${lang}#features`, label: t.nav.features },
+            { href: `/${lang}/solutions`, label: t.solutions.navLabel },
             { href: `/${lang}#pricing`, label: t.nav.pricing },
             { href: `/${lang}#faq`, label: t.nav.faq },
           ]}
@@ -141,33 +143,30 @@ export function Footer({ t, lang }: { t: Dictionary; lang: Locale }) {
           ]}
         />
       </div>
-      <div className="border-t border-border">
-        <div className="container-x flex flex-col items-center justify-between gap-4 pt-6 pb-28 text-sm text-muted sm:flex-row sm:pb-24">
+      <div className="border-t border-white/10">
+        <div className="container-x flex flex-col items-center justify-between gap-4 pt-6 pb-28 text-sm text-white/50 sm:flex-row sm:pb-24">
           <div>
             <p>
               © {year} CargoRain. {f.rights}
             </p>
             <p className="mt-1 text-xs">
               {f.mapCredit.split("OpenStreetMap")[0]}
-              <a href="https://www.openstreetmap.org/copyright" className="underline-offset-2 hover:text-foreground hover:underline" rel="noopener">
+              <a href="https://www.openstreetmap.org/copyright" className="underline-offset-2 hover:text-white hover:underline" rel="noopener">
                 OpenStreetMap
               </a>
               {f.mapCredit.split("OpenStreetMap")[1]}
             </p>
             <p className="mt-1 text-xs">
               {f.photoCredit}{" "}
-              <a href="https://unsplash.com" className="underline-offset-2 hover:text-foreground hover:underline" rel="noopener">
+              <a href="https://unsplash.com" className="underline-offset-2 hover:text-white hover:underline" rel="noopener">
                 Unsplash
               </a>{" "}
               — {photoCredits.join(", ")}.
             </p>
           </div>
-          <div className="flex items-center gap-4">
-            <a href={`mailto:${siteConfig.contactEmail}`} className="inline-flex items-center gap-1.5 hover:text-foreground">
-              <Mail className="size-4" aria-hidden /> {siteConfig.contactEmail}
-            </a>
-            <LangSwitcher lang={lang} label={t.common.language} />
-          </div>
+          <a href={`mailto:${siteConfig.contactEmail}`} className="inline-flex items-center gap-1.5 hover:text-white">
+            <Mail className="size-4" aria-hidden /> {siteConfig.contactEmail}
+          </a>
         </div>
       </div>
     </footer>
@@ -181,7 +180,7 @@ function FooterCol({ title, links }: { title: string; links: { href: string; lab
       <ul className="mt-4 space-y-3">
         {links.map((l) => (
           <li key={l.label}>
-            <a href={l.href} className="text-sm text-muted transition-colors hover:text-foreground">
+            <a href={l.href} className="text-sm text-white/60 transition-colors hover:text-white">
               {l.label}
             </a>
           </li>
