@@ -476,6 +476,7 @@ export const en = {
       name: "Your name",
       company: "Company",
       phone: "Phone",
+      email: "Email",
       volume: "Fleet size or monthly loads",
       message: "Anything else we should know",
       optional: "optional",

@@ -475,6 +475,7 @@ export const hy: Dictionary = {
       name: "Ձեր անունը",
       company: "Ընկերություն",
       phone: "Հեռախոս",
+      email: "Email",
       volume: "Ավտոպարկ կամ ամսական բեռների ծավալ",
       message: "Ուրիշ ի՞նչ պետք է իմանանք",
       optional: "ըստ ցանկության",

@@ -474,6 +474,7 @@ export const ru: Dictionary = {
       name: "Ваше имя",
       company: "Компания",
       phone: "Телефон",
+      email: "Email",
       volume: "Парк или грузов в месяц",
       message: "Что ещё нам стоит знать",
       optional: "необязательно",

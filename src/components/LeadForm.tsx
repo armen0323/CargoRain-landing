@@ -38,6 +38,7 @@ export function LeadForm({ t, lang }: { t: Dictionary; lang: Locale }) {
           name: data.get("name"),
           company: data.get("company"),
           phone: data.get("phone"),
+          email: data.get("email") || undefined,
           volume: data.get("volume") || undefined,
           message: data.get("message") || undefined,
           website: data.get("website") || undefined,
@@ -85,10 +86,17 @@ export function LeadForm({ t, lang }: { t: Dictionary; lang: Locale }) {
           <input id="lead-phone" name="phone" type="tel" required minLength={5} maxLength={40} autoComplete="tel" className={field} />
         </div>
 
+        {/* Optional, and beside the phone rather than above it: the call is what happens first, the address is
+            for sending something afterwards. */}
         <div className="flex flex-col justify-end">
-          <label className={label} htmlFor="lead-volume">{c.form.volume}{optional}</label>
-          <input id="lead-volume" name="volume" maxLength={120} className={field} />
+          <label className={label} htmlFor="lead-email">{c.form.email}{optional}</label>
+          <input id="lead-email" name="email" type="email" maxLength={160} autoComplete="email" className={field} />
         </div>
+      </div>
+
+      <div>
+        <label className={label} htmlFor="lead-volume">{c.form.volume}{optional}</label>
+        <input id="lead-volume" name="volume" maxLength={120} className={field} />
       </div>
 
       <div>
