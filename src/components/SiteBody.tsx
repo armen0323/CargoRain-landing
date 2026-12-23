@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { MotionLevel } from "@/components/MotionLevel";
 import { RevealObserver } from "@/components/RevealObserver";
 import { EarlyAccess, Faq, Footer } from "@/components/sections/Closing";
+import { Calculator } from "@/components/sections/Calculator";
 import { Features } from "@/components/sections/Features";
 import { Hero } from "@/components/sections/Hero";
 import { HeroAnimation } from "@/components/sections/HeroAnimation";
@@ -43,9 +44,8 @@ export function SiteBody({ t, lang, sections, extraFeatures }: {
         lang={lang}
         nav={t.nav}
         common={t.common}
-        phone={t.contactPage.phone}
         solutionsLabel={t.solutions.navLabel}
-        solutions={solutionsOf(t).map(({ slug, title }) => ({ slug, title }))}
+        solutions={solutionsOf(t).map(({ slug, title, icon }) => ({ slug, title, icon }))}
       />
       <main id="main">
         {sections.map((key) => (
@@ -102,6 +102,8 @@ function Section({ name, t, lang, extraFeatures }: {
       return <Platforms t={t} />;
     case "trust":
       return <Trust t={t} />;
+    case "calculator":
+      return <Calculator t={t} lang={lang} />;
     case "pricing":
       return <Pricing t={t} lang={lang} />;
     case "faq":

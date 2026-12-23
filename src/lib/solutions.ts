@@ -32,6 +32,8 @@ export interface Solution {
   body: string;
   badge: string;
   image: string | null;
+  /** The code name of the icon an admin picked, e.g. "map-pin"; empty when they picked none */
+  icon: string;
   pageTitle: string;
   pageDescription: string;
   problem: string;
@@ -66,6 +68,7 @@ export function solutionOf(t: Dictionary, slug: SolutionSlug): Solution {
     body: str(card, "body"),
     badge: str(card, "badge"),
     image: typeof card.image === "string" ? card.image : null,
+    icon: str(card, "icon"),
     pageTitle: str(card, "pageTitle"),
     pageDescription: str(card, "pageDescription"),
     problem: str(card, "problem"),

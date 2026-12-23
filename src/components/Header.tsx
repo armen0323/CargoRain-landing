@@ -1,18 +1,18 @@
 "use client";
 
-import { ChevronDown, Menu, Moon, Phone, Sun, X } from "lucide-react";
+import { Check, ChevronDown, Globe, Menu, Moon, Sun, X } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { localeNames, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { loginUrl, signupHref } from "@/lib/config";
+import { SolutionIcon } from "./SolutionIcon";
 import { ButtonLink, cx, Logo } from "./ui/primitives";
 
 type Props = { lang: Locale; nav: Dictionary["nav"]; common: Dictionary["common"]
-  /** The number an admin put on the contact page; empty hides it */
-  phone: string;
   /** What the menu of solutions is called, and what is in it */
   solutionsLabel: string;
-  solutions: { slug: string; title: string }[];
+  solutions: { slug: string; title: string; icon: string }[];
 };
 
 export function ThemeToggle({ common }: { common: Dictionary["common"] }) {
@@ -43,32 +43,60 @@ function rememberLocale(l: Locale) {
 }
 
 export function LangSwitcher({ lang, label, className }: { lang: Locale; label: string; className?: string }) {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  /** The same page in another language, not the home page: switching language is not a reason to lose your place. */
+  const hrefFor = (next: Locale) => {
+    const rest = pathname.replace(/^\/[a-z]{2}(?=\/|$)/, "");
+    return `/${next}${rest}`;
+  };
+
   return (
-    <nav aria-label={label} className={cx("flex items-center rounded-full border border-border bg-surface p-0.5", className)}>
-      {locales.map((l) => (
-        <a
-          key={l}
-          href={`/${l}`}
-          hrefLang={l}
-          lang={l}
-          onClick={() => rememberLocale(l)}
-          data-track="language_switch"
-          data-track-location={l}
-          aria-current={l === lang ? "true" : undefined}
-          title={localeNames[l].native}
-          className={cx(
-            "rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors",
-            l === lang ? "bg-foreground text-background" : "text-muted hover:text-foreground",
-          )}
-        >
-          {localeNames[l].short}
-        </a>
-      ))}
-    </nav>
+    <div className={cx("relative", className)} onMouseLeave={() => setOpen(false)}>
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-label={label}
+        className="flex h-10 items-center gap-1.5 rounded-full px-2.5 text-sm font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-foreground"
+      >
+        <Globe className="size-[18px]" aria-hidden />
+        <span className="hidden sm:inline">{localeNames[lang].short}</span>
+        <ChevronDown className={cx("size-3.5 transition-transform", open && "rotate-180")} aria-hidden />
+      </button>
+
+      {open && (
+        <nav aria-label={label} className="absolute top-full right-0 z-10 w-44 pt-2">
+          <ul className="anim-fade-up rounded-2xl border border-border bg-surface p-1.5 shadow-lift">
+            {locales.map((l) => (
+              <li key={l}>
+                <a
+                  href={hrefFor(l)}
+                  hrefLang={l}
+                  lang={l}
+                  onClick={() => rememberLocale(l)}
+                  data-track="language_switch"
+                  data-track-location={l}
+                  aria-current={l === lang ? "true" : undefined}
+                  className={cx(
+                    "flex items-center justify-between rounded-xl px-3 py-2 text-sm transition-colors hover:bg-surface-2",
+                    l === lang ? "font-semibold text-foreground" : "text-muted",
+                  )}
+                >
+                  {localeNames[l].native}
+                  {l === lang && <Check className="size-4 text-brand" aria-hidden />}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </div>
   );
 }
 
-export function Header({ lang, nav, common, phone, solutionsLabel, solutions }: Props) {
+export function Header({ lang, nav, common, solutionsLabel, solutions }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -178,8 +206,13 @@ export function Header({ lang, nav, common, phone, solutionsLabel, solutions }: 
                         <a
                           href={`/${lang}/solutions/${item.slug}`}
                           onClick={() => setMenu(false)}
-                          className="block rounded-xl px-3 py-2.5 text-sm font-medium text-pretty transition-colors hover:bg-surface-2"
+                          className="flex items-start gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-pretty transition-colors hover:bg-surface-2"
                         >
+                          {item.icon && (
+                            <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-brand/10 text-brand">
+                              <SolutionIcon name={item.icon} className="size-4" />
+                            </span>
+                          )}
                           {item.title}
                         </a>
                       </li>
@@ -206,14 +239,7 @@ export function Header({ lang, nav, common, phone, solutionsLabel, solutions }: 
         </nav>
 
         <div className="flex items-center gap-1.5">
-          {/* A freight company calls before it fills anything in, so the number is in reach on every page */}
-          {phone && (
-            <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="hidden items-center gap-1.5 px-3 text-sm font-semibold whitespace-nowrap text-foreground hover:text-accent-strong lg:inline-flex">
-              <Phone className="size-4" aria-hidden />
-              {phone}
-            </a>
-          )}
-          <LangSwitcher lang={lang} label={common.language} className="hidden sm:flex" />
+          <LangSwitcher lang={lang} label={common.language} className="hidden sm:block" />
           <ThemeToggle common={common} />
           <a href={loginUrl} className="hidden px-3 text-sm font-semibold text-foreground hover:text-accent-strong md:inline">
             {common.signIn}
@@ -283,12 +309,6 @@ export function Header({ lang, nav, common, phone, solutionsLabel, solutions }: 
                 {l.label}
               </a>
             ))}
-            {phone && (
-              <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="flex items-center gap-2 border-b border-border py-4 text-lg font-semibold">
-                <Phone className="size-5" aria-hidden />
-                {phone}
-              </a>
-            )}
             <div className="mt-6 flex items-center justify-between">
               <LangSwitcher lang={lang} label={common.language} />
               <a href={loginUrl} className="text-sm font-semibold">

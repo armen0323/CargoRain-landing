@@ -22,9 +22,8 @@ export function PageShell({ t, lang, children }: { t: Dictionary; lang: Locale; 
         lang={lang}
         nav={t.nav}
         common={t.common}
-        phone={t.contactPage.phone}
         solutionsLabel={t.solutions.navLabel}
-        solutions={solutionsOf(t).map(({ slug, title }) => ({ slug, title }))}
+        solutions={solutionsOf(t).map(({ slug, title, icon }) => ({ slug, title, icon }))}
       />
       <main id="main" className="pt-24 sm:pt-28">{children}</main>
       <Footer t={t} lang={lang} />

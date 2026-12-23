@@ -8,6 +8,7 @@ const PAGES: { path: string; priority: number; changeFrequency: "weekly" | "mont
   { path: "", priority: 1, changeFrequency: "weekly" },
   { path: "/contact", priority: 0.8, changeFrequency: "monthly" },
   { path: "/solutions", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/calculator", priority: 0.7, changeFrequency: "monthly" },
   ...SOLUTION_SLUGS.map((slug) => ({ path: `/solutions/${slug}`, priority: 0.7, changeFrequency: "monthly" as const })),
   { path: "/about", priority: 0.6, changeFrequency: "monthly" },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },

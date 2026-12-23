@@ -2,6 +2,7 @@ import { ArrowRight, Check, Quote } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LongText, PageShell } from "@/components/PageShell";
+import { SolutionIcon } from "@/components/SolutionIcon";
 import { hasLocale, locales } from "@/i18n/config";
 import { pageMetadata } from "@/lib/pageMeta";
 import { getSiteContent } from "@/lib/siteContent";
@@ -54,6 +55,11 @@ export default async function SolutionPage({ params }: PageProps<"/[lang]/soluti
               </Link>
               {solution.badge && (
                 <span className="ml-3 inline-flex rounded-full bg-brand/10 px-2.5 py-1 text-xs font-semibold text-brand">{solution.badge}</span>
+              )}
+              {solution.icon && (
+                <span className="mt-6 grid size-14 place-items-center rounded-2xl bg-brand/10 text-brand">
+                  <SolutionIcon name={solution.icon} className="size-7" />
+                </span>
               )}
               <h1 className="mt-4 text-3xl leading-[1.1] font-bold tracking-tight text-balance sm:text-4xl lg:text-5xl">{solution.title}</h1>
               <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">{solution.body}</p>

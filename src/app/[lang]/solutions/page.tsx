@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeading, PageShell } from "@/components/PageShell";
+import { SolutionIcon } from "@/components/SolutionIcon";
 import { hasLocale } from "@/i18n/config";
 import { pageMetadata } from "@/lib/pageMeta";
 import { getSiteContent } from "@/lib/siteContent";
@@ -35,6 +36,11 @@ export default async function SolutionsPage({ params }: PageProps<"/[lang]/solut
                   href={`/${lang}/solutions/${solution.slug}`}
                   className="group flex h-full flex-col rounded-2xl border border-border bg-surface p-6 shadow-soft transition-all hover:-translate-y-1 hover:border-accent hover:shadow-lift"
                 >
+                  {solution.icon && (
+                    <span className="mb-4 grid size-11 place-items-center rounded-xl bg-brand/10 text-brand">
+                      <SolutionIcon name={solution.icon} className="size-5" />
+                    </span>
+                  )}
                   {solution.badge && (
                     <span className="mb-3 inline-flex w-fit rounded-full bg-brand/10 px-2.5 py-1 text-xs font-semibold text-brand">{solution.badge}</span>
                   )}
