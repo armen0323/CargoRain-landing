@@ -118,10 +118,10 @@ export function Footer({ t, lang }: { t: Dictionary; lang: Locale }) {
         <FooterCol
           title={f.product}
           links={[
-            { href: "#how", label: t.nav.howItWorks },
-            { href: "#features", label: t.nav.features },
-            { href: "#pricing", label: t.nav.pricing },
-            { href: "#faq", label: t.nav.faq },
+            { href: `/${lang}#how`, label: t.nav.howItWorks },
+            { href: `/${lang}#features`, label: t.nav.features },
+            { href: `/${lang}#pricing`, label: t.nav.pricing },
+            { href: `/${lang}#faq`, label: t.nav.faq },
           ]}
         />
         <FooterCol
@@ -129,15 +129,15 @@ export function Footer({ t, lang }: { t: Dictionary; lang: Locale }) {
           links={[
             { href: signupHref(lang), label: t.common.getDocket },
             { href: loginUrl, label: t.common.signIn },
-            { href: `mailto:${siteConfig.contactEmail}`, label: f.contact },
+            { href: `/${lang}/contact`, label: f.contact },
           ]}
         />
         <FooterCol
           title={f.legal}
           links={[
-            { href: `${siteConfig.appUrl}/legal/terms`, label: f.terms },
-            { href: `${siteConfig.appUrl}/legal/privacy`, label: f.privacy },
-            { href: `${siteConfig.appUrl}/legal/about`, label: f.about },
+            { href: `/${lang}/terms`, label: f.terms },
+            { href: `/${lang}/privacy`, label: f.privacy },
+            { href: `/${lang}/about`, label: f.about },
           ]}
         />
       </div>

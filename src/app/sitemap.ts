@@ -2,12 +2,25 @@ import type { MetadataRoute } from "next";
 import { locales } from "@/i18n/config";
 import { siteConfig } from "@/lib/config";
 
+/** Every page, in every language, each listing the other languages as its alternates. */
+const PAGES: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
+  { path: "", priority: 1, changeFrequency: "weekly" },
+  { path: "/contact", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/about", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
+  { path: "/terms", priority: 0.3, changeFrequency: "yearly" },
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const languages = Object.fromEntries(locales.map((l) => [l, `${siteConfig.siteUrl}/${l}`]));
-  return locales.map((l) => ({
-    url: `${siteConfig.siteUrl}/${l}`,
-    changeFrequency: "weekly",
-    priority: l === "hy" ? 1 : 0.9,
-    alternates: { languages },
-  }));
+  // /thank-you is left out on purpose: it is only reachable by filling the form, and nobody should land on it
+  // from a search result.
+  return PAGES.flatMap(({ path, priority, changeFrequency }) => {
+    const languages = Object.fromEntries(locales.map((l) => [l, `${siteConfig.siteUrl}/${l}${path}`]));
+    return locales.map((l) => ({
+      url: `${siteConfig.siteUrl}/${l}${path}`,
+      changeFrequency,
+      priority: l === "hy" ? priority : priority - 0.1,
+      alternates: { languages },
+    }));
+  });
 }

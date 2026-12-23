@@ -80,11 +80,13 @@ export function Header({ lang, nav, common }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // Absolute, not bare fragments: the header is on every page now, and "#how" from /contact goes nowhere.
   const links = [
-    { href: "#how", label: nav.howItWorks },
-    { href: "#features", label: nav.features },
-    { href: "#pricing", label: nav.pricing },
-    { href: "#faq", label: nav.faq },
+    { href: `/${lang}#how`, label: nav.howItWorks },
+    { href: `/${lang}#features`, label: nav.features },
+    { href: `/${lang}#pricing`, label: nav.pricing },
+    { href: `/${lang}#faq`, label: nav.faq },
+    { href: `/${lang}/contact`, label: nav.contact },
   ];
 
   // Scroll-spy: highlight the section in view with a sliding pill
@@ -108,13 +110,13 @@ export function Header({ lang, nav, common }: Props) {
   }, []);
   useEffect(() => {
     const measure = () => {
-      const el = active ? navRef.current?.querySelector<HTMLElement>(`a[href="#${active}"]`) : null;
+      const el = active ? navRef.current?.querySelector<HTMLElement>(`a[href="/${lang}#${active}"]`) : null;
       setPill(el ? { x: el.offsetLeft, w: el.offsetWidth } : null);
     };
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-  }, [active]);
+  }, [active, lang]);
 
   return (
     <header
