@@ -106,7 +106,17 @@ function HeroPhoto({ image, alt }: { image: string | null; alt: string }) {
       {/* An even veil first, so a pale photograph cannot leave the menu and the links floating on white */}
       <div className="absolute inset-0 bg-[rgba(18,16,13,0.24)]" />
       {/* Then the wash under the words themselves, gone by three quarters across */}
-      <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(18,16,13,0.9)_0%,rgba(18,16,13,0.74)_40%,rgba(18,16,13,0.18)_72%,transparent_100%)]" />
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage:
+            "linear-gradient(100deg,"
+            + "rgba(18,16,13,var(--hero-shade-1,0.9)) 0%,"
+            + "rgba(18,16,13,var(--hero-shade-2,0.74)) 40%,"
+            + "rgba(18,16,13,var(--hero-shade-3,0.18)) 72%,"
+            + "transparent 100%)",
+        }}
+      />
       {/* And a band for the header, which runs the full width whatever the picture does out on the right */}
       <div className="absolute inset-x-0 top-0 h-32 bg-[linear-gradient(to_bottom,rgba(18,16,13,0.55),transparent)]" />
       <div className="absolute inset-x-0 bottom-0 h-28 bg-[linear-gradient(to_top,rgba(18,16,13,0.5),transparent)]" />

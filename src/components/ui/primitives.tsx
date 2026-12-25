@@ -6,9 +6,13 @@ export { cx };
 
 type ButtonProps = ComponentProps<"a"> & { variant?: "primary" | "secondary" | "ghost" | "inverse"; size?: "md" | "lg" };
 
-/* Buttons are cut from the sheet: square corners, a hard edge, and no lift — the page does not float. */
+/*
+ * Buttons are cut from the sheet: a hard edge and no lift — the page does not float. How round the corner is,
+ * and what colour the main one takes, are an admin's to choose; both arrive as properties set on :root, with
+ * the page's own ink as the fallback for a site that has never been configured.
+ */
 const variants = {
-  primary: "bg-foreground text-background hover:bg-brand",
+  primary: "bg-[var(--button-primary,var(--foreground))] text-background hover:bg-brand",
   secondary: "bg-transparent text-foreground border border-border-strong hover:bg-foreground hover:text-background",
   ghost: "text-foreground hover:bg-surface-2",
   inverse: "bg-background text-foreground hover:bg-signal hover:text-white",
