@@ -110,7 +110,7 @@ export const ru: Dictionary = {
   },
   /** How much the page moves: "full", "subtle" or "off". Set in the admin panel. */
   /** The few things about the look an admin may change. Choices, not free values - see lib/appearance. */
-  appearance: { radius: "soft", primary: "ink", signal: "orange", heroShade: "medium" },
+  appearance: { radius: 2, primary: "ink", signal: "orange", heroShade: "medium" },
   motion: "full",
   heroAnim: {
     cap1: "Сегодня: сотни чатов, тысячи сообщений",

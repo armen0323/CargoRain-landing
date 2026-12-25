@@ -10,32 +10,33 @@
  */
 
 export interface Appearance {
-  radius: string;
+  /** How round a corner is, in pixels, as the admin dragged it */
+  radius: number;
   primary: string;
   signal: string;
   heroShade: string;
 }
 
-/** The whole radius scale, so buttons, cards, inputs and photographs stay in step with one another. */
-const RADIUS: Record<string, { sm: string; md: string; lg: string; xl: string; x2: string; x3: string; x4: string; card: string }> = {
-  soft: { sm: "2px", md: "2px", lg: "3px", xl: "3px", x2: "4px", x3: "4px", x4: "6px", card: "4px" },
-  square: { sm: "0", md: "0", lg: "0", xl: "0", x2: "0", x3: "0", x4: "0", card: "0" },
-  round: { sm: "6px", md: "8px", lg: "10px", xl: "14px", x2: "16px", x3: "20px", x4: "24px", card: "16px" },
-  /*
-   * A pill is a pill: the ends are half the height, whatever the height is. Anything short of that is a
-   * rounded rectangle wearing the name, which is what this was before - the label promised fully round
-   * buttons and delivered 18px. Panels keep a large but finite corner, since a card curved to its own
-   * half-height would swallow its own content.
-   */
-  pill: { sm: "9999px", md: "9999px", lg: "9999px", xl: "9999px", x2: "28px", x3: "32px", x4: "36px", card: "28px" },
-};
-
 /**
- * The main button: a colour and the ink that stays readable on it.
+ * The whole corner scale, grown from the one number an admin drags.
  *
- * The pair is chosen here rather than left to the component, because a pale button with pale text is the one
- * mistake this control could otherwise make, and it would be made by someone who cannot see the markup.
+ * One slider rather than eight, because the eight are not independent: a page whose buttons are square and
+ * whose cards are round is not a design, it is two. The steps between them are what keeps a small element
+ * from looking blunter than the panel it sits in, and they are preserved whatever the number.
+ *
+ * At 2 this is exactly the scale the site was drawn with.
  */
+const radiusScale = (n: number) => ({
+  sm: `${n}px`,
+  md: `${n}px`,
+  lg: `${n === 0 ? 0 : n + 1}px`,
+  xl: `${n === 0 ? 0 : n + 1}px`,
+  x2: `${n === 0 ? 0 : n + 2}px`,
+  x3: `${n === 0 ? 0 : n + 2}px`,
+  x4: `${n === 0 ? 0 : n + 4}px`,
+  card: `${n === 0 ? 0 : n + 2}px`,
+});
+
 const PRIMARY: Record<string, { bg: string; fg: string }> = {
   ink: { bg: "var(--foreground)", fg: "var(--background)" },
   blue: { bg: "#1457ff", fg: "#ffffff" },
@@ -80,7 +81,8 @@ const pick = <T,>(map: Record<string, T>, key: string | undefined): T =>
 
 /** The settings as the custom properties the stylesheet already reads. */
 export function appearanceVars(appearance: Appearance | undefined): Record<string, string> {
-  const r = pick(RADIUS, appearance?.radius);
+  const n = typeof appearance?.radius === "number" ? Math.max(0, Math.min(24, appearance.radius)) : 2;
+  const r = radiusScale(n);
   const [a, b, c] = pick(HERO_SHADE, appearance?.heroShade);
 
   return {

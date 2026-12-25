@@ -111,7 +111,7 @@ export const en = {
   /** The opening animation (HeroAnimation.tsx). The chat noise inside it is mixed-language on purpose and lives in the component. */
   /** How much the page moves: "full", "subtle" or "off". Set in the admin panel. */
   /** The few things about the look an admin may change. Choices, not free values - see lib/appearance. */
-  appearance: { radius: "soft", primary: "ink", signal: "orange", heroShade: "medium" },
+  appearance: { radius: 2, primary: "ink", signal: "orange", heroShade: "medium" },
   motion: "full",
   heroAnim: {
     cap1: "Today: hundreds of chats, thousands of messages",
