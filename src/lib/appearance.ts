@@ -17,11 +17,17 @@ export interface Appearance {
 }
 
 /** The whole radius scale, so buttons, cards, inputs and photographs stay in step with one another. */
-const RADIUS: Record<string, { sm: number; md: number; lg: number; xl: number; x2: number; x3: number; x4: number; card: number }> = {
-  soft: { sm: 2, md: 2, lg: 3, xl: 3, x2: 4, x3: 4, x4: 6, card: 4 },
-  square: { sm: 0, md: 0, lg: 0, xl: 0, x2: 0, x3: 0, x4: 0, card: 0 },
-  round: { sm: 4, md: 6, lg: 8, xl: 10, x2: 12, x3: 14, x4: 18, card: 12 },
-  pill: { sm: 6, md: 10, lg: 14, xl: 18, x2: 22, x3: 26, x4: 30, card: 20 },
+const RADIUS: Record<string, { sm: string; md: string; lg: string; xl: string; x2: string; x3: string; x4: string; card: string }> = {
+  soft: { sm: "2px", md: "2px", lg: "3px", xl: "3px", x2: "4px", x3: "4px", x4: "6px", card: "4px" },
+  square: { sm: "0", md: "0", lg: "0", xl: "0", x2: "0", x3: "0", x4: "0", card: "0" },
+  round: { sm: "6px", md: "8px", lg: "10px", xl: "14px", x2: "16px", x3: "20px", x4: "24px", card: "16px" },
+  /*
+   * A pill is a pill: the ends are half the height, whatever the height is. Anything short of that is a
+   * rounded rectangle wearing the name, which is what this was before - the label promised fully round
+   * buttons and delivered 18px. Panels keep a large but finite corner, since a card curved to its own
+   * half-height would swallow its own content.
+   */
+  pill: { sm: "9999px", md: "9999px", lg: "9999px", xl: "9999px", x2: "28px", x3: "32px", x4: "36px", card: "28px" },
 };
 
 /**
@@ -80,14 +86,14 @@ export function appearanceVars(appearance: Appearance | undefined): Record<strin
   return {
     // The `--ui-` ones, not `--radius-`: the theme's own names are written into the utilities at build time,
     // and these are what those names point at. See the note beside the scale in globals.css.
-    "--ui-radius-sm": `${r.sm}px`,
-    "--ui-radius-md": `${r.md}px`,
-    "--ui-radius-lg": `${r.lg}px`,
-    "--ui-radius-xl": `${r.xl}px`,
-    "--ui-radius-2xl": `${r.x2}px`,
-    "--ui-radius-3xl": `${r.x3}px`,
-    "--ui-radius-4xl": `${r.x4}px`,
-    "--ui-radius-card": `${r.card}px`,
+    "--ui-radius-sm": r.sm,
+    "--ui-radius-md": r.md,
+    "--ui-radius-lg": r.lg,
+    "--ui-radius-xl": r.xl,
+    "--ui-radius-2xl": r.x2,
+    "--ui-radius-3xl": r.x3,
+    "--ui-radius-4xl": r.x4,
+    "--ui-radius-card": r.card,
     "--button-primary": pick(PRIMARY, appearance?.primary).bg,
     "--button-primary-ink": pick(PRIMARY, appearance?.primary).fg,
     "--signal": pick(SIGNAL, appearance?.signal),
