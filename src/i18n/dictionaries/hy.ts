@@ -99,8 +99,6 @@ export const hy: Dictionary = {
       { value: "HY · RU · EN", label: "ամբողջ հարթակը՝ երեք լեզվով" },
     ],
     visual: {
-      // Settings, not words: the admin panel writes the same value for every language
-      showMatch: true,
       boardTitle: "Կենդանի բորսա",
       tabLoads: "Բեռներ",
       tabTrucks: "Մեքենաներ",
@@ -109,7 +107,6 @@ export const hy: Dictionary = {
       newBadge: "Նոր",
       matchTitle: "Նոր համընկնում ձեր մեքենայի համար",
       matchBody: "Տենտ · 20 տ — Երևան → Մոսկվա, բեռնումը վաղը",
-      call: "Զանգել",
     },
   },
   /** How much the page moves: "full", "subtle" or "off". Set in the admin panel. */

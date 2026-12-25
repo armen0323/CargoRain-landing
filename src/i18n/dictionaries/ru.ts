@@ -98,8 +98,6 @@ export const ru: Dictionary = {
       { value: "HY · RU · EN", label: "вся платформа на трёх языках" },
     ],
     visual: {
-      // Settings, not words: the admin panel writes the same value for every language
-      showMatch: true,
       boardTitle: "Биржа онлайн",
       tabLoads: "Грузы",
       tabTrucks: "Машины",
@@ -108,7 +106,6 @@ export const ru: Dictionary = {
       newBadge: "Новый",
       matchTitle: "Новое совпадение для вашей машины",
       matchBody: "Тент · 20 т — Ереван → Москва, загрузка завтра",
-      call: "Позвонить",
     },
   },
   /** How much the page moves: "full", "subtle" or "off". Set in the admin panel. */

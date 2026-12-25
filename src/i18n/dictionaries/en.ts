@@ -98,8 +98,6 @@ export const en = {
       { value: "HY · RU · EN", label: "the whole platform in three languages" },
     ],
     visual: {
-      // Settings, not words: the admin panel writes the same value for every language
-      showMatch: true,
       boardTitle: "Live board",
       tabLoads: "Loads",
       tabTrucks: "Trucks",
@@ -108,7 +106,6 @@ export const en = {
       newBadge: "New",
       matchTitle: "New match for your truck",
       matchBody: "Tent · 20 t — Yerevan → Moscow, pickup tomorrow",
-      call: "Call",
     },
   },
   /** The opening animation (HeroAnimation.tsx). The chat noise inside it is mixed-language on purpose and lives in the component. */
