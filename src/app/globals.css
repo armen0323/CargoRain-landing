@@ -159,6 +159,14 @@ body {
  * built from are relit for that one state; the moment it scrolls, opens, or the page does not start with a
  * photograph, the attribute is gone and it is back on the page's own colours with nothing to keep in step.
  */
+/* The section the panel has just pointed at. Outline only, and only for a moment: it says "this one", and
+   then gets out of the way of reading the page it is on. */
+.preview-found {
+  outline: 2px solid var(--signal);
+  outline-offset: -2px;
+  transition: outline-color 220ms ease-out;
+}
+
 header[data-on-photo] {
   /* Re-stating the colour, not only the token: anything inside that never asked for the token - the wordmark
      does not - inherits its ink from here, and would otherwise still be carrying the page's dark one. */

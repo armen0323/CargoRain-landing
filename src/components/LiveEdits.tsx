@@ -8,6 +8,8 @@ import type { SiteBody as SiteBodyType } from "./SiteBody";
 
 export const PREVIEW_MESSAGE = "cargorain:preview";
 export const PREVIEW_READY = "cargorain:preview-ready";
+/** The panel pointing at the section being edited, so the page can walk to it */
+export const PREVIEW_FOCUS = "cargorain:preview-focus";
 
 interface PreviewMessage {
   type: typeof PREVIEW_MESSAGE;
@@ -53,10 +55,31 @@ export function LiveEdits({ lang, children }: { lang: Locale; children: ReactNod
       void loadDictionary(lang).then((base) => setContent(composeContent(base, payload)));
     };
 
+    /*
+     * The panel says which section is being edited; the page walks to it. Without this an editor types into a
+     * box and has to hunt for the paragraph that changed, which on a page this long is most of the work.
+     */
+    const onFocus = (event: MessageEvent) => {
+      if (event.source !== window.parent) return;
+      const data = event.data as { type?: string; key?: string } | null;
+      if (data?.type !== PREVIEW_FOCUS || typeof data.key !== "string") return;
+      const marker = document.querySelector(`[data-section="${CSS.escape(data.key)}"]`);
+      const shown = marker?.nextElementSibling;
+      if (!marker || !shown) return;
+      marker.scrollIntoView({ behavior: "smooth", block: "start" });
+      // A short outline, then gone: long enough to say "this one", short enough not to be read as a state
+      shown.classList.add("preview-found");
+      window.setTimeout(() => shown.classList.remove("preview-found"), 1400);
+    };
+
+    window.addEventListener("message", onFocus);
     window.addEventListener("message", onMessage);
     // Tells the panel the frame is loaded and wants the current text
     window.parent.postMessage({ type: PREVIEW_READY, lang }, "*");
-    return () => window.removeEventListener("message", onMessage);
+    return () => {
+      window.removeEventListener("message", onMessage);
+      window.removeEventListener("message", onFocus);
+    };
   }, [lang]);
 
   // The server's page stays on screen until both the words and the page's own code are here: swapping it for

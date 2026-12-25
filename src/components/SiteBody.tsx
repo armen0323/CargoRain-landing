@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { AttributionLinks } from "@/components/AttributionLinks";
 import { FloatingActions } from "@/components/FloatingActions";
 import { Header } from "@/components/Header";
@@ -54,7 +54,13 @@ export function SiteBody({ t, lang, sections, extraFeatures }: {
       />
       <main id="main">
         {sections.map((key) => (
-          <Section key={key} name={key} t={t} lang={lang} extraFeatures={extraFeatures} />
+          <Fragment key={key}>
+            {/* A marker the panel can aim at, so choosing a section in the editor scrolls the preview to it.
+                A marker rather than an id on the section itself: the sections are a dozen separate
+                components, and a zero-height sibling costs them nothing and cannot disturb their layout. */}
+            <span data-section={key} aria-hidden className="block h-0 scroll-mt-24" />
+            <Section name={key} t={t} lang={lang} extraFeatures={extraFeatures} />
+          </Fragment>
         ))}
       </main>
       <Footer t={t} lang={lang} />
