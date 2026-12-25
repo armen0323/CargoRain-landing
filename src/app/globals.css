@@ -3,57 +3,64 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ---------- Design tokens ---------- */
+/*
+ * The skin is a dispatch sheet, not a brochure: warm paper, ink, hairlines instead of shadows, and one
+ * signal colour that only ever means "this is live / act on this". Blue stays the brand, but it is spent on
+ * links and the one primary action rather than tinting the whole page.
+ */
 :root {
   --brand: #0041ff;
-  --accent: oklch(0.62 0.195 254);
-  --accent-strong: oklch(0.5 0.22 262);
-  --accent-soft: oklch(0.95 0.03 254);
+  --signal: #ff5a1f;
+  --accent: oklch(0.45 0.17 258);
+  --accent-strong: oklch(0.3 0.12 258);
+  --accent-soft: oklch(0.93 0.015 95);
 
-  --background: oklch(0.99 0.003 250);
+  --background: #f2f0ea;
   --surface: #ffffff;
-  --surface-2: oklch(0.97 0.006 250);
-  --foreground: oklch(0.2 0.03 262);
-  --muted: oklch(0.47 0.025 260);
-  --border: oklch(0.91 0.01 255);
-  --border-strong: oklch(0.84 0.015 255);
+  --surface-2: #e8e5dd;
+  --foreground: #12151a;
+  --muted: #5b6069;
+  --border: #d5d1c7;
+  --border-strong: #12151a;
 
-  --success: oklch(0.52 0.14 155);
-  --success-soft: oklch(0.95 0.04 155);
-  --warning: oklch(0.72 0.15 70);
-  --danger: oklch(0.55 0.2 25);
-  --danger-soft: oklch(0.95 0.03 25);
+  --success: oklch(0.48 0.13 155);
+  --success-soft: oklch(0.93 0.04 155);
+  --warning: oklch(0.68 0.16 70);
+  --danger: oklch(0.52 0.2 25);
+  --danger-soft: oklch(0.94 0.03 25);
   --whatsapp: #25d366;
   --viber: #7360f2;
 
-  --shadow-color: 230 60% 20%;
-  --grid-line: oklch(0.2 0.03 262 / 0.05);
+  --shadow-color: 220 20% 12%;
+  --grid-line: oklch(0.2 0.03 262 / 0.055);
 }
 
 .dark {
-  --accent: oklch(0.68 0.18 254);
-  --accent-strong: oklch(0.78 0.13 254);
-  --accent-soft: oklch(0.3 0.08 262);
+  --accent: oklch(0.74 0.14 258);
+  --accent-strong: oklch(0.86 0.09 258);
+  --accent-soft: #1d2127;
 
-  --background: oklch(0.15 0.02 265);
-  --surface: oklch(0.2 0.025 265);
-  --surface-2: oklch(0.24 0.028 265);
-  --foreground: oklch(0.97 0.005 260);
-  --muted: oklch(0.74 0.02 260);
-  --border: oklch(0.3 0.03 265);
-  --border-strong: oklch(0.38 0.035 265);
+  --background: #0d0f12;
+  --surface: #14171c;
+  --surface-2: #1b1f25;
+  --foreground: #f2f0ea;
+  --muted: #9aa1ab;
+  --border: #272c33;
+  --border-strong: #454c55;
 
   --success: oklch(0.72 0.15 155);
-  --success-soft: oklch(0.3 0.06 155);
+  --success-soft: oklch(0.28 0.06 155);
   --danger: oklch(0.72 0.16 25);
-  --danger-soft: oklch(0.3 0.07 25);
+  --danger-soft: oklch(0.28 0.07 25);
 
-  --shadow-color: 230 60% 2%;
-  --grid-line: oklch(0.97 0.005 260 / 0.05);
+  --shadow-color: 220 30% 2%;
+  --grid-line: oklch(0.95 0.005 260 / 0.055);
   color-scheme: dark;
 }
 
 @theme inline {
   --color-brand: var(--brand);
+  --color-signal: var(--signal);
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
@@ -73,11 +80,23 @@
   --color-viber: var(--viber);
 
   --font-sans: var(--font-inter), var(--font-armenian), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, monospace;
 
-  --radius-card: 24px;
-  --shadow-soft: 0 1px 2px hsl(var(--shadow-color) / 0.06), 0 8px 24px -6px hsl(var(--shadow-color) / 0.1);
-  --shadow-lift: 0 2px 4px hsl(var(--shadow-color) / 0.06), 0 24px 60px -12px hsl(var(--shadow-color) / 0.22);
-  --shadow-glow: 0 10px 30px -8px color-mix(in oklab, var(--brand) 60%, transparent);
+  /* Panels are cut, not moulded. Redefining the radius scale here squares the whole site at once, so no
+     component has to be edited to agree with the skin. */
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 3px;
+  --radius-2xl: 4px;
+  --radius-3xl: 4px;
+  --radius-4xl: 6px;
+  --radius-card: 4px;
+
+  /* Depth comes from a hairline, not a blur: the page should read like something printed. */
+  --shadow-soft: 0 0 0 1px color-mix(in oklab, var(--foreground) 8%, transparent);
+  --shadow-lift: 0 0 0 1px color-mix(in oklab, var(--foreground) 12%, transparent);
+  --shadow-glow: none;
 }
 
 /* ---------- Base ---------- */
@@ -116,25 +135,80 @@ body {
   }
 }
 
+/* The emphasised words in a heading are marked the way a dispatcher marks a printed sheet: a stroke of the
+   signal colour behind the text, rather than a gradient the brand does not otherwise use anywhere. */
 @utility text-gradient {
-  background-image: linear-gradient(100deg, var(--brand) 0%, var(--accent) 55%, #3aa0ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--foreground);
+  box-shadow: inset 0 -0.2em 0 color-mix(in oklab, var(--signal) 48%, transparent);
+}
+
+/* Anything a dispatcher reads as a value — a route, a price, a count, a docket number — is set in the
+   monospace face with tabular figures, so columns line up and numbers stop moving as they change. */
+@utility data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* The line that separates one part of the sheet from the next. */
+/*
+ * A header laid over a photograph.
+ *
+ * Until it scrolls the header has no background, so on a page whose first screen is a picture its own ink
+ * would disappear into it. Rather than a second set of classes on every link, the few tokens the header is
+ * built from are relit for that one state; the moment it scrolls, opens, or the page does not start with a
+ * photograph, the attribute is gone and it is back on the page's own colours with nothing to keep in step.
+ */
+header[data-on-photo] {
+  /* Re-stating the colour, not only the token: anything inside that never asked for the token - the wordmark
+     does not - inherits its ink from here, and would otherwise still be carrying the page's dark one. */
+  color: #ffffff;
+  --foreground: #ffffff;
+  --background: #12100d;
+  --muted: color-mix(in oklab, #ffffff 74%, transparent);
+  --surface: color-mix(in oklab, #ffffff 12%, transparent);
+  --surface-2: color-mix(in oklab, #ffffff 14%, transparent);
+  --border: color-mix(in oklab, #ffffff 24%, transparent);
+  --border-strong: color-mix(in oklab, #ffffff 55%, transparent);
+  --accent-strong: var(--signal);
+}
+
+@utility sheet-rule {
+  border-top: 1px solid var(--border);
 }
 
 @utility bg-grid {
   background-image:
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 44px 44px;
+  background-size: 32px 32px;
 }
 
 @utility card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-soft);
+  box-shadow: none;
+}
+
+/* ---------- Sheet numbering ---------- */
+/*
+ * Every section of the page carries its number, the way a line on a waybill does. It is a counter rather
+ * than a prop because the order is an admin's to change in the panel: nothing in the code knows, or should
+ * know, that "how it works" is the seventh thing a visitor reads.
+ */
+main {
+  counter-reset: sheet;
+}
+main > section,
+main > article > section {
+  counter-increment: sheet;
+}
+.sheet-num::before {
+  content: counter(sheet, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--signal);
 }
 
 /* ---------- Motion ---------- */

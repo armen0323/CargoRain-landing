@@ -15,7 +15,7 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 export function PageShell({ t, lang, children }: { t: Dictionary; lang: Locale; children: ReactNode }) {
   return (
     <>
-      <a href="#main" className="sr-only z-[60] rounded-full bg-brand px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+      <a href="#main" className="sr-only z-[60] rounded-[2px] bg-brand px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
         {t.common.skip}
       </a>
       <Header
@@ -35,10 +35,11 @@ export function PageShell({ t, lang, children }: { t: Dictionary; lang: Locale; 
 
 /** A page's opening block: the heading and, when there is one, the line under it. */
 export function PageHeading({ title, subtitle }: { title: string; subtitle?: string }) {
+  // Hung off the same left margin as every section heading on the home page: one sheet, one edge.
   return (
-    <div data-reveal className="mx-auto max-w-2xl text-center">
-      <h1 className="text-3xl leading-[1.1] font-bold tracking-tight text-balance sm:text-4xl lg:text-5xl">{title}</h1>
-      {subtitle && <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">{subtitle}</p>}
+    <div data-reveal className="max-w-3xl">
+      <h1 className="text-[2rem] leading-[1.07] font-semibold tracking-[-0.03em] text-balance sm:text-[2.5rem] lg:text-[3rem]">{title}</h1>
+      {subtitle && <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-pretty text-muted sm:text-base">{subtitle}</p>}
     </div>
   );
 }

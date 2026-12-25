@@ -113,7 +113,7 @@ export function LeadForm({ t, lang }: { t: Dictionary; lang: Locale }) {
       <button
         type="submit"
         disabled={sending}
-        className="mt-1 inline-flex h-12 items-center justify-center rounded-full bg-brand px-6 text-base font-semibold text-white shadow-glow transition-all duration-200 hover:bg-[color-mix(in_oklab,var(--brand)_88%,black)] disabled:opacity-60"
+        className="mt-1 inline-flex h-12 items-center justify-center rounded-[2px] bg-foreground px-6 text-[15px] font-semibold text-background transition-colors duration-150 hover:bg-brand disabled:opacity-60"
       >
         {sending ? c.form.sending : c.submit}
       </button>

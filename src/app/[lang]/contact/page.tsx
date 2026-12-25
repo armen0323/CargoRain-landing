@@ -40,7 +40,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
             Nothing here reveals on scroll. It is the first thing on the page and it is a form: animating it
             in would only delay the one action this page exists for.
           */}
-          <div className="mx-auto max-w-5xl overflow-hidden rounded-[28px] border border-border bg-surface shadow-lift">
+          <div className="max-w-5xl overflow-hidden border border-border-strong bg-surface">
             <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
               <div className="order-2 p-7 sm:p-10 lg:order-1">
                 <h1 className="text-2xl leading-tight font-bold tracking-tight text-balance sm:text-3xl">{c.title}</h1>
@@ -54,7 +54,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
               {channels.length > 0 && (
                 <aside className="relative order-1 overflow-hidden bg-[oklch(0.2_0.06_264)] p-7 text-white sm:p-10 lg:order-2 dark:bg-surface-2">
                   <div aria-hidden className="bg-grid absolute inset-0 opacity-40 [--grid-line:rgb(255_255_255/0.07)]" />
-                  <div aria-hidden className="anim-aurora absolute -top-24 -right-24 size-[22rem] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--brand)_55%,transparent),transparent_65%)]" />
+                  <div aria-hidden className="bg-grid absolute inset-0 opacity-40" />
 
                   {/* Centred, so the space the form leaves over is split above and below rather than piling up underneath */}
                   <div className="relative flex h-full flex-col justify-center">
@@ -63,7 +63,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
                     <ul className="mt-7 flex flex-col gap-2">
                       {channels.map(({ icon: Icon, label, value, href }) => (
                         <li key={value}>
-                          <a href={href} className="-mx-3 flex items-center gap-3.5 rounded-2xl px-3 py-2.5 transition-colors hover:bg-white/10">
+                          <a href={href} className="-mx-3 flex items-center gap-3.5 px-3 py-2.5 transition-colors hover:bg-white/10">
                             <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 text-[oklch(0.85_0.1_254)]">
                               <Icon className="size-[18px]" aria-hidden />
                             </span>

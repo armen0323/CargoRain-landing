@@ -8,33 +8,41 @@ export function Solution({ t }: { t: Dictionary }) {
   const icons = [LayoutGrid, Hash, Users];
 
   return (
-    <section id="solution" aria-labelledby="solution-title" className="relative py-20 sm:py-28">
+    <section id="solution" aria-labelledby="solution-title" className="relative py-16 sm:py-20">
       <div className="container-x">
         <SectionHeading eyebrow={s.eyebrow} title={s.title} subtitle={s.subtitle} />
         <span id="solution-title" className="sr-only">
           {s.title}
         </span>
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+        {/* Columns of one ledger rather than three floating cards: they are read across, and compared. */}
+        <div className="mt-12 grid border-t border-border-strong lg:grid-cols-3">
           {s.pillars.map((p, i) => {
             const Icon = icons[i];
             return (
-              <article key={p.title} data-reveal style={delay(i * 110)} className="card group overflow-hidden p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
-                <div className="flex items-center gap-3">
-                  <span className="grid size-10 place-items-center rounded-2xl bg-brand text-white shadow-glow">
-                    <Icon className="size-5" aria-hidden />
+              <article
+                key={p.title}
+                data-reveal
+                style={delay(i * 110)}
+                className="group border-b border-border py-7 lg:border-r lg:border-b-0 lg:px-7 lg:first:pl-0 lg:last:border-r-0"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="grid size-9 place-items-center border border-border-strong text-foreground transition-colors group-hover:bg-foreground group-hover:text-background">
+                    <Icon className="size-4" aria-hidden />
                   </span>
-                  <span className="text-3xl font-bold tabular-nums text-transparent [-webkit-text-stroke:1.5px_color-mix(in_oklab,var(--foreground)_30%,transparent)]" aria-hidden>
+                  <span className="data text-[13px] font-medium tracking-[0.18em] text-signal" aria-hidden>
                     0{i + 1}
                   </span>
                 </div>
-                <h3 className="mt-4 text-lg font-bold tracking-tight">{p.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.body}</p>
-                <ul className="mt-4 flex flex-wrap gap-1.5">
+                <h3 className="mt-6 text-lg font-semibold tracking-[-0.015em]">{p.title}</h3>
+                <p className="mt-2.5 text-[15px] leading-relaxed text-muted">{p.body}</p>
+                <ul className="mt-5 space-y-1.5">
                   {p.points.map((pt, j) => (
-                    <li key={pt} className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-2.5 py-1 text-xs font-semibold">
-                      <Check className="size-3 text-success" strokeWidth={3} aria-hidden />
-                      {pt}
-                      {i === 2 && j === p.points.length - 1 && <span className="text-muted">· {s.soon}</span>}
+                    <li key={pt} className="flex items-start gap-2 text-[13px] text-muted">
+                      <Check className="mt-0.5 size-3.5 shrink-0 text-signal" strokeWidth={2.5} aria-hidden />
+                      <span>
+                        {pt}
+                        {i === 2 && j === p.points.length - 1 && <span className="data ml-1.5 text-[11px] tracking-[0.1em] uppercase">· {s.soon}</span>}
+                      </span>
                     </li>
                   ))}
                 </ul>

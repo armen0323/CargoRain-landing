@@ -1,86 +1,129 @@
-import { ArrowDownUp, ArrowRight, BadgeCheck, BellRing, Check, Phone, SlidersHorizontal, Users } from "lucide-react";
-import type { CSSProperties } from "react";
+import { ArrowDownUp, ArrowRight, Check, SlidersHorizontal } from "lucide-react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { signupHref } from "@/lib/config";
-import { photos } from "@/lib/photos";
-import { Photo } from "../ui/Photo";
 import { heroLoads, LoadCard } from "../mock/LoadCard";
 import { ButtonLink, cx, delay } from "../ui/primitives";
 
+/**
+ * The first screen: a photograph of the work, with the promise written over it.
+ *
+ * The board used to sit beside the words here, which made the first screen argue with itself - half of it
+ * asking to be read, half asking to be studied. It now gets a band of its own below, at full width, where
+ * there is room to actually look at it. What is left up here is one photograph, one sentence and two
+ * buttons, which is what a visitor can take in before deciding whether to stay.
+ *
+ * The photograph is chosen in the admin panel and may be missing. Everything above it is written for that
+ * case too: the type sits on an ink wash, not on the picture, so an empty slot reads as a dark first screen
+ * rather than as a broken one.
+ */
 export function Hero({ t, lang }: { t: Dictionary; lang: string }) {
   const h = t.hero;
+
   return (
-    <section id="product" className="relative isolate overflow-hidden pt-24 pb-16 sm:pt-32 sm:pb-20">
-      <HeroBackdrop />
+    <>
+      <section id="product" className="hero-shot relative isolate overflow-hidden">
+        <HeroPhoto image={h.image} alt="" />
 
-      <div className="container-x grid grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-[0.9fr_1.2fr] lg:gap-10">
-        <div className="max-w-2xl">
-          <p className="anim-fade-up inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 py-1 pr-3 pl-1 text-xs font-semibold shadow-soft backdrop-blur">
-            <span className="grid size-5 place-items-center rounded-full bg-brand text-white">
-              <Users className="size-3" aria-hidden />
-            </span>
-            {h.category}
-          </p>
+        <div className="container-x relative z-10 pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-40 lg:pb-24">
+          <div className="max-w-2xl">
+            <p className="data anim-fade-up flex items-center gap-2.5 text-[11px] font-medium tracking-[0.18em] text-white/70 uppercase">
+              <span className="inline-block h-1.5 w-1.5 bg-signal" aria-hidden />
+              {h.category}
+            </p>
 
-          <h1 className="hero-title anim-rise mt-5 text-[2.15rem] leading-[1.06] sm:mt-6 font-bold tracking-[-0.03em] text-balance sm:text-5xl lg:text-[3.6rem]" style={{ animationDelay: "80ms" }}>
-            {h.titleTop} <span className="text-gradient">{h.titleAccent}</span>
-          </h1>
-
-          <p className="anim-fade-up mt-5 max-w-xl text-base leading-relaxed text-pretty text-muted sm:mt-6 sm:text-lg" style={{ animationDelay: "160ms" }}>
-            {h.subtitle}
-          </p>
-
-          <div className="anim-fade-up mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center sm:gap-6" style={{ animationDelay: "240ms" }}>
-            <ButtonLink href={signupHref(lang)} size="lg" className="group" data-track="get_docket" data-track-location="hero">
-              {t.common.getDocket}
-              <ArrowRight className="size-[18px] transition-transform group-hover:translate-x-0.5" aria-hidden />
-            </ButtonLink>
-            <a
-              href="#how"
-              data-track="see_how"
-              data-track-location="hero"
-              className="group inline-flex min-h-10 items-center justify-center gap-1.5 text-sm font-semibold text-muted transition-colors hover:text-foreground sm:justify-start"
+            <h1
+              className="anim-rise mt-6 text-[2.1rem] leading-[1.05] font-semibold tracking-[-0.03em] text-balance text-white sm:text-[2.9rem] lg:text-[3.4rem]"
+              style={{ animationDelay: "80ms" }}
             >
-              {t.common.seeHow}
-              <ArrowRight className="size-4 rotate-90 transition-transform group-hover:translate-y-0.5" aria-hidden />
-            </a>
+              {h.titleTop}{" "}
+              <span className="box-decoration-clone shadow-[inset_0_-0.11em_0_color-mix(in_oklab,var(--signal)_70%,transparent)]">
+                {h.titleAccent}
+              </span>
+            </h1>
+
+            <p
+              className="anim-fade-up mt-6 max-w-xl text-[15px] leading-relaxed text-pretty text-white/80 sm:text-base"
+              style={{ animationDelay: "160ms" }}
+            >
+              {h.subtitle}
+            </p>
+
+            <div
+              className="anim-fade-up mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4"
+              style={{ animationDelay: "240ms" }}
+            >
+              <ButtonLink href={signupHref(lang)} size="lg" className="group" data-track="get_docket" data-track-location="hero">
+                {t.common.getDocket}
+                <ArrowRight className="size-[18px] transition-transform group-hover:translate-x-0.5" aria-hidden />
+              </ButtonLink>
+              <ButtonLink href="#how" variant="inverse" size="lg" data-track="see_how" data-track-location="hero">
+                {t.common.seeHow}
+              </ButtonLink>
+            </div>
+
+            <ul
+              className="anim-fade-up mt-8 grid gap-2 border-t border-white/20 pt-5 text-[13px] text-white/75 sm:grid-flow-col sm:auto-cols-max sm:gap-x-7 sm:text-sm"
+              style={{ animationDelay: "300ms" }}
+            >
+              {h.micro.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <Check className="mt-0.5 size-4 shrink-0 text-signal" strokeWidth={2.5} aria-hidden />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
-
-          <ul className="anim-fade-up mt-5 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-muted sm:text-sm" style={{ animationDelay: "300ms" }}>
-            {h.micro.map((item, i) => (
-              <li key={item} className="inline-flex items-center gap-1.5">
-                {i === 1 ? <BadgeCheck className="size-4 text-success" aria-hidden /> : <Check className="size-4 text-success" aria-hidden />}
-                {item}
-              </li>
-            ))}
-          </ul>
-
-          {t.hero.visual.showMatch && <MatchToast t={t} className="anim-pop mt-6 sm:hidden" style={{ animationDelay: "700ms" }} />}
         </div>
-
-        <HeroVisual t={t} />
-      </div>
+      </section>
 
       <FactsBand t={t} />
-    </section>
+      <BoardBand t={t} />
+    </>
   );
 }
 
-/** Product facts only (no invented metrics) — a calm, Uber Freight-style fact band. */
+/**
+ * The photograph, and the wash that makes the words on it readable.
+ *
+ * Plain `img` rather than `next/image`: the file is served by the API from an uploads folder an admin writes
+ * to at runtime, so there is no build-time knowledge of it to optimise against.
+ */
+function HeroPhoto({ image, alt }: { image: string | null; alt: string }) {
+  return (
+    <div aria-hidden={alt === "" ? true : undefined} className="pointer-events-none absolute inset-0 -z-10">
+      {image ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={image} alt={alt} className="size-full object-cover" />
+      ) : (
+        <div className="bg-grid size-full bg-[#15120e]" />
+      )}
+      {/* Ink from the left, where the type is, thinning out over the right half so the picture is still a picture */}
+      <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(18,16,13,0.95)_0%,rgba(18,16,13,0.78)_42%,rgba(18,16,13,0.35)_100%)]" />
+    </div>
+  );
+}
+
+/** Product facts only (no invented metrics), read as a strip of the sheet rather than a row of cards. */
 function FactsBand({ t }: { t: Dictionary }) {
   const h = t.hero;
   return (
-    <div className="container-x mt-16 sm:mt-14">
+    <div className="container-x">
       <h2 className="sr-only">{h.factsLabel}</h2>
-      <dl data-reveal className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-border bg-border shadow-soft sm:grid-cols-3 lg:grid-cols-5">
+      <dl data-reveal className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
         {h.facts.map((f, i) => (
           <div
             key={f.label}
-            className={cx("fact flex flex-col-reverse justify-end gap-1 bg-surface p-5 sm:p-6", i === h.facts.length - 1 && "col-span-2 lg:col-span-1")}
+            className={cx(
+              "fact flex flex-col-reverse justify-end gap-2 border-b border-border py-6 pr-5 lg:border-b-0",
+              i > 0 && "sm:border-l sm:border-border sm:pl-5",
+              i === h.facts.length - 1 && "col-span-2 lg:col-span-1",
+            )}
             style={delay(150 + i * 90)}
           >
-            <dt className="text-[13px] leading-snug text-pretty text-muted">{f.label}</dt>
-            <dd className="text-2xl font-bold tracking-tight tabular-nums sm:text-[1.7rem]">{f.value}</dd>
+            <dt className="text-[12px] leading-snug tracking-[0.03em] text-pretty text-muted uppercase">{f.label}</dt>
+            <dd className="text-[1.15rem] leading-tight font-semibold tracking-[-0.02em] tabular-nums text-balance sm:text-[1.3rem]">
+              {f.value}
+            </dd>
           </div>
         ))}
       </dl>
@@ -88,108 +131,59 @@ function FactsBand({ t }: { t: Dictionary }) {
   );
 }
 
-function HeroBackdrop() {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-      <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_60%_30%,black,transparent)]" />
-      <div className="anim-aurora absolute -top-40 right-[-10%] size-[42rem] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--brand)_30%,transparent),transparent_65%)]" />
-      <div
-        className="anim-aurora absolute top-40 -left-40 size-[34rem] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--accent)_22%,transparent),transparent_65%)]"
-        style={{ animationDelay: "-9s" }}
-      />
-      {/* "Rain" streaks — a nod to the name */}
-      {Array.from({ length: 14 }).map((_, i) => (
-        <span
-          key={i}
-          className="rain-streak absolute top-0 h-40 w-px bg-gradient-to-b from-transparent via-[color-mix(in_oklab,var(--brand)_55%,transparent)] to-transparent"
-          style={{ left: `${(i * 7.3 + 3) % 100}%`, animationDelay: `${(i * 0.83) % 7}s`, animationDuration: `${5 + ((i * 1.7) % 4)}s` }}
-        />
-      ))}
-    </div>
-  );
-}
-
-function HeroVisual({ t }: { t: Dictionary }) {
+/** The board, at the width it deserves: the product itself, no longer competing with the headline. */
+function BoardBand({ t }: { t: Dictionary }) {
   const v = t.hero.visual;
   const cardT = { cities: t.cities, trucks: t.trucks, common: t.common, newBadge: v.newBadge };
 
   return (
-    <div className="relative mx-auto w-full max-w-xl lg:max-w-none" role="img" aria-label={`${v.boardTitle}: ${t.cities.yerevan} → ${t.cities.moscow}`}>
-      {/* The road itself: a full photo panel, with the live board laid over its lower half */}
-      <Photo
-        src={photos.heroRoad}
-        priority
-        sizes="(min-width: 1024px) 48vw, 92vw"
-        className="aspect-[16/10] w-full rounded-[28px] border border-border/70 shadow-lift"
-        imgClassName="object-[50%_56%]"
+    <section className="container-x py-12 sm:py-16">
+      <div
+        data-reveal
+        className="border border-border-strong bg-surface"
+        role="img"
+        aria-label={`${v.boardTitle}: ${t.cities.yerevan} → ${t.cities.moscow}`}
       >
-        <span className="absolute inset-0 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--background)_34%,transparent),transparent_42%)]" />
-      </Photo>
-
-      {/* Board card (front) */}
-      <div className="anim-fade-up card relative z-10 mt-5 w-full overflow-hidden p-3 shadow-lift sm:p-4" style={{ animationDelay: "150ms" }}>
-        <div className="flex items-center justify-between gap-2 px-1 pb-3">
-          <p className="flex items-center gap-2 text-sm font-semibold">
-            <span className="relative flex size-2.5">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60" />
-              <span className="relative inline-flex size-2.5 rounded-full bg-success" />
+        <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
+          <p className="data flex items-center gap-2.5 text-[11px] font-medium tracking-[0.16em] uppercase">
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping bg-signal opacity-70" />
+              <span className="relative inline-flex size-2 bg-signal" />
             </span>
             {v.boardTitle}
           </p>
-          <div className="flex rounded-full bg-surface-2 p-0.5 text-xs font-semibold">
-            <span className="rounded-full bg-surface px-2.5 py-1 shadow-soft">{v.tabLoads}</span>
-            <span className="px-2.5 py-1 text-muted">{v.tabTrucks}</span>
+          <div className="data flex text-[11px] font-medium tracking-[0.1em] uppercase">
+            <span className="border border-border-strong bg-foreground px-2.5 py-1 text-background">{v.tabLoads}</span>
+            <span className="border border-l-0 border-border px-2.5 py-1 text-muted">{v.tabTrucks}</span>
           </div>
         </div>
-        <div className="mb-3 flex items-center gap-2 px-1">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent-strong">
+
+        <div className="flex items-center gap-2 border-b border-border px-4 py-2.5">
+          <span className="data inline-flex items-center gap-1.5 border border-border-strong px-2 py-1 text-[11px] font-medium tracking-[0.08em] uppercase">
             <SlidersHorizontal className="size-3" aria-hidden /> {v.filter}
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 text-xs font-semibold">
+          <span className="data inline-flex items-center gap-1.5 border border-border px-2 py-1 text-[11px] font-medium tracking-[0.08em] text-muted uppercase">
             <ArrowDownUp className="size-3" aria-hidden /> {v.sort}
           </span>
-          <span className="h-6 flex-1 rounded-full bg-surface-2" />
         </div>
-        <div className="flex flex-col gap-2.5">
-          {heroLoads.map((load, i) => (
+
+        <div className="grid gap-2 p-3 sm:grid-cols-2 sm:p-4 xl:grid-cols-4">
+          {heroLoads.slice(0, 4).map((load, i) => (
             <LoadCard
               key={i}
               load={load}
               t={cardT}
-              compact={i > 1}
               highlight={i === 0}
-              className={`anim-slide-card ${i > 2 ? "hidden" : i === 2 ? "sm:hidden" : ""}`}
-              style={{ animationDelay: `${600 + i * 180}ms` }}
+              className="anim-slide-card"
+              style={{ animationDelay: `${200 + i * 120}ms` }}
             />
           ))}
         </div>
       </div>
 
-      {/* Match notification: appears early and mid-board, so it lands inside the first screen */}
-    </div>
-  );
-}
-
-function MatchToast({ t, className, style }: { t: Dictionary; className?: string; style?: CSSProperties }) {
-  const v = t.hero.visual;
-  return (
-    <div className={className} style={style}>
-      <div className="flex items-start gap-3 rounded-2xl border border-border bg-surface/95 p-3.5 shadow-lift backdrop-blur">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand text-white shadow-glow">
-          <BellRing className="size-5" aria-hidden />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="flex items-baseline justify-between gap-2 text-sm font-semibold">
-            <span>{v.matchTitle}</span>
-            <span className="shrink-0 text-[11px] font-medium text-muted">{t.hero.now}</span>
-          </p>
-          <p className="mt-0.5 text-xs leading-snug text-muted">{v.matchBody}</p>
-        </div>
-        <span className="inline-flex shrink-0 items-center gap-1 self-center rounded-full bg-brand px-2.5 py-1.5 text-xs font-semibold text-white">
-          <Phone className="size-3" aria-hidden />
-          <span className="hidden sm:inline">{v.call}</span>
-        </span>
-      </div>
-    </div>
+      <p className="data mt-3 text-[11px] tracking-[0.14em] text-muted uppercase">
+        {t.cities.yerevan} → {t.cities.moscow}
+      </p>
+    </section>
   );
 }

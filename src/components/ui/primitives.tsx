@@ -6,19 +6,20 @@ export { cx };
 
 type ButtonProps = ComponentProps<"a"> & { variant?: "primary" | "secondary" | "ghost" | "inverse"; size?: "md" | "lg" };
 
+/* Buttons are cut from the sheet: square corners, a hard edge, and no lift — the page does not float. */
 const variants = {
-  primary: "bg-brand text-white shadow-glow hover:bg-[color-mix(in_oklab,var(--brand)_88%,black)] hover:-translate-y-0.5",
-  secondary: "bg-surface text-foreground border border-border-strong hover:border-accent hover:-translate-y-0.5 shadow-soft",
+  primary: "bg-foreground text-background hover:bg-brand",
+  secondary: "bg-transparent text-foreground border border-border-strong hover:bg-foreground hover:text-background",
   ghost: "text-foreground hover:bg-surface-2",
-  inverse: "bg-white text-brand hover:-translate-y-0.5 shadow-lift",
+  inverse: "bg-background text-foreground hover:bg-signal hover:text-white",
 };
-const sizes = { md: "h-10 px-4 text-sm", lg: "h-12 px-6 text-base" };
+const sizes = { md: "h-10 px-4 text-sm", lg: "h-12 px-6 text-[15px]" };
 
 export function ButtonLink({ variant = "primary", size = "md", className, children, ...rest }: ButtonProps) {
   return (
     <a
       className={cx(
-        "inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-all duration-200 will-change-transform",
+        "inline-flex items-center justify-center gap-2 rounded-[2px] font-semibold whitespace-nowrap transition-colors duration-150",
         variants[variant],
         sizes[size],
         className,
@@ -33,7 +34,7 @@ export function ButtonLink({ variant = "primary", size = "md", className, childr
 export function Logo({ className, priority }: { className?: string; priority?: boolean }) {
   return (
     <span className={cx("inline-flex items-center gap-2.5", className)}>
-      <Image src="/brand-mark.png" alt="" width={32} height={32} priority={priority} className="size-8 rounded-[9px]" />
+      <Image src="/brand-mark.png" alt="" width={32} height={32} priority={priority} className="size-8 rounded-[2px]" />
       <span className="text-lg font-bold tracking-tight">CargoRain</span>
     </span>
   );
@@ -41,8 +42,7 @@ export function Logo({ className, priority }: { className?: string; priority?: b
 
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <p className={cx("inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-accent-strong uppercase", className)}>
-      <span className="h-px w-6 bg-accent" aria-hidden />
+    <p className={cx("data inline-flex items-center gap-2.5 text-[11px] font-medium tracking-[0.18em] text-muted uppercase", className)}>
       {children}
     </p>
   );
@@ -61,11 +61,18 @@ export function SectionHeading({
   align?: "center" | "left";
   className?: string;
 }) {
+  // A section opens the way a line on a sheet does: a rule across the page, the section's number, its label,
+  // then the sentence itself. `align` is kept so callers still type-check, but a sheet has one margin and
+  // every heading hangs off it; centring them again would undo the thing that makes the page read as a sheet.
+  void align;
   return (
-    <div data-reveal className={cx("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="mt-4 text-3xl leading-[1.1] font-bold tracking-tight text-balance sm:text-4xl lg:text-5xl">{title}</h2>
-      {subtitle && <p className="mt-5 text-base leading-relaxed text-pretty text-muted sm:text-lg">{subtitle}</p>}
+    <div data-reveal className={cx("sheet-rule pt-6", className)}>
+      <div className="flex items-baseline gap-3">
+        <span className="sheet-num text-[11px] font-medium tracking-[0.18em]" aria-hidden />
+        <Eyebrow>{eyebrow}</Eyebrow>
+      </div>
+      <h2 className="mt-5 max-w-3xl text-[1.75rem] leading-[1.08] font-semibold tracking-[-0.025em] text-balance sm:text-[2.25rem] lg:text-[2.75rem]">{title}</h2>
+      {subtitle && <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-pretty text-muted sm:text-base">{subtitle}</p>}
     </div>
   );
 }

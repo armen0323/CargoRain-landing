@@ -86,6 +86,8 @@ export const en = {
     subtitle:
       "The all-in-one platform for 3PL companies: loads, trucks, dispatchers and partners in one workspace.",
     micro: ["Free to register", "Every company is verified", "3 months of full access after verification"],
+    /** The photograph behind the first screen. Set in the admin panel; the page is built to work without it. */
+    image: null as string | null,
     now: "now",
     factsLabel: "CargoRain at a glance",
     facts: [

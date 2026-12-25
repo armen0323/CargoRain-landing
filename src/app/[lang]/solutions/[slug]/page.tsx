@@ -47,27 +47,31 @@ export default async function SolutionPage({ params }: PageProps<"/[lang]/soluti
   return (
     <PageShell t={t} lang={lang}>
       <article>
-        <header className="pb-12 sm:pb-16">
+        <header className="pb-10 sm:pb-14">
           <div className="container-x">
-            <div className="mx-auto max-w-3xl">
-              <Link href={`/${lang}/solutions`} className="text-sm font-semibold text-brand hover:text-accent-strong">
-                {s.navLabel}
+            <div className="flex flex-wrap items-center gap-3">
+              <Link href={`/${lang}/solutions`} className="data text-[11px] font-medium tracking-[0.16em] text-muted uppercase hover:text-foreground">
+                ← {s.navLabel}
               </Link>
               {solution.badge && (
-                <span className="ml-3 inline-flex rounded-full bg-brand/10 px-2.5 py-1 text-xs font-semibold text-brand">{solution.badge}</span>
+                <span className="data border border-border px-2 py-0.5 text-[11px] font-medium tracking-[0.1em] text-muted uppercase">{solution.badge}</span>
               )}
+            </div>
+            <div className="mt-6 flex items-start gap-5">
               {solution.icon && (
-                <span className="mt-6 grid size-14 place-items-center rounded-2xl bg-brand/10 text-brand">
-                  <SolutionIcon name={solution.icon} className="size-7" />
+                <span className="hidden size-12 shrink-0 place-items-center border border-border-strong text-foreground sm:grid">
+                  <SolutionIcon name={solution.icon} className="size-6" />
                 </span>
               )}
-              <h1 className="mt-4 text-3xl leading-[1.1] font-bold tracking-tight text-balance sm:text-4xl lg:text-5xl">{solution.title}</h1>
-              <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">{solution.body}</p>
+              <div className="max-w-3xl">
+                <h1 className="text-[2rem] leading-[1.07] font-semibold tracking-[-0.03em] text-balance sm:text-[2.5rem] lg:text-[3rem]">{solution.title}</h1>
+                <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-pretty text-muted sm:text-base">{solution.body}</p>
+              </div>
             </div>
 
             {solution.image && (
               /* eslint-disable-next-line @next/next/no-img-element -- uploaded in the panel, served from the API host */
-              <img src={solution.image} alt="" loading="lazy" className="mx-auto mt-10 aspect-[16/9] w-full max-w-4xl rounded-2xl object-cover shadow-lift" />
+              <img src={solution.image} alt="" loading="lazy" className="mt-10 aspect-[16/9] w-full border border-border object-cover" />
             )}
           </div>
         </header>
@@ -89,9 +93,7 @@ export default async function SolutionPage({ params }: PageProps<"/[lang]/soluti
             <ul className="flex flex-col gap-3">
               {solution.points.map((point) => (
                 <li key={point} className="flex gap-3 text-base leading-relaxed">
-                  <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-brand/10 text-brand">
-                    <Check className="size-3" strokeWidth={3} aria-hidden />
-                  </span>
+                  <Check className="mt-1 size-4 shrink-0 text-signal" strokeWidth={2.5} aria-hidden />
                   {point}
                 </li>
               ))}
@@ -108,10 +110,10 @@ export default async function SolutionPage({ params }: PageProps<"/[lang]/soluti
         {solution.quote && (
           <section className="py-10">
             <div className="container-x">
-              <figure className="mx-auto max-w-3xl rounded-2xl border border-border bg-surface p-7 shadow-soft sm:p-9">
-                <Quote className="size-7 text-brand/40" aria-hidden />
+              <figure className="max-w-3xl border-l-2 border-signal pl-6">
+                <Quote className="size-6 text-signal" aria-hidden />
                 <blockquote className="mt-4 text-lg leading-relaxed text-pretty">{solution.quote}</blockquote>
-                {solution.quoteBy && <figcaption className="mt-5 text-sm font-semibold text-muted">{solution.quoteBy}</figcaption>}
+                {solution.quoteBy && <figcaption className="data mt-5 text-[11px] font-medium tracking-[0.14em] text-muted uppercase">{solution.quoteBy}</figcaption>}
               </figure>
             </div>
           </section>
@@ -119,10 +121,10 @@ export default async function SolutionPage({ params }: PageProps<"/[lang]/soluti
 
         <section className="py-14 sm:py-20">
           <div className="container-x">
-            <div className="mx-auto max-w-3xl text-center">
+            <div className="max-w-3xl border-t border-border-strong pt-8">
               <Link
                 href={`/${lang}/contact`}
-                className="inline-flex h-12 items-center justify-center rounded-full bg-brand px-7 text-base font-semibold text-white shadow-glow transition-all hover:bg-[color-mix(in_oklab,var(--brand)_88%,black)]"
+                className="inline-flex h-12 items-center justify-center rounded-[2px] bg-foreground px-7 text-[15px] font-semibold text-background transition-colors hover:bg-brand"
               >
                 {s.cta}
               </Link>
@@ -130,19 +132,19 @@ export default async function SolutionPage({ params }: PageProps<"/[lang]/soluti
 
             {/* No page on this site is an orphan: every solution points at three others */}
             {others.length > 0 && (
-              <div className="mx-auto mt-16 max-w-5xl">
-                <h2 className="text-center text-sm font-semibold tracking-wider text-muted uppercase">{s.more}</h2>
-                <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+              <div className="mt-16">
+                <h2 className="data text-[11px] font-medium tracking-[0.18em] text-muted uppercase">{s.more}</h2>
+                <ul className="mt-4 border-t border-border-strong">
                   {others.map((other) => (
                     <li key={other.slug}>
                       <Link
                         href={`/${lang}/solutions/${other.slug}`}
-                        className="group flex h-full flex-col rounded-2xl border border-border bg-surface p-5 transition-all hover:-translate-y-1 hover:border-accent hover:shadow-lift"
+                        className="group flex items-center justify-between gap-4 border-b border-border py-4 transition-colors hover:bg-surface"
                       >
                         <span className="font-semibold text-balance">{other.title}</span>
-                        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
+                        <span className="data inline-flex shrink-0 items-center gap-1.5 text-[11px] font-medium tracking-[0.12em] uppercase">
                           {t.common.learnMore}
-                          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                          <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
                         </span>
                       </Link>
                     </li>
@@ -159,12 +161,17 @@ export default async function SolutionPage({ params }: PageProps<"/[lang]/soluti
 
 /** One titled block of the story. `problem` tints it, so the day without the product reads as the sore one. */
 function Block({ title, tone, children }: { title: string; tone?: "problem"; children: React.ReactNode }) {
+  // The story runs down one margin, each step opened by a rule and its own number, so a long solution page
+  // still reads as a sequence rather than as a stack of unrelated headings.
   return (
-    <section className={tone === "problem" ? "bg-surface-2 py-12 sm:py-16" : "py-12 sm:py-16"}>
+    <section className={tone === "problem" ? "bg-surface-2 py-10 sm:py-14" : "py-10 sm:py-14"}>
       <div className="container-x">
-        <div className="mx-auto max-w-3xl">
-          <h2 className="text-xl font-bold tracking-tight sm:text-2xl">{title}</h2>
-          <div className="mt-5 text-muted">{children}</div>
+        <div className="max-w-3xl border-t border-border pt-6">
+          <div className="flex items-baseline gap-3">
+            <span className="sheet-num text-[11px] font-medium tracking-[0.18em]" aria-hidden />
+            <h2 className="data text-[11px] font-medium tracking-[0.18em] text-muted uppercase">{title}</h2>
+          </div>
+          <div className="mt-5 text-[15px] leading-relaxed text-foreground sm:text-base">{children}</div>
         </div>
       </div>
     </section>

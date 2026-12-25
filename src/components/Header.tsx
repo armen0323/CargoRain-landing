@@ -15,6 +15,8 @@ type Props = { lang: Locale; nav: Dictionary["nav"]; common: Dictionary["common"
   /** What the menu of solutions is called, and what is in it */
   solutionsLabel: string;
   solutions: { slug: string; title: string; icon: string }[];
+  /** Whether the page opens with a photograph the header has to be legible over */
+  onPhoto?: boolean;
 };
 
 export function ThemeToggle({ common }: { common: Dictionary["common"] }) {
@@ -98,7 +100,7 @@ export function LangSwitcher({ lang, label, className }: { lang: Locale; label: 
   );
 }
 
-export function Header({ lang, nav, common, announce, solutionsLabel, solutions }: Props) {
+export function Header({ lang, nav, common, announce, solutionsLabel, solutions, onPhoto = false }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -167,6 +169,9 @@ export function Header({ lang, nav, common, announce, solutionsLabel, solutions 
 
   return (
     <header
+      // While it is still transparent it has no surface of its own, and over a photograph its own ink would
+      // vanish into the picture. The stylesheet relights it for exactly that pair of conditions.
+      data-on-photo={onPhoto && !scrolled && !open ? "" : undefined}
       className={cx(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         scrolled || open ? "border-b border-border bg-background/80 backdrop-blur-xl" : "border-b border-transparent",

@@ -13,8 +13,8 @@ import { FilterLens } from "./FilterLens";
 function Lead({ icon, title, body, className }: { icon: ReactNode; title: string; body: string; className?: string }) {
   return (
     <div className={className}>
-      <span className="grid size-11 place-items-center rounded-2xl bg-accent-soft text-accent-strong">{icon}</span>
-      <h4 className="mt-5 text-xl font-bold tracking-tight text-balance sm:text-2xl">{title}</h4>
+      <span className="grid size-10 place-items-center border border-border-strong text-foreground">{icon}</span>
+      <h4 className="mt-5 text-lg font-semibold tracking-[-0.015em] text-balance sm:text-xl">{title}</h4>
       <p className="mt-2.5 max-w-prose text-[15px] leading-relaxed text-pretty text-muted">{body}</p>
     </div>
   );
@@ -22,12 +22,12 @@ function Lead({ icon, title, body, className }: { icon: ReactNode; title: string
 
 function Tile({ icon, title, body, badge, children, className, d = 0 }: { icon: ReactNode; title: string; body: string; badge?: string; children?: ReactNode; className?: string; d?: number }) {
   return (
-    <article data-reveal style={delay(d)} className={cx("card group relative flex flex-col overflow-hidden p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift sm:p-7", className)}>
+    <article data-reveal style={delay(d)} className={cx("card group relative flex flex-col overflow-hidden p-6 transition-colors duration-200 hover:border-border-strong sm:p-7", className)}>
       <div className="flex items-start justify-between gap-3">
-        <span className="grid size-11 place-items-center rounded-2xl bg-accent-soft text-accent-strong transition-colors duration-300 group-hover:bg-brand group-hover:text-white">{icon}</span>
-        {badge && <span className="rounded-full border border-border bg-surface-2 px-2.5 py-1 text-xs font-semibold text-muted">{badge}</span>}
+        <span className="grid size-10 place-items-center border border-border-strong text-foreground transition-colors duration-200 group-hover:bg-foreground group-hover:text-background">{icon}</span>
+        {badge && <span className="data border border-border px-2 py-1 text-[11px] font-medium tracking-[0.1em] text-muted uppercase">{badge}</span>}
       </div>
-      <h4 className="mt-5 text-lg font-bold tracking-tight sm:text-xl">{title}</h4>
+      <h4 className="mt-5 text-base font-semibold tracking-[-0.015em] sm:text-lg">{title}</h4>
       <p className="mt-2 text-[15px] leading-relaxed text-muted">{body}</p>
       {children && <div className="mt-6 flex-1">{children}</div>}
     </article>
@@ -36,12 +36,12 @@ function Tile({ icon, title, body, badge, children, className, d = 0 }: { icon: 
 
 function Group({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (
-    <div className="mt-14">
-      <h3 data-reveal className="flex items-center gap-2.5 text-sm font-bold tracking-wide text-accent-strong uppercase">
-        <span className="grid size-7 place-items-center rounded-lg bg-accent-soft">{icon}</span>
+    <div className="mt-12">
+      <h3 data-reveal className="data flex items-center gap-2.5 border-t border-border-strong pt-4 text-[11px] font-medium tracking-[0.18em] uppercase">
+        <span className="grid size-6 place-items-center bg-foreground text-background">{icon}</span>
         {label}
       </h3>
-      <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-6">{children}</div>
+      <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-6">{children}</div>
     </div>
   );
 }
@@ -52,7 +52,7 @@ function Group({ icon, label, children }: { icon: ReactNode; label: string; chil
  */
 function ExtraCard({ card, index }: { card: ExtraFeature; index: number }) {
   return (
-    <article data-reveal style={delay(index * 60)} className="card group flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lift md:col-span-1 lg:col-span-2">
+    <article data-reveal style={delay(index * 60)} className="card group flex flex-col overflow-hidden transition-colors duration-200 hover:border-border-strong md:col-span-1 lg:col-span-2">
       {card.image && (
         // Uploaded in the panel, so its size is not known at build time: a fixed frame keeps the page from jumping
         <div aria-hidden className="relative aspect-[16/10] overflow-hidden">
@@ -62,8 +62,8 @@ function ExtraCard({ card, index }: { card: ExtraFeature; index: number }) {
         </div>
       )}
       <div className="flex flex-1 flex-col p-6 sm:p-7">
-        {card.badge && <span className="mb-3 w-fit rounded-full border border-border bg-surface-2 px-2.5 py-1 text-xs font-semibold text-muted">{card.badge}</span>}
-        <h4 className="text-lg font-bold tracking-tight sm:text-xl">{card.title}</h4>
+        {card.badge && <span className="data mb-3 w-fit border border-border px-2 py-1 text-[11px] font-medium tracking-[0.1em] text-muted uppercase">{card.badge}</span>}
+        <h4 className="text-base font-semibold tracking-[-0.015em] sm:text-lg">{card.title}</h4>
         {card.body && <p className="mt-2 text-[15px] leading-relaxed text-muted">{card.body}</p>}
       </div>
     </article>
@@ -74,7 +74,7 @@ export function Features({ t, extra = [] }: { t: Dictionary; extra?: ExtraFeatur
   const f = t.features;
 
   return (
-    <section id="features" className="relative py-20 sm:py-28">
+    <section id="features" className="relative py-16 sm:py-20">
       <div className="container-x">
         <SectionHeading eyebrow={f.eyebrow} title={f.title} subtitle={f.subtitle} />
 
@@ -95,10 +95,10 @@ export function Features({ t, extra = [] }: { t: Dictionary; extra?: ExtraFeatur
                   <span className="absolute inset-0 bg-[linear-gradient(to_top,oklch(0.14_0.03_262/0.94),oklch(0.14_0.03_262/0.72)_46%,oklch(0.14_0.03_262/0.2))]" />
                 </Photo>
                 <div className="relative flex flex-1 flex-col justify-end p-6 sm:p-8">
-                  <span className="grid size-11 place-items-center rounded-2xl bg-brand text-white shadow-glow">
+                  <span className="grid size-10 place-items-center bg-signal text-white">
                     <SlidersHorizontal className="size-5" aria-hidden />
                   </span>
-                  <h4 className="mt-5 text-xl font-bold tracking-tight text-balance text-white sm:text-2xl">{f.board.title}</h4>
+                  <h4 className="mt-5 text-lg font-semibold tracking-[-0.015em] text-balance text-white sm:text-xl">{f.board.title}</h4>
                   <p className="mt-2.5 max-w-prose text-[15px] leading-relaxed text-pretty text-white/80">{f.board.body}</p>
                 </div>
               </div>
@@ -176,10 +176,10 @@ export function Features({ t, extra = [] }: { t: Dictionary; extra?: ExtraFeatur
         <Group icon={<Hash className="size-4" aria-hidden />} label={f.groups.docket}>
           <Tile icon={<Hash className="size-5" />} title={f.docket.title} body={f.docket.body} className="lg:col-span-3">
             <div className="flex items-center gap-3 rounded-2xl border border-border bg-surface-2 p-3" aria-hidden>
-              <span className="grid size-11 place-items-center rounded-xl bg-gradient-to-br from-brand to-accent text-sm font-bold text-white">3PL</span>
+              <span className="data grid size-11 place-items-center bg-foreground text-sm font-medium text-background">3PL</span>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold">{f.docket.company}</p>
-                <p className="mt-0.5 text-sm font-bold tracking-wide text-accent-strong tabular-nums">Docket № 702808</p>
+                <p className="data mt-0.5 text-sm font-medium tracking-[0.06em] text-signal">Docket № 702808</p>
               </div>
               <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2.5 py-1 text-xs font-bold text-success">
                 <BadgeCheck className="size-3.5" /> {f.docket.badge}
@@ -206,7 +206,7 @@ export function Features({ t, extra = [] }: { t: Dictionary; extra?: ExtraFeatur
                 { name: "Docket № 290664", fav: false },
               ].map((c) => (
                 <li key={c.name} className="flex items-center gap-2.5 rounded-xl bg-surface-2 px-3 py-2 text-sm">
-                  <span className="font-semibold tabular-nums">{c.name}</span>
+                  <span className="data font-medium">{c.name}</span>
                   <span
                     className={cx(
                       "ml-auto inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold",
@@ -269,7 +269,7 @@ export function Features({ t, extra = [] }: { t: Dictionary; extra?: ExtraFeatur
         </Group>
 
         {extra.length > 0 && (
-          <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+          <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
             {extra.map((card, index) => (
               <ExtraCard key={card.slug} card={card} index={index} />
             ))}
