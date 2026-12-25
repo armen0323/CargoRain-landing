@@ -10,9 +10,13 @@ type ButtonProps = ComponentProps<"a"> & { variant?: "primary" | "secondary" | "
  * Buttons are cut from the sheet: a hard edge and no lift — the page does not float. How round the corner is,
  * and what colour the main one takes, are an admin's to choose; both arrive as properties set on :root, with
  * the page's own ink as the fallback for a site that has never been configured.
+ *
+ * `rounded-sm`, never `rounded-[2px]`. An arbitrary value is a number written into the component, where no
+ * setting can reach it: the panel offered a choice of corners and the buttons went on ignoring it. The token
+ * is 2px today, so this changes nothing on screen until somebody chooses otherwise.
  */
 const variants = {
-  primary: "bg-[var(--button-primary,var(--foreground))] text-background hover:bg-brand",
+  primary: "bg-[var(--button-primary,var(--foreground))] text-[var(--button-primary-ink,var(--color-background))] hover:opacity-90",
   secondary: "bg-transparent text-foreground border border-border-strong hover:bg-foreground hover:text-background",
   ghost: "text-foreground hover:bg-surface-2",
   inverse: "bg-background text-foreground hover:bg-signal hover:text-white",
@@ -23,7 +27,7 @@ export function ButtonLink({ variant = "primary", size = "md", className, childr
   return (
     <a
       className={cx(
-        "inline-flex items-center justify-center gap-2 rounded-[2px] font-semibold whitespace-nowrap transition-colors duration-150",
+        "inline-flex items-center justify-center gap-2 rounded-sm font-semibold whitespace-nowrap transition-colors duration-150",
         variants[variant],
         sizes[size],
         className,
@@ -38,7 +42,7 @@ export function ButtonLink({ variant = "primary", size = "md", className, childr
 export function Logo({ className, priority }: { className?: string; priority?: boolean }) {
   return (
     <span className={cx("inline-flex items-center gap-2.5", className)}>
-      <Image src="/brand-mark.png" alt="" width={32} height={32} priority={priority} className="size-8 rounded-[2px]" />
+      <Image src="/brand-mark.png" alt="" width={32} height={32} priority={priority} className="size-8 rounded-sm" />
       <span className="text-lg font-bold tracking-tight">CargoRain</span>
     </span>
   );

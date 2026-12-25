@@ -19,6 +19,7 @@ import { ProductFilm } from "@/components/sections/ProductFilm";
 import { Trust } from "@/components/sections/Trust";
 import type { Locale } from "@/i18n/config";
 import { appearanceCss } from "@/lib/appearance";
+import { SiteAppearance } from "@/components/SiteAppearance";
 import { solutionsOf } from "@/lib/solutions";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import type { FeatureCard } from "@/lib/landingMerge";
@@ -73,6 +74,7 @@ export function SiteBody({ t, lang, sections, extraFeatures }: {
       <AttributionLinks />
       <RevealObserver />
       <MotionLevel level={t.motion} />
+      <SiteAppearance appearance={t.appearance} />
     </>
   );
 }

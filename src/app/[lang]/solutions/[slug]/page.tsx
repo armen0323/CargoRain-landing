@@ -124,7 +124,7 @@ export default async function SolutionPage({ params }: PageProps<"/[lang]/soluti
             <div className="max-w-3xl border-t border-border-strong pt-8">
               <Link
                 href={`/${lang}/contact`}
-                className="inline-flex h-12 items-center justify-center rounded-[2px] bg-foreground px-7 text-[15px] font-semibold text-background transition-colors hover:bg-brand"
+                className="inline-flex h-12 items-center justify-center rounded-sm bg-foreground px-7 text-[15px] font-semibold text-background transition-colors hover:bg-brand"
               >
                 {s.cta}
               </Link>

@@ -15,7 +15,7 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 export function PageShell({ t, lang, children }: { t: Dictionary; lang: Locale; children: ReactNode }) {
   return (
     <>
-      <a href="#main" className="sr-only z-[60] rounded-[2px] bg-brand px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+      <a href="#main" className="sr-only z-[60] rounded-sm bg-brand px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
         {t.common.skip}
       </a>
       <Header

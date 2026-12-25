@@ -33,6 +33,16 @@
 
   --shadow-color: 220 20% 12%;
   --grid-line: oklch(0.2 0.03 262 / 0.055);
+
+  /* The corner scale the site is drawn with until an admin chooses another. */
+  --ui-radius-sm: 2px;
+  --ui-radius-md: 2px;
+  --ui-radius-lg: 3px;
+  --ui-radius-xl: 3px;
+  --ui-radius-2xl: 4px;
+  --ui-radius-3xl: 4px;
+  --ui-radius-4xl: 6px;
+  --ui-radius-card: 4px;
 }
 
 .dark {
@@ -82,16 +92,24 @@
   --font-sans: var(--font-inter), var(--font-armenian), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, monospace;
 
-  /* Panels are cut, not moulded. Redefining the radius scale here squares the whole site at once, so no
-     component has to be edited to agree with the skin. */
-  --radius-sm: 2px;
-  --radius-md: 2px;
-  --radius-lg: 3px;
-  --radius-xl: 3px;
-  --radius-2xl: 4px;
-  --radius-3xl: 4px;
-  --radius-4xl: 6px;
-  --radius-card: 4px;
+  /*
+   * Panels are cut, not moulded, and the whole scale is set here so no component has to be edited to agree
+   * with the skin.
+   *
+   * Each points at a variable rather than carrying a number. `@theme inline` writes whatever stands here
+   * straight into every utility, so a literal would be baked into `rounded-sm` at build time and no setting
+   * could ever reach it - which is exactly what happened the first time: the panel offered a choice of
+   * corners and the buttons went on being 2px. Pointing at a variable keeps the reference, and the variable
+   * is what an admin's choice replaces.
+   */
+  --radius-sm: var(--ui-radius-sm);
+  --radius-md: var(--ui-radius-md);
+  --radius-lg: var(--ui-radius-lg);
+  --radius-xl: var(--ui-radius-xl);
+  --radius-2xl: var(--ui-radius-2xl);
+  --radius-3xl: var(--ui-radius-3xl);
+  --radius-4xl: var(--ui-radius-4xl);
+  --radius-card: var(--ui-radius-card);
 
   /* Depth comes from a hairline, not a blur: the page should read like something printed. */
   --shadow-soft: 0 0 0 1px color-mix(in oklab, var(--foreground) 8%, transparent);
