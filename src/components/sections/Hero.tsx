@@ -117,10 +117,17 @@ function HeroPhoto({ image, alt }: { image: string | null; alt: string }) {
 /** Product facts only (no invented metrics), read as a strip of the sheet rather than a row of cards. */
 function FactsBand({ t }: { t: Dictionary }) {
   const h = t.hero;
+  const label = h.factsLabel.trim();
+
   return (
-    <div className="container-x">
-      <h2 className="sr-only">{h.factsLabel}</h2>
-      <dl data-reveal className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+    <div className="container-x pt-10">
+      {/* Shown, not hidden away for screen readers alone. A box in the panel that changes nothing an editor
+          can see is a box they stop trusting: they type a heading, look at the page, and find their work
+          nowhere. Left empty it draws nothing at all, which is the honest other half of the same bargain. */}
+      {label !== "" && (
+        <h2 className="data mb-4 text-[11px] font-medium tracking-[0.16em] text-muted uppercase">{label}</h2>
+      )}
+      <dl data-reveal className="grid grid-cols-2 border-t border-border-strong sm:grid-cols-3 lg:grid-cols-5">
         {h.facts.map((f, i) => (
           <div
             key={f.label}
