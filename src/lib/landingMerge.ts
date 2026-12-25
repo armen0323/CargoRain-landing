@@ -11,7 +11,10 @@ import type { Dictionary } from "@/i18n/dictionaries/en";
 
 /** The sections the page shows, in the order it shows them, when the API has not said otherwise. */
 export const DEFAULT_SECTIONS = [
-  "hero", "logos", "problem", "solution", "features", "film", "how", "numbers", "voices", "platforms",
+  // "How it works" comes before the features on purpose. It is the third question a cold visitor asks -
+  // what is this, is it for me, how does it work - and behind four screens of feature cards it was
+  // answering seventh, to someone who had already decided whether to keep reading.
+  "hero", "logos", "problem", "solution", "how", "features", "film", "numbers", "voices", "platforms",
   "trust", "calculator", "pricing", "faq", "early",
 ] as const;
 

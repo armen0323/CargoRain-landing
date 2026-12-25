@@ -56,6 +56,10 @@ export function Hero({ t, lang }: { t: Dictionary; lang: string }) {
                 {t.common.getDocket}
                 <ArrowRight className="size-[18px] transition-transform group-hover:translate-x-0.5" aria-hidden />
               </ButtonLink>
+              {/* The steps, because that is what the button says. It was pointed at the board for a while -
+                  one screen away instead of ten - and the board is a fine thing to arrive at, but not under
+                  a word that promises four steps. The board needs no button: it is already the next thing
+                  anybody sees. The steps themselves moved up from ten screens down to five. */}
               <ButtonLink href="#how" variant="inverse" size="lg" data-track="see_how" data-track-location="hero">
                 {t.common.seeHow}
               </ButtonLink>
@@ -165,7 +169,7 @@ function BoardBand({ t }: { t: Dictionary }) {
   const cardT = { cities: t.cities, trucks: t.trucks, common: t.common, newBadge: v.newBadge };
 
   return (
-    <section className="container-x py-12 sm:py-16">
+    <section id="board" className="container-x scroll-mt-24 py-12 sm:py-16">
       <div
         data-reveal
         className="border border-border-strong bg-surface"
