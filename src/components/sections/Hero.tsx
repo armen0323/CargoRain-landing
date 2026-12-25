@@ -97,8 +97,19 @@ function HeroPhoto({ image, alt }: { image: string | null; alt: string }) {
       ) : (
         <div className="bg-grid size-full bg-[#15120e]" />
       )}
-      {/* Ink from the left, where the type is, thinning out over the right half so the picture is still a picture */}
-      <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(18,16,13,0.95)_0%,rgba(18,16,13,0.78)_42%,rgba(18,16,13,0.35)_100%)]" />
+      {/*
+        Ink where the words are, and almost none where they are not. The first attempt washed the whole frame
+        and a bright photograph came out as mud - the picture was loaded, paid for and invisible. It is heavy
+        down the left, where the headline needs a surface, and gone by two thirds across, so what an admin
+        chose is still a photograph. The bottom fade only exists to meet the facts band without a seam.
+      */}
+      {/* An even veil first, so a pale photograph cannot leave the menu and the links floating on white */}
+      <div className="absolute inset-0 bg-[rgba(18,16,13,0.24)]" />
+      {/* Then the wash under the words themselves, gone by three quarters across */}
+      <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(18,16,13,0.9)_0%,rgba(18,16,13,0.74)_40%,rgba(18,16,13,0.18)_72%,transparent_100%)]" />
+      {/* And a band for the header, which runs the full width whatever the picture does out on the right */}
+      <div className="absolute inset-x-0 top-0 h-32 bg-[linear-gradient(to_bottom,rgba(18,16,13,0.55),transparent)]" />
+      <div className="absolute inset-x-0 bottom-0 h-28 bg-[linear-gradient(to_top,rgba(18,16,13,0.5),transparent)]" />
     </div>
   );
 }
