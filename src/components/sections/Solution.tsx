@@ -2,7 +2,11 @@ import { Check, Hash, LayoutGrid, Users } from "lucide-react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { delay, SectionHeading } from "../ui/primitives";
 
-/** The three pillars of the platform, stated plainly: what it is, what it does, what you get. */
+/**
+ * The three pillars of the platform, stated plainly: what it is, what it does, what you get.
+ *
+ * Each pillar can be given a photo in the panel, and shows it at the head of its column.
+ */
 export function Solution({ t }: { t: Dictionary }) {
   const s = t.solution;
   const icons = [LayoutGrid, Hash, Users];
@@ -46,6 +50,16 @@ export function Solution({ t }: { t: Dictionary }) {
                     </li>
                   ))}
                 </ul>
+                {p.image && (
+                  /* eslint-disable-next-line @next/next/no-img-element -- the photo is uploaded in the panel and served
+                     from whichever host the API runs on, which next/image would need listed at build time */
+                  <img
+                    src={p.image}
+                    alt=""
+                    loading="lazy"
+                    className="mt-7 aspect-[16/10] w-full rounded-card border border-border object-cover dark:brightness-[0.8] dark:saturate-[0.9]"
+                  />
+                )}
               </article>
             );
           })}
