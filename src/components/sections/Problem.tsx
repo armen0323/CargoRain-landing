@@ -54,32 +54,34 @@ export function Problem({ t }: { t: Dictionary }) {
           {/* What that tablet is showing: our own board, in the poster's own frame */}
           <div
             aria-hidden
-            className="absolute flex flex-col justify-between"
+            className="absolute flex flex-col justify-between [filter:blur(0.35px)_saturate(0.98)]"
             style={{
               left: SCREEN.left,
               right: SCREEN.right,
               top: SCREEN.top,
               bottom: SCREEN.bottom,
-              transform: `rotate(${SCREEN.tilt})`,
+              transform: `perspective(900px) rotateY(1.6deg) rotate(${SCREEN.tilt})`,
+              transformOrigin: "left center",
             }}
           >
             {rows.map(([from, to, meta, price], i) => (
               <div
                 key={i}
-                className="wait-reveal anim-pop flex h-[30%] items-center gap-[3%] rounded-[1cqw] bg-white px-[3.5%] shadow-[0_1px_4px_rgba(16,24,40,0.14)]"
+                className={`wait-reveal anim-pop relative flex h-[30%] items-center gap-[3%] overflow-hidden rounded-[1cqw] bg-[linear-gradient(168deg,#ffffff_0%,#f3f7ff_62%,#e9f0fc_100%)] px-[3.5%] ${i === 0 ? "shadow-[0_0_0_0.17cqw_#3b7bff,0_0.2cqw_0.8cqw_rgba(26,58,120,0.16)]" : "shadow-[0_0.2cqw_0.8cqw_rgba(26,58,120,0.16)]"}`}
                 style={{ animationDelay: `${300 + i * 180}ms` }}
               >
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[clamp(9px,1.15cqw,17px)] leading-tight font-bold text-[#12151a]">
+                  <span className="block truncate text-[clamp(9px,1.15cqw,17px)] leading-tight font-bold text-[#13203a]">
                     {from} → {to}
                   </span>
-                  <span className="mt-[0.3cqw] block truncate text-[clamp(7px,0.85cqw,13px)] leading-tight text-[#5b6069]">
+                  <span className="mt-[0.3cqw] block truncate text-[clamp(7px,0.85cqw,13px)] leading-tight text-[#5d6c86]">
                     {meta}
                   </span>
                 </span>
-                <span className="data shrink-0 rounded-full bg-[#1457ff] px-[0.9cqw] py-[0.35cqw] text-[clamp(8px,0.95cqw,14px)] font-bold text-white tabular-nums">
+                <span className="data shrink-0 rounded-full bg-[linear-gradient(180deg,#2c6bff,#1046e0)] px-[0.9cqw] py-[0.35cqw] text-[clamp(8px,0.95cqw,14px)] font-bold text-white tabular-nums shadow-[0_0.15cqw_0.5cqw_rgba(16,70,224,0.35)]">
                   {price}
                 </span>
+                <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(112deg,rgba(255,255,255,0.5)_0%,rgba(255,255,255,0)_26%,rgba(140,178,255,0.1)_72%,rgba(255,255,255,0.32)_100%)]" />
               </div>
             ))}
           </div>
