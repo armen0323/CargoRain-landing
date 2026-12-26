@@ -11,11 +11,17 @@ export const project = (lon: number, lat: number) => ({
   y: ((LAT1 - lat) / (LAT1 - LAT0)) * MAP_H,
 });
 
-export type CityKey = "yerevan" | "gyumri" | "tbilisi" | "moscow" | "minsk" | "kyiv" | "almaty" | "astana" | "bishkek" | "krasnodar";
+export type CityKey =
+  | "yerevan" | "gyumri" | "ararat" | "tbilisi" | "batumi" | "poti"
+  | "moscow" | "minsk" | "kyiv" | "almaty" | "astana" | "bishkek" | "krasnodar";
 
 export const cities: Record<CityKey, { lon: number; lat: number }> = {
   yerevan: { lon: 44.51, lat: 40.18 },
   gyumri: { lon: 43.85, lat: 40.79 },
+  // The three the opening film draws, which until now it placed by eye
+  ararat: { lon: 44.7, lat: 39.83 },
+  batumi: { lon: 41.64, lat: 41.65 },
+  poti: { lon: 41.67, lat: 42.15 },
   tbilisi: { lon: 44.79, lat: 41.72 },
   moscow: { lon: 37.62, lat: 55.75 },
   minsk: { lon: 27.56, lat: 53.9 },

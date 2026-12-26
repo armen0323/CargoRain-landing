@@ -2,7 +2,7 @@ export const en = {
   meta: {
     title: "CargoRain — All-in-one platform for 3PL companies | Load & truck board",
     description:
-      "CargoRain moves 3PL work out of chat groups into one workspace: a load and truck board with smart filters, map and price sorting, a personal Docket for every dispatcher and a community of verified 3PL companies. 3 months of full access from the day your company is verified.",
+      "CargoRain moves 3PL work out of chat groups into one workspace: a load and truck board with smart filters, map and price sorting, a personal Rain ID for every dispatcher and a community of verified 3PL companies. 3 months of full access from the day your company is verified.",
     keywords: [
       "3PL platform",
       "load board",
@@ -19,7 +19,7 @@ export const en = {
   },
   common: {
     skip: "Skip to content",
-    getDocket: "Get Your Docket",
+    getDocket: "Get Your Rain ID",
     seeHow: "See how it works",
     signIn: "Log in",
     learnMore: "Learn more",
@@ -96,7 +96,7 @@ export const en = {
       { value: "~1 min", label: "to post a load or a truck" },
       { value: "Map + radius", label: "find what is near you" },
       { value: "Push alerts", label: "for matching loads and trucks" },
-      { value: "1 Docket", label: "per company, a space for every dispatcher" },
+      { value: "1 Rain ID", label: "per company, a space for every dispatcher" },
       { value: "HY · RU · EN", label: "the whole platform in three languages" },
     ],
     visual: {
@@ -162,7 +162,7 @@ export const en = {
       "Each load and truck in one place, easy to search",
       "Map view with a radius filter",
       "Sort by price or by newest in one tap",
-      "A personal Docket for every dispatcher",
+      "A personal Rain ID for every dispatcher",
     ],
     chats: ["Anyone going to Moscow??", "Need a reefer tomorrow!!", "Tent 20t free in Yerevan", "Who has a truck to Minsk?", "Same load again ↑↑↑"],
     unread: "unread",
@@ -178,9 +178,9 @@ export const en = {
         points: ["Smart filters", "Map + radius", "Price sorting", "Match alerts"],
       },
       {
-        title: "Your Docket",
+        title: "Your Rain ID",
         body: "Your company's permanent number and workspace — with a personal space for every dispatcher.",
-        points: ["Company Docket №", "Saved loads & trucks", "Block list", "Roles & access"],
+        points: ["Company Rain ID №", "Saved loads & trucks", "Block list", "Roles & access"],
       },
       {
         title: "3PL Community",
@@ -194,7 +194,7 @@ export const en = {
     eyebrow: "Features & benefits",
     title: "Built for the way 3PL teams actually work",
     subtitle: "Every feature is there to save a dispatcher time — whether your team is three people or thirty.",
-    groups: { board: "Load & Truck Board", docket: "Your Docket", community: "3PL Community" },
+    groups: { board: "Load & Truck Board", docket: "Your Rain ID", community: "3PL Community" },
     board: {
       demoLabel: "Try it — tap a filter",
       reset: "Reset",
@@ -227,8 +227,8 @@ export const en = {
       alertBody: "Tent · 20 t — Yerevan → Moscow, pickup tomorrow",
     },
     docket: {
-      title: "Your company's Docket №",
-      body: "Every company gets a permanent 6-digit Docket number. Partners find and check you by it in seconds — and it never changes.",
+      title: "Your company's Rain ID №",
+      body: "Every company gets a permanent 6-digit Rain ID number. Partners find and check you by it in seconds — and it never changes.",
       badge: "Verified",
       company: "Your company",
     },
@@ -250,8 +250,8 @@ export const en = {
     },
     search: {
       title: "Find and check any company",
-      body: "Search verified companies by name or Docket number and see their profile, location and active posts.",
-      placeholder: "Name or Docket №",
+      body: "Search verified companies by name or Rain ID number and see their profile, location and active posts.",
+      placeholder: "Name or Rain ID №",
     },
     contact: {
       title: "Direct contact, no middle step",
@@ -269,7 +269,7 @@ export const en = {
     eyebrow: "How it works",
     title: "From sign-up to full access in four steps",
     steps: [
-      { title: "Get Your Docket", body: "Register your company in a few minutes. You get your company's Docket number and dashboard." },
+      { title: "Get Your Rain ID", body: "Register your company in a few minutes. You get your company's Rain ID number and dashboard." },
       {
         title: "Verification",
         body: "Our team checks your company, usually within 3 business days. Meanwhile you can browse the board — company names and contacts open after verification.",
@@ -407,8 +407,8 @@ export const en = {
         id: "free",
         name: "Free",
         desc: "For getting started and smaller teams.",
-        features: ["Browse and search the board", "Up to 5 posts a month", "1 dispatcher", "Company Docket № and profile"],
-        cta: "Get Your Docket",
+        features: ["Browse and search the board", "Up to 5 posts a month", "1 dispatcher", "Company Rain ID № and profile"],
+        cta: "Get Your Rain ID",
       },
       {
         id: "pro",
@@ -421,7 +421,7 @@ export const en = {
           "Favorites and block list",
           "Up to 10 dispatchers",
         ],
-        cta: "Get Your Docket",
+        cta: "Get Your Rain ID",
       },
       {
         id: "individual",
@@ -435,7 +435,7 @@ export const en = {
   early: {
     eyebrow: "Get started",
     title: "Move your 3PL work out of the chats.",
-    body: "Register your company, get your Docket and start with 3 months of full access from the day you are verified.",
+    body: "Register your company, get your Rain ID and start with 3 months of full access from the day you are verified.",
     points: ["Free to register", "Every company is verified", "No commission"],
   },
   faq: {
@@ -447,8 +447,8 @@ export const en = {
         a: "CargoRain is built for 3PL companies of any size — from a three-person team to a company with dozens of dispatchers. Other logistics companies, such as shippers and carriers, can register too. Accounts are for companies only, and every company is verified.",
       },
       {
-        q: "What is a Docket?",
-        a: "Your Docket is your company's space on CargoRain, with a permanent 6-digit Docket number. Partners can find and check your company by it, and it never changes. Inside it, every dispatcher has their own workspace.",
+        q: "What is a Rain ID?",
+        a: "Your Rain ID is your company's space on CargoRain, with a permanent 6-digit Rain ID number. Partners can find and check your company by it, and it never changes. Inside it, every dispatcher has their own workspace.",
       },
       {
         q: "Why do you verify companies, and how long does it take?",
@@ -586,7 +586,7 @@ export const en = {
     privacy: "Privacy policy",
     about: "About CargoRain",
     contact: "Contact",
-    blurb: "CargoRain is an all-in-one platform for 3PL companies: a load and truck board, a Docket for every company and a community of verified partners.",
+    blurb: "CargoRain is an all-in-one platform for 3PL companies: a load and truck board, a Rain ID for every company and a community of verified partners.",
     rights: "All rights reserved.",
     mapCredit: "Map data: Natural Earth. Road routes © OpenStreetMap contributors.",
     photoCredit: "Photos:",

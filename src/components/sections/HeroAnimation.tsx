@@ -3,6 +3,8 @@
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
+import { type CityKey as GeoCity, cityPoint } from "@/lib/geo";
+import { mapViews } from "@/lib/routes";
 import "./hero-animation.css";
 
 /**
@@ -65,8 +67,45 @@ const CARDS: [CityKey, CityKey, number, number, string, boolean][] = [
   ["ara", "pot", 22, 0, "$1,400", false],
   ["yer", "tbs", 20, 2, "$1,250", true],
 ];
-/** Stylised map, not to scale. */
-const PTS: Record<CityKey, [number, number]> = { pot: [48, 92], bat: [52, 150], tbs: [214, 128], gyu: [150, 236], yer: [196, 302], ara: [222, 346] };
+/*
+ * The map panel, on real geography.
+ *
+ * It used to be a pale blob with six dots dropped on it by eye - a drawing of a map rather than a map, and
+ * the one part of this film a dispatcher could tell was invented. The project already carries proper base
+ * maps and a projection, so the panel now uses them: the same corridor map the filter and radius demos
+ * stand on, with every city where it actually is.
+ *
+ * The window is chosen so the Caucasus sits in the left half of the panel, because the phone covers the
+ * right. Both scales come out equal, so nothing is stretched.
+ */
+const PANEL_W = 300;
+const PANEL_H = 424;
+/** The slice of the projection the panel shows, in projection units. */
+const WINDOW = { x: 326.6, y: 401.25, w: 120, h: 169.5 };
+const SX = PANEL_W / WINDOW.w;
+const SY = PANEL_H / WINDOW.h;
+const onPanel = (city: GeoCity): [number, number] => {
+  const p = cityPoint(city);
+  return [(p.x - WINDOW.x) * SX, (p.y - WINDOW.y) * SY];
+};
+
+const PTS: Record<CityKey, [number, number]> = {
+  pot: onPanel('poti'), bat: onPanel('batumi'), tbs: onPanel('tbilisi'),
+  gyu: onPanel('gyumri'), yer: onPanel('yerevan'), ara: onPanel('ararat'),
+};
+
+/** The base map itself, placed so its own projection lines up with the points above. */
+const MAP_VIEW = mapViews.corridor;
+const BASEMAP = (() => {
+  const x = (MAP_VIEW.x - WINDOW.x) * SX;
+  const y = (MAP_VIEW.y - WINDOW.y) * SY;
+  const w = MAP_VIEW.w * SX;
+  const h = MAP_VIEW.h * SY;
+  return (
+    `<image href="/maps/corridor-light.svg" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" class="dark:hidden"/>` +
+    `<image href="/maps/corridor-dark.svg" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" class="hidden dark:block"/>`
+  );
+})();
 
 /* ---------- maths ---------- */
 const clamp = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
@@ -220,11 +259,10 @@ export function HeroAnimation({ t }: { t: Dictionary }) {
 
     const map = add(
       "abs map",
-      `<svg viewBox="0 0 300 424" aria-hidden="true">
-        <path d="M10 40 C80 20 200 30 290 60 L292 410 C200 420 90 410 8 400 Z" fill="#DCE8F6"/>
-        <path d="M30 200 C90 180 180 190 290 170" fill="none" stroke="#CFE0F3" stroke-width="2" stroke-dasharray="4 5"/>
+      `<svg viewBox="0 0 ${PANEL_W} ${PANEL_H}" aria-hidden="true">
+        ${BASEMAP}
         <circle data-radius cx="${PTS.yer[0]}" cy="${PTS.yer[1]}" r="0" fill="color-mix(in srgb, var(--cr-blue) 12%, transparent)" stroke="var(--cr-blue)" stroke-width="1.5" stroke-dasharray="5 4"/>
-        <path data-route d="M${PTS.yer[0]} ${PTS.yer[1]} C 170 250, 240 200, ${PTS.tbs[0]} ${PTS.tbs[1]}" fill="none" stroke="var(--cr-blue)" stroke-width="4" stroke-linecap="round"/>
+        <path data-route d="M${PTS.yer[0]} ${PTS.yer[1]} Q ${(PTS.yer[0] + PTS.tbs[0]) / 2 + 26} ${(PTS.yer[1] + PTS.tbs[1]) / 2} ${PTS.tbs[0]} ${PTS.tbs[1]}" fill="none" stroke="var(--cr-blue)" stroke-width="4" stroke-linecap="round"/>
         ${Object.entries(PTS)
           .map(([k, [x, y]]) => {
             const big = k === "yer" || k === "tbs";
