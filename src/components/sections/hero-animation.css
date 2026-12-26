@@ -250,25 +250,11 @@
   color: var(--cr-ink);
 }
 
-.cr-hero .logo i {
-  position: relative;
-  display: inline-block;
+/* The real mark, not a drawing of one. A film of the product should carry the product's own logo. */
+.cr-hero .logo img {
   width: 22px;
   height: 22px;
   border-radius: 6px;
-  background: linear-gradient(135deg, color-mix(in oklab, var(--cr-blue) 65%, white), var(--cr-blue));
-}
-
-.cr-hero .logo i::after {
-  content: "";
-  position: absolute;
-  top: 5px;
-  left: 6px;
-  width: 3px;
-  height: 10px;
-  border-radius: 2px;
-  background: #fff;
-  box-shadow: 5px 2px 0 #fff;
 }
 
 .cr-hero .tabs {
@@ -515,12 +501,10 @@
   color: var(--cr-muted);
 }
 
-.cr-hero .push-app i {
-  display: inline-block;
+.cr-hero .push-app img {
   width: 14px;
   height: 14px;
   border-radius: 4px;
-  background: linear-gradient(135deg, color-mix(in oklab, var(--cr-blue) 65%, white), var(--cr-blue));
 }
 
 .cr-hero .push-app span {

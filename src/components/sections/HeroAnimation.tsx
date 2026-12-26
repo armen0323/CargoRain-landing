@@ -194,7 +194,7 @@ export function HeroAnimation({ t }: { t: Dictionary }) {
     const chips = [`${city.yer} → ${city.tbs}`, `20 ${unit}`, body[0]];
     const app = add(
       "abs app",
-      `<div class="app-top"><div class="logo"><i></i>CargoRain</div>` +
+      `<div class="app-top"><div class="logo"><img src="/brand-mark.png" alt="" width="22" height="22"/>CargoRain</div>` +
         `<div class="tabs">${a.tabs.map((x, i) => `<div class="tab${i === 0 ? " on" : ""}">${esc(x)}</div>`).join("")}</div>` +
         `<div class="docket">${esc(a.docket)}</div></div>` +
         `<div class="chips">${chips.map((c) => `<div class="chip">${esc(c)}</div>`).join("")}</div>` +
@@ -253,7 +253,7 @@ export function HeroAnimation({ t }: { t: Dictionary }) {
     const phone = add(
       "abs phone",
       `<div class="screen"><div class="notch"></div><div class="time">09:41</div><div class="date">${esc(a.date)}</div>` +
-        `<div class="push"><div class="push-app"><i></i>CargoRain<span>${esc(t.hero.now)}</span></div>` +
+        `<div class="push"><div class="push-app"><img src="/brand-mark.png" alt="" width="14" height="14"/>CargoRain<span>${esc(t.hero.now)}</span></div>` +
         `<div class="push-t">${esc(a.push)}</div>` +
         `<div class="push-b">${esc(city.yer)} → ${esc(city.tbs)} · 20 ${esc(unit)} · $1,200</div></div></div>`,
     );
