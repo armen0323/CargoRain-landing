@@ -34,7 +34,7 @@ const SCREEN = {
 const CHATS = [
   { left: "9.5%", top: "24.5%", width: "11.3%" },
   { left: "6.2%", top: "36.5%", width: "13.9%" },
-  { left: "1.4%", top: "49.2%", width: "17.3%" },
+  { left: "2.3%", top: "49.2%", width: "13.3%" },
   { left: "42.6%", top: "23.9%", width: "12.9%" },
   { left: "45.8%", top: "36.7%", width: "12.4%" },
 ];
@@ -82,7 +82,7 @@ export function Problem({ t }: { t: Dictionary }) {
             className="absolute flex items-baseline gap-[0.6cqw] text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]"
             style={{ left: "8.3%", top: "55%" }}
           >
-            <span className="data text-[clamp(13px,2.2cqw,34px)] leading-none font-bold tabular-nums">999+</span>
+            <span className="data text-[clamp(13px,2.2cqw,34px)] leading-none font-bold tabular-nums">236</span>
             <span className="text-[clamp(7px,0.95cqw,15px)] leading-none">{p.unread}</span>
           </p>
 
