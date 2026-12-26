@@ -7,23 +7,25 @@ import { delay, SectionHeading } from "../ui/primitives";
 export function Problem({ t }: { t: Dictionary }) {
   const p = t.problem;
   return (
-    <section aria-labelledby="problem-title" className="relative py-20 sm:py-28">
+    <section aria-labelledby="problem-title" className="relative py-12">
       <div className="container-x">
         <SectionHeading eyebrow={p.eyebrow} title={p.title} subtitle={p.subtitle} />
         <span id="problem-title" className="sr-only">
           {p.title}
         </span>
 
-        <div className="relative mt-14 grid gap-5 lg:grid-cols-2 lg:gap-8">
+        <div className="relative mt-6 grid gap-5 lg:grid-cols-2 lg:gap-8">
           {/* Before */}
-          <article data-reveal className="relative overflow-hidden rounded-[24px] border border-border bg-surface-2 p-6 sm:p-8">
+          <article data-reveal className="relative overflow-hidden rounded-[24px] border border-border bg-surface-2 p-5 sm:p-6">
             <p className="inline-flex rounded-full bg-danger-soft px-3 py-1 text-xs font-bold tracking-wide text-danger uppercase">{p.beforeLabel}</p>
 
             {/* The day this replaces: one dispatcher, a phone, a notebook and a laptop */}
+            {/* The photo and the chat sit side by side: stacked, the pair alone ran past the foot of the screen. */}
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <Photo
               src={photos.dispatcherChats}
-              sizes="(min-width: 1024px) 44vw, 92vw"
-              className="mt-6 h-60 w-full rounded-2xl border border-border sm:h-80"
+              sizes="(min-width: 1024px) 22vw, 92vw"
+              className="h-40 w-full rounded-2xl border border-border sm:h-[180px]"
               imgClassName="object-[56%_30%]"
               dim="dark:brightness-[0.88]"
             >
@@ -33,7 +35,7 @@ export function Problem({ t }: { t: Dictionary }) {
               </span>
             </Photo>
 
-            <div className="relative mt-3 flex h-40 min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface" aria-hidden>
+            <div className="relative flex h-40 min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface sm:h-[180px]" aria-hidden>
               <div className="relative z-10 flex shrink-0 items-center gap-1.5 truncate border-b border-border bg-surface px-3 py-2 text-xs font-semibold">
                 <MessagesSquare className="size-3.5 text-muted" /> Cargo · Group
               </div>
@@ -50,10 +52,11 @@ export function Problem({ t }: { t: Dictionary }) {
                 </div>
               </div>
             </div>
+            </div>
 
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-5 space-y-2">
               {p.before.map((item) => (
-                <li key={item} className="flex gap-3 text-[15px] text-muted">
+                <li key={item} className="flex gap-3 text-sm text-muted">
                   <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-danger-soft text-danger">
                     <X className="size-3" strokeWidth={3} aria-hidden />
                   </span>
@@ -72,11 +75,12 @@ export function Problem({ t }: { t: Dictionary }) {
           </span>
 
           {/* After */}
-          <article data-reveal style={delay(150)} className="card relative flex flex-col overflow-hidden border-accent/50 p-6 sm:p-8">
+          <article data-reveal style={delay(150)} className="card relative flex flex-col overflow-hidden border-accent/50 p-5 sm:p-6">
             <div aria-hidden className="absolute -top-24 -right-24 size-64 rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--brand)_18%,transparent),transparent_70%)]" />
             <p className="relative inline-flex rounded-full bg-accent-soft px-3 py-1 text-xs font-bold tracking-wide text-accent-strong uppercase">{p.afterLabel}</p>
 
-            <div className="relative mt-6 min-h-72 flex-1 overflow-hidden rounded-2xl border border-border bg-surface p-3 shadow-soft" aria-hidden>
+            <div className="relative mt-4 min-h-[180px] flex-1 overflow-hidden rounded-2xl border border-border bg-surface shadow-soft" aria-hidden>
+              <div className="absolute inset-0 p-3">
               <div className="flex flex-wrap gap-1.5">
                 <span className="inline-flex items-center gap-1 rounded-full border border-accent/40 bg-accent-soft px-2.5 py-1 text-[11px] font-semibold text-accent-strong">
                   <SlidersHorizontal className="size-3" /> {t.hero.visual.filter}
@@ -93,12 +97,6 @@ export function Problem({ t }: { t: Dictionary }) {
                   [t.cities.vanadzor, t.cities.batumi, t.trucks.box, "8", "600"],
                   [t.cities.yerevan, t.cities.tbilisi, t.trucks.reefer, "18", "900"],
                   [t.cities.gyumri, t.cities.krasnodar, t.trucks.tent, "15", "1 100"],
-                  [t.cities.yerevan, t.cities.batumi, t.trucks.flatbed, "24", "700"],
-                  [t.cities.vanadzor, t.cities.moscow, t.trucks.reefer, "19", "2 150"],
-                  [t.cities.ararat, t.cities.poti, t.trucks.container, "21", "820"],
-                  [t.cities.spitak, t.cities.minsk, t.trucks.tent, "16", "1 950"],
-                  [t.cities.yerevan, t.cities.almaty, t.trucks.container, "23", "2 800"],
-                  [t.cities.artik, t.cities.tbilisi, t.trucks.box, "9", "380"],
                 ].map(([from, to, truck, w, price], i) => (
                   <div
                     key={i}
@@ -115,11 +113,12 @@ export function Problem({ t }: { t: Dictionary }) {
                   </div>
                 ))}
               </div>
+              </div>
             </div>
 
-            <ul className="relative mt-6 space-y-3">
+            <ul className="relative mt-5 space-y-2">
               {p.after.map((item) => (
-                <li key={item} className="flex gap-3 text-[15px]">
+                <li key={item} className="flex gap-3 text-sm">
                   <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand text-white">
                     <Check className="size-3" strokeWidth={3} aria-hidden />
                   </span>
