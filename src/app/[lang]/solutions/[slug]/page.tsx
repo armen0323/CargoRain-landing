@@ -5,6 +5,7 @@ import { LongText, PageShell } from "@/components/PageShell";
 import { SolutionIcon } from "@/components/SolutionIcon";
 import { hasLocale, locales } from "@/i18n/config";
 import { pageMetadata } from "@/lib/pageMeta";
+import { FeatureDemo, hasFeatureDemo } from "@/components/sections/FeatureDemo";
 import { getSiteContent } from "@/lib/siteContent";
 import { isSolutionSlug, SOLUTION_SLUGS, solutionOf, solutionsOf } from "@/lib/solutions";
 
@@ -75,6 +76,15 @@ export default async function SolutionPage({ params }: PageProps<"/[lang]/soluti
             )}
           </div>
         </header>
+
+        {/* The thing itself, before the words about it: the same demo the home page shows for this feature */}
+        {hasFeatureDemo(slug) && (
+          <div className="container-x">
+            <div className="card p-6 sm:p-8">
+              <FeatureDemo slug={slug} t={t} />
+            </div>
+          </div>
+        )}
 
         {solution.problem && (
           <Block title={s.problemTitle} tone="problem">
