@@ -345,34 +345,20 @@
 }
 
 .cr-hero .truck {
-  position: relative;
+  display: flex;
   flex: none;
+  align-items: center;
+  justify-content: center;
   width: 38px;
   height: 38px;
   border-radius: 10px;
   background: var(--cr-blue-soft);
+  color: var(--cr-blue);
 }
 
-.cr-hero .truck::before {
-  content: "";
-  position: absolute;
-  top: 13px;
-  left: 7px;
-  width: 16px;
-  height: 11px;
-  border-radius: 2px;
-  background: var(--cr-blue);
-}
-
-.cr-hero .truck::after {
-  content: "";
-  position: absolute;
-  top: 16px;
-  left: 24px;
-  width: 7px;
-  height: 8px;
-  border-radius: 0 3px 2px 0;
-  background: color-mix(in oklab, var(--cr-blue) 70%, white);
+.cr-hero .truck svg {
+  width: 21px;
+  height: 21px;
 }
 
 .cr-hero .route {
@@ -452,8 +438,8 @@
   position: absolute;
   top: 7px;
   left: 50%;
-  width: 62px;
-  height: 16px;
+  width: 72px;
+  height: 19px;
   transform: translateX(-50%);
   border-radius: 10px;
   background: #0f172a;
@@ -481,48 +467,59 @@
   color: #bfdbfe;
 }
 
+/*
+ * The notification, drawn the way iOS draws one: a wide, very round card of frosted white material,
+ * the app's own icon and name small and grey above a bold one-line title, the time on the right.
+ */
 .cr-hero .push {
   position: absolute;
-  top: 130px;
-  right: 8px;
-  left: 8px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.95);
-  padding: 10px 11px;
-  box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.5);
+  top: 128px;
+  right: 7px;
+  left: 7px;
+  border-radius: 22px;
+  background: rgba(250, 250, 252, 0.86);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  padding: 10px 13px 12px;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.45);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  letter-spacing: -0.01em;
 }
 
 .cr-hero .push-app {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 10px;
-  font-weight: 600;
-  color: var(--cr-muted);
+  font-size: 11px;
+  font-weight: 500;
+  color: #6b6b70;
 }
 
 .cr-hero .push-app img {
-  width: 14px;
-  height: 14px;
-  border-radius: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
 }
 
 .cr-hero .push-app span {
   margin-left: auto;
-  font-weight: 500;
+  font-weight: 400;
+  color: #8a8a8e;
 }
 
 .cr-hero .push-t {
   margin-top: 5px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--cr-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #000;
 }
 
 .cr-hero .push-b {
-  margin-top: 2px;
-  font-size: 11.5px;
-  color: #334155;
+  margin-top: 1px;
+  font-size: 13px;
+  line-height: 1.25;
+  color: #1c1c1e;
 }
 
 /* ---------- closing call to action ---------- */

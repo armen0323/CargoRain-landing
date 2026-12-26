@@ -3,7 +3,8 @@
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import { type CityKey as GeoCity, cityPoint } from "@/lib/geo";
+import { ARMENIA_OUTLINE } from "@/lib/armenia";
+import { type CityKey as GeoCity, cityPoint, project } from "@/lib/geo";
 import { mapViews } from "@/lib/routes";
 import "./hero-animation.css";
 
@@ -75,30 +76,50 @@ const CARDS: [CityKey, CityKey, number, number, string, boolean][] = [
  * maps and a projection, so the panel now uses them: the same corridor map the filter and radius demos
  * stand on, with every city where it actually is.
  *
- * The window is chosen so the Caucasus sits in the left half of the panel, because the phone covers the
- * right. Both scales come out equal, so nothing is stretched.
+ * The window is framed on Armenia itself, and Armenia's own border is drawn over the base map, because the
+ * base maps carry no country lines: without it a close view is just pale land and the country cannot be
+ * told apart. The phone covers the right of the panel from x=128, so the country is centred in the strip
+ * that stays visible. Batumi and Poti fall outside that frame and are left off the map - they still ride
+ * the board rows, where they belong.
  */
 const PANEL_W = 300;
 const PANEL_H = 424;
+/** Panel pixels per projection unit. Equal in both axes, so nothing is stretched. */
+const MAP_SCALE = 2.15;
+/** The part of the panel the phone does not cover. */
+const VISIBLE_W = 128;
 /** The slice of the projection the panel shows, in projection units. */
-const WINDOW = { x: 326.6, y: 401.25, w: 120, h: 169.5 };
-const SX = PANEL_W / WINDOW.w;
-const SY = PANEL_H / WINDOW.h;
+const WINDOW = {
+  x: 396.95 - VISIBLE_W / 2 / MAP_SCALE,
+  y: 600 - PANEL_H / MAP_SCALE,
+  w: PANEL_W / MAP_SCALE,
+  h: PANEL_H / MAP_SCALE,
+};
+const SX = MAP_SCALE;
+const SY = MAP_SCALE;
+const onPanelXY = (x: number, y: number): [number, number] => [(x - WINDOW.x) * SX, (y - WINDOW.y) * SY];
 const onPanel = (city: GeoCity): [number, number] => {
   const p = cityPoint(city);
-  return [(p.x - WINDOW.x) * SX, (p.y - WINDOW.y) * SY];
+  return onPanelXY(p.x, p.y);
 };
 
 const PTS: Record<CityKey, [number, number]> = {
   pot: onPanel('poti'), bat: onPanel('batumi'), tbs: onPanel('tbilisi'),
   gyu: onPanel('gyumri'), yer: onPanel('yerevan'), ara: onPanel('ararat'),
 };
+/** The cities that fall inside the frame, in the order they are drawn. */
+const MAP_CITIES: CityKey[] = ['gyu', 'tbs', 'yer', 'ara'];
+
+/** Armenia's border, projected onto the panel. */
+const BORDER = `M${ARMENIA_OUTLINE.map(([lon, lat]) => {
+  const p = project(lon, lat);
+  return onPanelXY(p.x, p.y).map((n) => n.toFixed(1)).join(' ');
+}).join(' L')}Z`;
 
 /** The base map itself, placed so its own projection lines up with the points above. */
 const MAP_VIEW = mapViews.corridor;
 const BASEMAP = (() => {
-  const x = (MAP_VIEW.x - WINDOW.x) * SX;
-  const y = (MAP_VIEW.y - WINDOW.y) * SY;
+  const [x, y] = onPanelXY(MAP_VIEW.x, MAP_VIEW.y);
   const w = MAP_VIEW.w * SX;
   const h = MAP_VIEW.h * SY;
   return (
@@ -106,6 +127,18 @@ const BASEMAP = (() => {
     `<image href="/maps/corridor-dark.svg" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" class="hidden dark:block"/>`
   );
 })();
+
+/**
+ * The glyph on a board row. It used to be two coloured rectangles stacked by hand into something
+ * truck-shaped; this is the same truck the rest of the site draws (lucide), so the rows read as the
+ * app's own cards rather than as a sketch of them.
+ */
+const ROW_ICON =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>' +
+  '<path d="M15 18H9"/>' +
+  '<path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>' +
+  '<circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>';
 
 /* ---------- maths ---------- */
 const clamp = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
@@ -243,7 +276,7 @@ export function HeroAnimation({ t }: { t: Dictionary }) {
     const count = app.querySelector<HTMLElement>(".count")!;
 
     const rowHtml = (c: (typeof CARDS)[number]) =>
-      `<div class="truck"></div><div><div class="route">${esc(city[c[0]])} → ${esc(city[c[1]])}</div>` +
+      `<div class="truck">${ROW_ICON}</div><div><div class="route">${esc(city[c[0]])} → ${esc(city[c[1]])}</div>` +
       `<div class="meta">${c[2]} ${esc(unit)} · ${esc(body[c[3]])}</div></div><div class="price">${esc(c[4])}</div>`;
     const cards: Card[] = CARDS.map((c, i) => {
       const e = add("abs card" + (i === 0 ? " hl" : ""), rowHtml(c), app);
@@ -261,17 +294,17 @@ export function HeroAnimation({ t }: { t: Dictionary }) {
       "abs map",
       `<svg viewBox="0 0 ${PANEL_W} ${PANEL_H}" aria-hidden="true">
         ${BASEMAP}
+        <path d="${BORDER}" fill="color-mix(in srgb, var(--cr-blue) 9%, transparent)" stroke="var(--cr-blue)" stroke-width="2" stroke-opacity="0.75" stroke-linejoin="round"/>
         <circle data-radius cx="${PTS.yer[0]}" cy="${PTS.yer[1]}" r="0" fill="color-mix(in srgb, var(--cr-blue) 12%, transparent)" stroke="var(--cr-blue)" stroke-width="1.5" stroke-dasharray="5 4"/>
-        <path data-route d="M${PTS.yer[0]} ${PTS.yer[1]} Q ${(PTS.yer[0] + PTS.tbs[0]) / 2 + 26} ${(PTS.yer[1] + PTS.tbs[1]) / 2} ${PTS.tbs[0]} ${PTS.tbs[1]}" fill="none" stroke="var(--cr-blue)" stroke-width="4" stroke-linecap="round"/>
-        ${Object.entries(PTS)
-          .map(([k, [x, y]]) => {
-            const big = k === "yer" || k === "tbs";
-            return (
-              `<circle cx="${x}" cy="${y}" r="${big ? 6 : 4}" fill="${big ? "var(--cr-blue)" : "#94A3B8"}" stroke="#fff" stroke-width="2"/>` +
-              `<text class="city" x="${x + 10}" y="${y + 4}">${esc(city[k as CityKey])}</text>`
-            );
-          })
-          .join("")}
+        <path data-route d="M${PTS.yer[0]} ${PTS.yer[1]} Q ${(PTS.yer[0] + PTS.tbs[0]) / 2 + 14} ${(PTS.yer[1] + PTS.tbs[1]) / 2} ${PTS.tbs[0]} ${PTS.tbs[1]}" fill="none" stroke="var(--cr-blue)" stroke-width="4" stroke-linecap="round"/>
+        ${MAP_CITIES.map((k) => {
+          const [x, y] = PTS[k];
+          const big = k === "yer" || k === "tbs";
+          return (
+            `<circle cx="${x}" cy="${y}" r="${big ? 6 : 4}" fill="${big ? "var(--cr-blue)" : "#94A3B8"}" stroke="#fff" stroke-width="2"/>` +
+            `<text class="city" x="${x + 10}" y="${y + 4}">${esc(city[k])}</text>`
+          );
+        }).join("")}
         <g data-pin transform="translate(${PTS.tbs[0]},${PTS.tbs[1]})"><circle r="14" fill="color-mix(in srgb, var(--cr-blue) 18%, transparent)"/></g>
       </svg>`,
       app,
@@ -284,14 +317,14 @@ export function HeroAnimation({ t }: { t: Dictionary }) {
 
     const core = add(
       "abs core",
-      `<div class="truck"></div><div><div class="route">${esc(city.yer)} → ${esc(city.tbs)}</div>` +
+      `<div class="truck">${ROW_ICON}</div><div><div class="route">${esc(city.yer)} → ${esc(city.tbs)}</div>` +
         `<div class="meta">20 ${esc(unit)} · ${esc(body[0])}</div></div><div class="price">$1,200</div>`,
     );
 
     const phone = add(
       "abs phone",
       `<div class="screen"><div class="notch"></div><div class="time">09:41</div><div class="date">${esc(a.date)}</div>` +
-        `<div class="push"><div class="push-app"><img src="/brand-mark.png" alt="" width="14" height="14"/>CargoRain<span>${esc(t.hero.now)}</span></div>` +
+        `<div class="push"><div class="push-app"><img src="/brand-mark.png" alt="" width="18" height="18"/>CargoRain<span>${esc(t.hero.now)}</span></div>` +
         `<div class="push-t">${esc(a.push)}</div>` +
         `<div class="push-b">${esc(city.yer)} → ${esc(city.tbs)} · 20 ${esc(unit)} · $1,200</div></div></div>`,
     );
