@@ -3,6 +3,7 @@ import driverCab from "@/assets/photos/driver-cab.jpg";
 import heroRoad from "@/assets/photos/hero-road.jpg";
 import highwayTrucks from "@/assets/photos/highway-trucks.jpg";
 import interchange from "@/assets/photos/interchange.jpg";
+import problemPoster from "@/assets/photos/problem-poster.jpg";
 import supportDesk from "@/assets/photos/support-desk.jpg";
 import verificationStamp from "@/assets/photos/verification-stamp.jpg";
 
@@ -24,6 +25,12 @@ export const photos = {
   supportDesk,
   /** Final CTA — trucks on the highway at dusk, under the brand blue. */
   highwayTrucks,
+  /**
+   * Problem - CargoRain's own poster: the dispatcher buried in chat groups on the left, the board on the
+   * right. It carries its own words, so it is shown whole rather than cropped, and it is the one picture
+   * on the site that is not a photograph.
+   */
+  problemPoster,
   /** Features, the filter spotlight — an interchange from above: every lane at once, which is what a filter gives you. */
   interchange,
 } as const;
