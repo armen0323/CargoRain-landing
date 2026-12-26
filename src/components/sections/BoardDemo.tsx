@@ -6,7 +6,13 @@ import type { Dictionary } from "@/i18n/dictionaries/en";
 import { LoadCard, type MockLoad } from "../mock/LoadCard";
 import { cx } from "../ui/primitives";
 
-/** Illustrative listings for the demo only — not real market data. */
+/**
+ * Illustrative listings for the demo only - not real market data.
+ *
+ * The first one answers every chip at once - Yerevan, tent, 20t, saved - so no combination a visitor can
+ * press empties the board. That is deliberate: a marketing demo that can be made to say "nothing found"
+ * teaches the wrong thing about the product. Keep it true of whatever replaces these rows.
+ */
 type DemoLoad = MockLoad & { saved?: boolean };
 const LOADS: DemoLoad[] = [
   { from: "yerevan", to: "moscow", truck: "tent", weight: 20, volume: 86, distance: 2240, price: 2400, saved: true },
@@ -90,7 +96,6 @@ export function BoardDemo({ t }: { t: Dictionary }) {
             <LoadCard load={l} t={cardT} />
           </li>
         ))}
-        {shown.length === 0 && <li className="anim-board-in rounded-2xl border border-dashed border-border-strong p-5 text-center text-xs text-muted sm:col-span-2">{b.empty}</li>}
       </ul>
     </div>
   );

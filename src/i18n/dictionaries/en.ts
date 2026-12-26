@@ -201,7 +201,6 @@ export const en = {
     board: {
       demoLabel: "Try it — tap a filter",
       reset: "Reset",
-      empty: "No loads match — try another filter",
       title: "Find the right load in seconds",
       body: "Filter by cargo type, price, weight, loading and unloading location. Loads and trucks update in real time, and any filter can be saved as a one-tap chip.",
     },
