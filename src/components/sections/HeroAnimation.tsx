@@ -420,7 +420,10 @@ export function HeroAnimation({ t }: { t: Dictionary }) {
       set(core, P(time, 4.75, 4.9) * (time < 6.62 ? 1 : 0), `scale(${time < 5.3 ? born : 1})`);
 
       const appIn = easeOut(P(time, 5.5, 6.2));
-      set(app, appIn * fadeAll, `translateY(${(1 - appIn) * 24}px) scale(${0.97 + 0.03 * appIn})`);
+      /* At the close the window pulls back, which frees the strip under it for the button: it used to be
+         laid over the board and the map, as if the film had run out of room. */
+      const pull = 1 - 0.12 * easeOut(P(time, 11, 11.6));
+      set(app, appIn * fadeAll, `translateY(${(1 - appIn) * 24}px) scale(${(0.97 + 0.03 * appIn) * pull})`);
       chipEls.forEach((c, i) => c.classList.toggle("on", time >= 7 + i * 0.35));
 
       // The filter runs: 128 loads collapse into 3 matches

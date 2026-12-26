@@ -594,7 +594,7 @@
 
 /* ---------- closing call to action ---------- */
 .cr-hero .cta {
-  top: 532px;
+  top: 550px;
   right: 0;
   left: 0;
   text-align: center;
@@ -604,8 +604,8 @@
   display: inline-block;
   border-radius: 12px;
   background: var(--cr-blue);
-  padding: 12px 22px;
-  font-size: max(15px, min(20px, calc(10px / var(--cr-s))));
+  padding: 10px 22px;
+  font-size: max(15px, min(19px, calc(10px / var(--cr-s))));
   font-weight: 700;
   color: #fff;
   box-shadow: 0 10px 30px -8px color-mix(in srgb, var(--cr-blue) 90%, transparent);
