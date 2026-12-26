@@ -197,7 +197,18 @@ export function Header({ lang, nav, common, announce, solutionsLabel, solutions,
         </div>
       )}
       <div className="container-x flex h-16 items-center justify-between gap-4">
-        <a href={`/${lang}`} className="shrink-0" aria-label="CargoRain">
+        <a
+          href={`/${lang}`}
+          className="shrink-0"
+          aria-label="CargoRain"
+          onClick={(event) => {
+            if (window.location.pathname.replace(/\/$/, "") !== `/${lang}`) return;
+            event.preventDefault();
+            setOpen(false);
+            if (window.location.hash) history.replaceState(null, "", window.location.pathname + window.location.search);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+        >
           <Logo priority />
         </a>
 
