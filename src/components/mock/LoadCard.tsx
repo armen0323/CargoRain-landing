@@ -39,18 +39,23 @@ export type MockLoad = {
   isNew?: boolean;
 };
 
+/*
+ * Invented hauliers, deliberately. The rows on a marketing page are a drawing of the product, and a drawing
+ * that names real companies puts words in their mouth. These four are placeholders until the panel carries
+ * the demo's companies the way it already carries its cities and truck types.
+ */
 export const heroLoads: MockLoad[] = [
-  { from: "yerevan", fromCountry: "AM", to: "moscow", toCountry: "RU", truck: "tent", weight: 20000, volume: 86, distance: 2240, price: 2400, loadType: "FTL", posted: 2, date: "28.12", company: "Spo Holding LLC", isNew: true },
-  { from: "gyumri", fromCountry: "AM", to: "tbilisi", toCountry: "GE", truck: "reefer", weight: 12000, volume: 45, distance: 170, loadType: "LTL", posted: 6, date: "26.12", company: "Trans Atlas LLC" },
-  { from: "almaty", fromCountry: "KZ", to: "bishkek", toCountry: "KG", truck: "container", weight: 18000, volume: 67, distance: 240, price: 650, loadType: "FTL", posted: 7, date: "26.12", company: "Combo Trans" },
-  { from: "minsk", fromCountry: "BY", to: "moscow", toCountry: "RU", truck: "flatbed", weight: 22000, volume: 90, distance: 720, price: 1100, loadType: "FTL", posted: 13, date: "28.12", company: "Beko" },
+  { from: "yerevan", fromCountry: "AM", to: "moscow", toCountry: "RU", truck: "tent", weight: 20000, volume: 86, distance: 2240, price: 2400, loadType: "FTL", posted: 2, date: "28.12", company: "Vector Trans", isNew: true },
+  { from: "gyumri", fromCountry: "AM", to: "tbilisi", toCountry: "GE", truck: "reefer", weight: 12000, volume: 45, distance: 170, loadType: "LTL", posted: 6, date: "26.12", company: "Meridian Cargo" },
+  { from: "almaty", fromCountry: "KZ", to: "bishkek", toCountry: "KG", truck: "container", weight: 18000, volume: 67, distance: 240, price: 650, loadType: "FTL", posted: 7, date: "26.12", company: "Northline Logistics" },
+  { from: "minsk", fromCountry: "BY", to: "moscow", toCountry: "RU", truck: "flatbed", weight: 22000, volume: 90, distance: 720, price: 1100, loadType: "FTL", posted: 13, date: "28.12", company: "Delta Freight" },
 ];
 
 export const heroTrucks: MockLoad[] = [
-  { isTruck: true, from: "vanadzor", fromCountry: "AM", truck: "tent", weight: 23000, volume: 90, price: 2300, loadType: "FTL", posted: 3, date: "26.12", company: "Trans Atlas LLC" },
-  { isTruck: true, from: "yerevan", fromCountry: "AM", to: "krasnodar", toCountry: "RU", truck: "tent", weight: 12000, volume: 45, distance: 2338, loadType: "LTL", posted: 6, date: "26.12", company: "Combo Trans" },
-  { isTruck: true, from: "yerevan", fromCountry: "AM", truck: "container", weight: 20000, volume: 90, loadType: "FTL", posted: 6, date: "26.12", company: "Spo Holding LLC" },
-  { isTruck: true, from: "batumi", fromCountry: "GE", to: "astana", toCountry: "KZ", truck: "box", weight: 9000, volume: 40, distance: 3090, price: 6000, loadType: "FTL", posted: 1, date: "27.12", company: "Beko", isNew: true },
+  { isTruck: true, from: "vanadzor", fromCountry: "AM", truck: "tent", weight: 23000, volume: 90, price: 2300, loadType: "FTL", posted: 3, date: "26.12", company: "Vector Trans" },
+  { isTruck: true, from: "yerevan", fromCountry: "AM", to: "krasnodar", toCountry: "RU", truck: "tent", weight: 12000, volume: 45, distance: 2338, loadType: "LTL", posted: 6, date: "26.12", company: "Meridian Cargo" },
+  { isTruck: true, from: "yerevan", fromCountry: "AM", truck: "container", weight: 20000, volume: 90, loadType: "FTL", posted: 6, date: "26.12", company: "Northline Logistics" },
+  { isTruck: true, from: "batumi", fromCountry: "GE", to: "astana", toCountry: "KZ", truck: "box", weight: 9000, volume: 40, distance: 3090, price: 6000, loadType: "FTL", posted: 1, date: "27.12", company: "Delta Freight", isNew: true },
 ];
 
 const fmt = (n: number) => n.toLocaleString("en-US").replace(/,/g, " ");
