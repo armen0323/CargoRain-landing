@@ -12,9 +12,9 @@ import { ButtonLink, cx, Logo } from "./ui/primitives";
 type Props = { lang: Locale; nav: Dictionary["nav"]; common: Dictionary["common"]
   /** The thin strip above the menu; `show` off draws nothing at all */
   announce: { show: boolean; text: string; linkLabel: string; href: string };
-  /** What the menu of solutions is called, and what is in it */
+  /** What the menu of solutions is called, and what is in it - grouped the way the index shows them */
   solutionsLabel: string;
-  solutions: { slug: string; title: string; icon: string }[];
+  solutions: { key: string; label: string; items: { slug: string; title: string; icon: string; badge: string }[] }[];
   /** Whether the page opens with a photograph the header has to be legible over */
   onPhoto?: boolean;
   /** The blocks the home page shows, in order: a menu entry is offered only for a block that is there */
@@ -74,7 +74,7 @@ export function LangSwitcher({ lang, label, className }: { lang: Locale; label: 
 
       {open && (
         <nav aria-label={label} className="absolute top-full right-0 z-10 w-44 pt-2">
-          <ul className="anim-fade-up rounded-2xl border border-border bg-surface p-1.5 shadow-lift">
+          <ul className="menu-panel anim-fade-up rounded-2xl border border-border bg-surface p-1.5 shadow-lift">
             {locales.map((l) => (
               <li key={l}>
                 <a
@@ -235,25 +235,50 @@ export function Header({ lang, nav, common, announce, solutionsLabel, solutions,
               </a>
 
               {menu && (
-                <div className="absolute top-full left-1/2 w-[22rem] -translate-x-1/2 pt-2">
-                  <ul className="anim-fade-up max-h-[70vh] overflow-y-auto rounded-2xl border border-border bg-surface p-2 shadow-lift">
-                    {solutions.map((item) => (
-                      <li key={item.slug}>
-                        <a
-                          href={`/${lang}/solutions/${item.slug}`}
-                          onClick={() => setMenu(false)}
-                          className="flex items-start gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-pretty transition-colors hover:bg-surface-2"
-                        >
-                          {item.icon && (
-                            <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-brand/10 text-brand">
-                              <SolutionIcon name={item.icon} className="size-4" />
-                            </span>
-                          )}
-                          {item.title}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+                /* Eleven in one column was a list to scroll; in their families it is a map of the product */
+                <div className="absolute top-full left-1/2 w-[min(58rem,92vw)] -translate-x-1/2 pt-2">
+                  <div className="menu-panel anim-fade-up max-h-[70vh] overflow-y-auto rounded-2xl border border-border bg-surface p-3 shadow-lift">
+                    <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+                      {solutions.map((group) => (
+                        <div key={group.key}>
+                          <p className="data px-3 pb-1.5 text-[11px] font-medium tracking-[0.16em] text-muted uppercase">{group.label}</p>
+                          <ul>
+                            {group.items.map((item) => (
+                              <li key={item.slug}>
+                                <a
+                                  href={`/${lang}/solutions/${item.slug}`}
+                                  onClick={() => setMenu(false)}
+                                  className="flex items-start gap-3 rounded-xl px-3 py-2 text-sm font-medium text-pretty transition-colors hover:bg-surface-2"
+                                >
+                                  {item.icon && (
+                                    <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg bg-brand/10 text-brand">
+                                      <SolutionIcon name={item.icon} className="size-4" />
+                                    </span>
+                                  )}
+                                  <span className="min-w-0">
+                                    {item.title}
+                                    {item.badge && (
+                                      <span className="data ml-2 align-middle border border-border px-1.5 py-0.5 text-[10px] font-medium tracking-[0.1em] text-muted uppercase">
+                                        {item.badge}
+                                      </span>
+                                    )}
+                                  </span>
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                    <a
+                      href={`/${lang}/solutions`}
+                      onClick={() => setMenu(false)}
+                      className="data mt-3 flex items-center justify-center gap-1.5 border-t border-border px-3 pt-3 text-[11px] font-medium tracking-[0.12em] uppercase transition-colors hover:text-foreground"
+                    >
+                      {solutionsLabel}
+                      <ChevronDown className="size-3.5 -rotate-90" aria-hidden />
+                    </a>
+                  </div>
                 </div>
               )}
             </div>
@@ -318,19 +343,24 @@ export function Header({ lang, nav, common, announce, solutionsLabel, solutions,
                 <a href={`/${lang}/solutions`} onClick={() => setOpen(false)} className="text-lg font-semibold">
                   {solutionsLabel}
                 </a>
-                <ul className="mt-3 flex flex-col gap-1">
-                  {solutions.map((item) => (
-                    <li key={item.slug}>
-                      <a
-                        href={`/${lang}/solutions/${item.slug}`}
-                        onClick={() => setOpen(false)}
-                        className="block py-1.5 text-[15px] text-muted"
-                      >
-                        {item.title}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                {solutions.map((group) => (
+                  <div key={group.key} className="mt-3">
+                    <p className="data text-[11px] font-medium tracking-[0.16em] text-muted uppercase">{group.label}</p>
+                    <ul className="mt-1 flex flex-col gap-1">
+                      {group.items.map((item) => (
+                        <li key={item.slug}>
+                          <a
+                            href={`/${lang}/solutions/${item.slug}`}
+                            onClick={() => setOpen(false)}
+                            className="block py-1.5 text-[15px] text-muted"
+                          >
+                            {item.title}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
             )}
 

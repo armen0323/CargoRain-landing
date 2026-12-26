@@ -19,7 +19,7 @@ import { Trust } from "@/components/sections/Trust";
 import type { Locale } from "@/i18n/config";
 import { appearanceCss } from "@/lib/appearance";
 import { SiteAppearance } from "@/components/SiteAppearance";
-import { solutionsOf } from "@/lib/solutions";
+import { solutionMenuOf } from "@/lib/solutions";
 import type { Dictionary } from "@/i18n/get-dictionary";
 
 /**
@@ -49,7 +49,11 @@ export function SiteBody({ t, lang, sections }: {
         common={t.common}
         announce={t.announce}
         solutionsLabel={t.solutions.navLabel}
-        solutions={solutionsOf(t).map(({ slug, title, icon }) => ({ slug, title, icon }))}
+        solutions={solutionMenuOf(t).map(({ key, label, items }) => ({
+          key,
+          label,
+          items: items.map(({ slug, title, icon, badge }) => ({ slug, title, icon, badge })),
+        }))}
         sections={sections}
         // The header lies over whatever the page opens with. When that is the hero it is a photograph, and
         // the header has to be lit for it; an admin who drags another section to the top turns this off by

@@ -3,7 +3,7 @@ import { Footer } from "@/components/sections/Closing";
 import { Header } from "@/components/Header";
 import { RevealObserver } from "@/components/RevealObserver";
 import type { Locale } from "@/i18n/config";
-import { solutionsOf } from "@/lib/solutions";
+import { solutionMenuOf } from "@/lib/solutions";
 import type { Dictionary } from "@/i18n/get-dictionary";
 
 /**
@@ -24,7 +24,11 @@ export function PageShell({ t, lang, sections, children }: { t: Dictionary; lang
         common={t.common}
         announce={t.announce}
         solutionsLabel={t.solutions.navLabel}
-        solutions={solutionsOf(t).map(({ slug, title, icon }) => ({ slug, title, icon }))}
+        solutions={solutionMenuOf(t).map(({ key, label, items }) => ({
+          key,
+          label,
+          items: items.map(({ slug, title, icon, badge }) => ({ slug, title, icon, badge })),
+        }))}
         sections={sections}
       />
       <main id="main" className="pt-24 sm:pt-28">{children}</main>

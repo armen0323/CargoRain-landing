@@ -106,3 +106,27 @@ export const solutionsOf = (t: Dictionary): Solution[] => {
     .map((slug) => solutionOf(t, slug))
     .filter((solution) => solution.title !== "");
 };
+
+/**
+ * The solutions arranged the way the menu and the index show them: the three families the product is sold
+ * in, each under its own heading, and anything added in the panel after them.
+ *
+ * A card added in the panel belongs to no family yet - there is no field for one - so it goes in a last
+ * group under the menu's own name rather than into a family nobody chose for it.
+ */
+export function solutionMenuOf(t: Dictionary): { key: string; label: string; items: Solution[] }[] {
+  const all = solutionsOf(t);
+  const bySlug = new Map(all.map((one) => [one.slug as string, one]));
+  const inAFamily = new Set<string>(SOLUTION_GROUPS.flatMap((group) => group.slugs as readonly string[]));
+
+  const families = SOLUTION_GROUPS.map((group) => ({
+    key: group.key,
+    label: t.features.groups[group.key],
+    items: group.slugs.map((slug) => bySlug.get(slug)).filter((one): one is Solution => Boolean(one)),
+  })).filter((group) => group.items.length > 0);
+
+  const added = all.filter((one) => !inAFamily.has(one.slug));
+  return added.length > 0
+    ? [...families, { key: "added", label: t.solutions.navLabel, items: added }]
+    : families;
+}

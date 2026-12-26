@@ -185,6 +185,36 @@ body {
   transition: outline-color 220ms ease-out;
 }
 
+/*
+ * The page's own palette, kept under names nothing overrides.
+ *
+ * `header[data-on-photo]` repaints the header's tokens white so the bar reads over a photograph, and every
+ * panel that hangs off the bar inherited that: the solutions menu came out 12% white on the photo, with the
+ * headline showing through it. These mirrors are resolved on :root - where `.dark` also sets its palette,
+ * being the same element - so a panel can ask for the page's colours wherever it is drawn.
+ */
+:root {
+  --foreground-page: var(--foreground);
+  --muted-page: var(--muted);
+  --surface-page: var(--surface);
+  --surface-2-page: var(--surface-2);
+  --border-page: var(--border);
+  --border-strong-page: var(--border-strong);
+  --accent-strong-page: var(--accent-strong);
+}
+
+/** A menu that opens from the header: a surface of the page, not of the bar it hangs from. */
+.menu-panel {
+  color: var(--foreground-page);
+  --foreground: var(--foreground-page);
+  --muted: var(--muted-page);
+  --surface: var(--surface-page);
+  --surface-2: var(--surface-2-page);
+  --border: var(--border-page);
+  --border-strong: var(--border-strong-page);
+  --accent-strong: var(--accent-strong-page);
+}
+
 header[data-on-photo] {
   /* Re-stating the colour, not only the token: anything inside that never asked for the token - the wordmark
      does not - inherits its ink from here, and would otherwise still be carrying the page's dark one. */
