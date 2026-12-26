@@ -329,7 +329,7 @@
 .cr-hero .card {
   left: 20px;
   display: flex;
-  width: 540px;
+  width: 500px;
   height: 62px;
   align-items: center;
   gap: 12px;
@@ -393,8 +393,8 @@
 
 .cr-hero .map {
   top: 58px;
-  left: 580px;
-  width: 300px;
+  left: 540px;
+  width: 340px;
   height: 424px;
   overflow: hidden;
   border: 1px solid var(--cr-line);
@@ -445,26 +445,96 @@
   background: #0f172a;
 }
 
-.cr-hero .time {
+/* The lock screen's own furniture, in iOS order: status icons, padlock, date, clock. */
+.cr-hero .bar {
   position: absolute;
-  top: 46px;
+  top: 12px;
+  right: 13px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #fff;
+  fill: currentColor;
+}
+
+.cr-hero .bar svg {
+  height: 10px;
+  width: auto;
+}
+
+.cr-hero .lock {
+  position: absolute;
+  top: 40px;
   right: 0;
   left: 0;
-  text-align: center;
-  font-size: 40px;
-  font-weight: 300;
-  color: #fff;
-  font-variant-numeric: tabular-nums;
+  margin: 0 auto;
+  width: 13px;
+  height: 13px;
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .cr-hero .date {
   position: absolute;
-  top: 96px;
+  top: 60px;
   right: 0;
   left: 0;
   text-align: center;
-  font-size: 11px;
-  color: #bfdbfe;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.cr-hero .time {
+  position: absolute;
+  top: 72px;
+  right: 0;
+  left: 0;
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+  font-size: 50px;
+  font-weight: 500;
+  letter-spacing: -1px;
+  line-height: 1.12;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.cr-hero .dock {
+  position: absolute;
+  right: 20px;
+  bottom: 24px;
+  left: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cr-hero .dock span {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+}
+
+.cr-hero .dock svg {
+  width: 17px;
+  height: 17px;
+}
+
+.cr-hero .home {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 78px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.7);
 }
 
 /*
@@ -473,7 +543,7 @@
  */
 .cr-hero .push {
   position: absolute;
-  top: 128px;
+  top: 150px;
   right: 7px;
   left: 7px;
   border-radius: 22px;

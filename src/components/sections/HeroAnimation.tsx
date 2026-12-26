@@ -78,20 +78,22 @@ const CARDS: [CityKey, CityKey, number, number, string, boolean][] = [
  *
  * The window is framed on Armenia itself, and Armenia's own border is drawn over the base map, because the
  * base maps carry no country lines: without it a close view is just pale land and the country cannot be
- * told apart. The phone covers the right of the panel from x=128, so the country is centred in the strip
+ * told apart. The phone covers the right of the panel from x=168, so the country is centred in the strip
  * that stays visible. Batumi and Poti fall outside that frame and are left off the map - they still ride
  * the board rows, where they belong.
  */
-const PANEL_W = 300;
+const PANEL_W = 340;
 const PANEL_H = 424;
+/** The middle of Armenia, in projection units: the frame is hung on it. */
+const ARMENIA_MID = { x: 396.95, y: 512.15 };
 /** Panel pixels per projection unit. Equal in both axes, so nothing is stretched. */
-const MAP_SCALE = 2.15;
+const MAP_SCALE = 2.8;
 /** The part of the panel the phone does not cover. */
-const VISIBLE_W = 128;
+const VISIBLE_W = 168;
 /** The slice of the projection the panel shows, in projection units. */
 const WINDOW = {
-  x: 396.95 - VISIBLE_W / 2 / MAP_SCALE,
-  y: 600 - PANEL_H / MAP_SCALE,
+  x: ARMENIA_MID.x - VISIBLE_W / 2 / MAP_SCALE,
+  y: ARMENIA_MID.y - PANEL_H / 2 / MAP_SCALE,
   w: PANEL_W / MAP_SCALE,
   h: PANEL_H / MAP_SCALE,
 };
@@ -139,6 +141,33 @@ const ROW_ICON =
   '<path d="M15 18H9"/>' +
   '<path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>' +
   '<circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>';
+
+/**
+ * The phone's screen, drawn as an iPhone lock screen: the island with the status icons beside it, the
+ * padlock, the date above the clock, and at the foot the torch and camera buttons with the home bar.
+ * Everything but the notification is furniture - it is there so the notification is read as one that
+ * arrived on a real phone.
+ */
+const STATUS_ICONS =
+  '<div class="bar">' +
+  '<svg viewBox="0 0 17 11" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.7" y="5" width="3" height="6" rx="1"/>' +
+  '<rect x="9.4" y="2.6" width="3" height="8.4" rx="1"/><rect x="14.1" y="0" width="3" height="11" rx="1"/></svg>' +
+  '<svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">' +
+  '<path d="M1 4.1a10.5 10.5 0 0 1 14 0"/><path d="M3.6 7a6.8 6.8 0 0 1 8.8 0"/><path d="M6.3 9.7a3 3 0 0 1 3.4 0"/></svg>' +
+  '<svg viewBox="0 0 25 12" aria-hidden="true"><rect x="0.6" y="0.6" width="20" height="10.8" rx="3.1" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.1"/>' +
+  '<rect x="2.3" y="2.3" width="14" height="7.4" rx="1.9"/><path d="M22.4 4.1a2.4 2.4 0 0 1 0 3.8z" fill-opacity="0.5"/></svg>' +
+  '</div>';
+const LOCK_ICON =
+  '<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+const DOCK =
+  '<div class="dock">' +
+  '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<path d="M9 3h6v4l-1.5 2v12h-3V9L9 7z"/></svg></span>' +
+  '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.3l1.4-2h7.6l1.4 2h2.3A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/>' +
+  '<circle cx="12" cy="13" r="3.4"/></svg></span>' +
+  '</div><div class="home"></div>';
 
 /* ---------- maths ---------- */
 const clamp = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
@@ -295,7 +324,6 @@ export function HeroAnimation({ t }: { t: Dictionary }) {
       `<svg viewBox="0 0 ${PANEL_W} ${PANEL_H}" aria-hidden="true">
         ${BASEMAP}
         <path d="${BORDER}" fill="color-mix(in srgb, var(--cr-blue) 9%, transparent)" stroke="var(--cr-blue)" stroke-width="2" stroke-opacity="0.75" stroke-linejoin="round"/>
-        <circle data-radius cx="${PTS.yer[0]}" cy="${PTS.yer[1]}" r="0" fill="color-mix(in srgb, var(--cr-blue) 12%, transparent)" stroke="var(--cr-blue)" stroke-width="1.5" stroke-dasharray="5 4"/>
         <path data-route d="M${PTS.yer[0]} ${PTS.yer[1]} Q ${(PTS.yer[0] + PTS.tbs[0]) / 2 + 14} ${(PTS.yer[1] + PTS.tbs[1]) / 2} ${PTS.tbs[0]} ${PTS.tbs[1]}" fill="none" stroke="var(--cr-blue)" stroke-width="4" stroke-linecap="round"/>
         ${MAP_CITIES.map((k) => {
           const [x, y] = PTS[k];
@@ -309,7 +337,6 @@ export function HeroAnimation({ t }: { t: Dictionary }) {
       </svg>`,
       app,
     );
-    const radius = map.querySelector<SVGCircleElement>("[data-radius]")!;
     const route = map.querySelector<SVGPathElement>("[data-route]")!;
     const pin = map.querySelector<SVGGElement>("[data-pin]")!;
     const routeLen = route.getTotalLength();
@@ -323,10 +350,11 @@ export function HeroAnimation({ t }: { t: Dictionary }) {
 
     const phone = add(
       "abs phone",
-      `<div class="screen"><div class="notch"></div><div class="time">09:41</div><div class="date">${esc(a.date)}</div>` +
+      `<div class="screen"><div class="notch"></div>${STATUS_ICONS}${LOCK_ICON}` +
+        `<div class="date">${esc(a.date)}</div><div class="time">09:41</div>` +
         `<div class="push"><div class="push-app"><img src="/brand-mark.png" alt="" width="18" height="18"/>CargoRain<span>${esc(t.hero.now)}</span></div>` +
         `<div class="push-t">${esc(a.push)}</div>` +
-        `<div class="push-b">${esc(city.yer)} → ${esc(city.tbs)} · 20 ${esc(unit)} · $1,200</div></div></div>`,
+        `<div class="push-b">${esc(city.yer)} → ${esc(city.tbs)} · 20 ${esc(unit)} · $1,200</div></div>${DOCK}</div>`,
     );
     const push = phone.querySelector<HTMLElement>(".push")!;
     const cta = add("abs cta", `<span>${esc(t.common.getDocket)}</span>`);
@@ -385,7 +413,7 @@ export function HeroAnimation({ t }: { t: Dictionary }) {
       const mv = easeInOut(P(time, 5.75, 6.6));
       core.style.left = `${lerp(CX - 155, 50, mv)}px`;
       core.style.top = `${lerp(CY - 36, 200, mv)}px`;
-      core.style.width = `${lerp(310, 540, mv)}px`;
+      core.style.width = `${lerp(310, 500, mv)}px`;
       core.style.height = `${lerp(72, 62, mv)}px`;
       core.style.boxShadow =
         `0 0 0 ${3 - 1.5 * mv}px var(--cr-blue), 0 0 ${40 * (1 - mv)}px ${6 * (1 - mv)}px color-mix(in srgb, var(--cr-blue) 70%, transparent)`;
@@ -412,7 +440,6 @@ export function HeroAnimation({ t }: { t: Dictionary }) {
         if (c.tag) c.tag.style.opacity = `${P(time, 8.6, 8.9)}`;
       });
 
-      radius.setAttribute("r", `${easeOut(P(time, 7.3, 8.1)) * 72}`);
       route.style.strokeDashoffset = `${routeLen * (1 - easeInOut(P(time, 8.5, 9.5)))}`;
       const pp = P(time, 9.4, 9.6);
       pin.style.opacity = `${pp}`;
