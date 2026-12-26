@@ -151,8 +151,8 @@ export function Features({ t, extra = [] }: { t: Dictionary; extra?: ExtraFeatur
                     <BellRing className="size-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-xs font-bold">{i ? t.platforms.pushTitle : t.hero.visual.matchTitle}</p>
-                    <p className="truncate text-[11px] text-muted">{i ? t.platforms.pushBody : t.hero.visual.matchBody}</p>
+                    <p className="truncate text-xs font-bold">{i ? t.platforms.pushTitle : t.features.matching.alertTitle}</p>
+                    <p className="truncate text-[11px] text-muted">{i ? t.platforms.pushBody : t.features.matching.alertBody}</p>
                   </div>
                 </div>
               ))}

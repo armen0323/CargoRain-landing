@@ -105,8 +105,6 @@ export const hy: Dictionary = {
       filter: "Երևան + 50 կմ",
       sort: "Գին ↑",
       newBadge: "Նոր",
-      matchTitle: "Նոր համընկնում ձեր մեքենայի համար",
-      matchBody: "Տենտ · 20 տ — Երևան → Մոսկվա, բեռնումը վաղը",
     },
   },
   /** How much the page moves: "full", "subtle" or "off". Set in the admin panel. */
@@ -220,6 +218,8 @@ export const hy: Dictionary = {
       ],
       quiet: "Հանգիստ ժամեր՝ 22:00–08:00",
       cap: "Օրական առավելագույնը 6 ծանուցում",
+      alertTitle: "Նոր համընկնում ձեր մեքենայի համար",
+      alertBody: "Տենտ · 20 տ — Երևան → Մոսկվա, բեռնումը վաղը",
     },
     docket: {
       title: "Ձեր ընկերության Docket №",

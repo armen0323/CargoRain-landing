@@ -104,8 +104,6 @@ export const ru: Dictionary = {
       filter: "Ереван + 50 км",
       sort: "Цена ↑",
       newBadge: "Новый",
-      matchTitle: "Новое совпадение для вашей машины",
-      matchBody: "Тент · 20 т — Ереван → Москва, загрузка завтра",
     },
   },
   /** How much the page moves: "full", "subtle" or "off". Set in the admin panel. */
@@ -219,6 +217,8 @@ export const ru: Dictionary = {
       ],
       quiet: "Тихие часы 22:00–08:00",
       cap: "Не более 6 уведомлений в день",
+      alertTitle: "Новое совпадение для вашей машины",
+      alertBody: "Тент · 20 т — Ереван → Москва, загрузка завтра",
     },
     docket: {
       title: "Docket № вашей компании",

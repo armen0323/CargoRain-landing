@@ -312,8 +312,8 @@ function SceneMatch({ t, cardT }: { t: Dictionary; cardT: CardT }) {
             <BellRing className="anim-wiggle size-4" aria-hidden />
           </span>
           <div className="min-w-0">
-            <p className="text-xs font-bold">{v.matchTitle}</p>
-            <p className="mt-0.5 text-[11px] leading-snug text-muted">{v.matchBody}</p>
+            <p className="text-xs font-bold">{t.features.matching.alertTitle}</p>
+            <p className="mt-0.5 text-[11px] leading-snug text-muted">{t.features.matching.alertBody}</p>
           </div>
         </div>
       </div>

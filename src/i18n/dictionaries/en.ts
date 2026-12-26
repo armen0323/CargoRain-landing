@@ -104,8 +104,6 @@ export const en = {
       filter: "Yerevan + 50 km",
       sort: "Price ↑",
       newBadge: "New",
-      matchTitle: "New match for your truck",
-      matchBody: "Tent · 20 t — Yerevan → Moscow, pickup tomorrow",
     },
   },
   /** The opening animation (HeroAnimation.tsx). The chat noise inside it is mixed-language on purpose and lives in the component. */
@@ -222,6 +220,8 @@ export const en = {
       ],
       quiet: "Quiet hours 22:00–08:00",
       cap: "Max 6 alerts a day",
+      alertTitle: "New match for your truck",
+      alertBody: "Tent · 20 t — Yerevan → Moscow, pickup tomorrow",
     },
     docket: {
       title: "Your company's Docket №",
