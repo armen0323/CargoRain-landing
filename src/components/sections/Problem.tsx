@@ -18,12 +18,12 @@ import { SectionHeading } from "../ui/primitives";
  */
 const SCREEN = {
   /** The card list inside the tablet: x 1005-1585, y 505-830 of the 1672x941 poster. */
-  left: "60.1%",
-  right: "5.2%",
-  top: "53.7%",
-  bottom: "11.8%",
+  left: "59.6%",
+  right: "3.2%",
+  top: "52.9%",
+  bottom: "10.6%",
   /** The tablet is held at a slight angle, and the cards on it run with it. */
-  tilt: "1.5deg",
+  tilt: "1.05deg",
 };
 
 export function Problem({ t }: { t: Dictionary }) {
