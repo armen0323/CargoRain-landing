@@ -1,7 +1,7 @@
-import { ArrowDownUp, ArrowRight, Check, SlidersHorizontal } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { signupHref } from "@/lib/config";
-import { heroLoads, LoadCard } from "../mock/LoadCard";
+import { HeroBoard } from "./HeroBoard";
 import { ButtonLink, cx, delay } from "../ui/primitives";
 
 /**
@@ -81,7 +81,7 @@ export function Hero({ t, lang }: { t: Dictionary; lang: string }) {
       </section>
 
       <FactsBand t={t} />
-      <BoardBand t={t} />
+      <HeroBoard t={t} />
     </>
   );
 }
@@ -160,62 +160,5 @@ function FactsBand({ t }: { t: Dictionary }) {
         ))}
       </dl>
     </div>
-  );
-}
-
-/** The board, at the width it deserves: the product itself, no longer competing with the headline. */
-function BoardBand({ t }: { t: Dictionary }) {
-  const v = t.hero.visual;
-  const cardT = { cities: t.cities, trucks: t.trucks, common: t.common, newBadge: v.newBadge };
-
-  return (
-    <section id="board" className="container-x scroll-mt-24 py-12 sm:py-16">
-      <div
-        data-reveal
-        className="border border-border-strong bg-surface"
-        role="img"
-        aria-label={`${v.boardTitle}: ${t.cities.yerevan} → ${t.cities.moscow}`}
-      >
-        <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
-          <p className="data flex items-center gap-2.5 text-[11px] font-medium tracking-[0.16em] uppercase">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping bg-signal opacity-70" />
-              <span className="relative inline-flex size-2 bg-signal" />
-            </span>
-            {v.boardTitle}
-          </p>
-          <div className="data flex text-[11px] font-medium tracking-[0.1em] uppercase">
-            <span className="border border-border-strong bg-foreground px-2.5 py-1 text-background">{v.tabLoads}</span>
-            <span className="border border-l-0 border-border px-2.5 py-1 text-muted">{v.tabTrucks}</span>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2 border-b border-border px-4 py-2.5">
-          <span className="data inline-flex items-center gap-1.5 border border-border-strong px-2 py-1 text-[11px] font-medium tracking-[0.08em] uppercase">
-            <SlidersHorizontal className="size-3" aria-hidden /> {v.filter}
-          </span>
-          <span className="data inline-flex items-center gap-1.5 border border-border px-2 py-1 text-[11px] font-medium tracking-[0.08em] text-muted uppercase">
-            <ArrowDownUp className="size-3" aria-hidden /> {v.sort}
-          </span>
-        </div>
-
-        <div className="grid gap-2 p-3 sm:grid-cols-2 sm:p-4 xl:grid-cols-4">
-          {heroLoads.slice(0, 4).map((load, i) => (
-            <LoadCard
-              key={i}
-              load={load}
-              t={cardT}
-              highlight={i === 0}
-              className="anim-slide-card"
-              style={{ animationDelay: `${200 + i * 120}ms` }}
-            />
-          ))}
-        </div>
-      </div>
-
-      <p className="data mt-3 text-[11px] tracking-[0.14em] text-muted uppercase">
-        {t.cities.yerevan} → {t.cities.moscow}
-      </p>
-    </section>
   );
 }

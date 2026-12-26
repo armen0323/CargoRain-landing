@@ -27,6 +27,8 @@ export const ru: Dictionary = {
     learnMore: "Подробнее",
     km: "км",
     t: "т",
+    kg: "кг",
+    days: "д",
     m3: "м³",
     negotiable: "Договорная",
     appStoreSmall: "Загрузите в",
@@ -104,6 +106,7 @@ export const ru: Dictionary = {
       filter: "Ереван + 50 км",
       sort: "Цена ↑",
       newBadge: "Новый",
+      anyDirection: "Любое направление",
     },
   },
   /** How much the page moves: "full", "subtle" or "off". Set in the admin panel. */

@@ -25,6 +25,8 @@ export const en = {
     learnMore: "Learn more",
     km: "km",
     t: "t",
+    kg: "kg",
+    days: "d",
     m3: "m³",
     negotiable: "Negotiable",
     appStoreSmall: "Download on the",
@@ -104,6 +106,7 @@ export const en = {
       filter: "Yerevan + 50 km",
       sort: "Price ↑",
       newBadge: "New",
+      anyDirection: "Any direction",
     },
   },
   /** The opening animation (HeroAnimation.tsx). The chat noise inside it is mixed-language on purpose and lives in the component. */

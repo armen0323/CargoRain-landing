@@ -27,6 +27,8 @@ export const hy: Dictionary = {
     learnMore: "Իմանալ ավելին",
     km: "կմ",
     t: "տ",
+    kg: "կգ",
+    days: "օր",
     m3: "մ³",
     negotiable: "Պայմանագրային",
     appStoreSmall: "Ներբեռնեք",
@@ -105,6 +107,7 @@ export const hy: Dictionary = {
       filter: "Երևան + 50 կմ",
       sort: "Գին ↑",
       newBadge: "Նոր",
+      anyDirection: "Ցանկացած ուղղություն",
     },
   },
   /** How much the page moves: "full", "subtle" or "off". Set in the admin panel. */
