@@ -26,6 +26,19 @@ const SCREEN = {
   tilt: "1.05deg",
 };
 
+/**
+ * The message line inside each of the five notification cards the poster draws, measured off the file the
+ * same way. The cards keep their app icons, their group names and their unread badges; what they are
+ * saying is ours, and stays editable.
+ */
+const CHATS = [
+  { left: "9.5%", top: "24.5%", width: "11.3%" },
+  { left: "6.2%", top: "36.5%", width: "13.9%" },
+  { left: "1.4%", top: "49.2%", width: "17.3%" },
+  { left: "42.6%", top: "23.9%", width: "12.9%" },
+  { left: "45.8%", top: "36.7%", width: "12.4%" },
+];
+
 export function Problem({ t }: { t: Dictionary }) {
   const p = t.problem;
   const rows: [string, string, string, string][] = [
@@ -50,6 +63,28 @@ export function Problem({ t }: { t: Dictionary }) {
             className="inset-0 rounded-card border border-border"
             dim="dark:brightness-[0.92]"
           />
+
+          {/* What those chat groups are saying */}
+          {p.chats.slice(0, CHATS.length).map((msg, i) => (
+            <span
+              key={msg}
+              aria-hidden
+              className="absolute flex items-center overflow-hidden bg-white/82 text-[clamp(7px,0.98cqw,15px)] leading-none text-[#4b5563] backdrop-blur-[3px] [filter:blur(0.3px)]"
+              style={{ ...CHATS[i], height: "2.7%" }}
+            >
+              <span className="truncate">{msg}</span>
+            </span>
+          ))}
+
+          {/* How much of it is waiting */}
+          <p
+            aria-hidden
+            className="absolute flex items-baseline gap-[0.6cqw] text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]"
+            style={{ left: "8.3%", top: "55%" }}
+          >
+            <span className="data text-[clamp(13px,2.2cqw,34px)] leading-none font-bold tabular-nums">999+</span>
+            <span className="text-[clamp(7px,0.95cqw,15px)] leading-none">{p.unread}</span>
+          </p>
 
           {/* What that tablet is showing: our own board, in the poster's own frame */}
           <div
