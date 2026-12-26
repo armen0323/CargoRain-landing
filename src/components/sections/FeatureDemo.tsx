@@ -3,6 +3,7 @@ import type { Dictionary } from "@/i18n/dictionaries/en";
 import { cx } from "../ui/primitives";
 import { BoardDemo } from "./BoardDemo";
 import { CompassRadius } from "./CompassRadius";
+import { FilterLens } from "./FilterLens";
 
 /**
  * The small working picture that belongs to one feature.
@@ -28,7 +29,16 @@ export function FeatureDemo({ slug, t }: { slug: string; t: Dictionary }) {
 
   switch (slug) {
     case "board":
-      return <BoardDemo t={t} />;
+      return (
+        <div className="flex flex-col gap-8">
+          <BoardDemo t={t} />
+          <div className="border-t border-border pt-8">
+            <FilterLens t={t} />
+            <p className="mt-6 text-base font-semibold tracking-[-0.015em]">{t.filterLens.title}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted">{t.filterLens.body}</p>
+          </div>
+        </div>
+      );
 
     case "map":
       return <CompassRadius t={t} />;

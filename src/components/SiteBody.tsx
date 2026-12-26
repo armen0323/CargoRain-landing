@@ -108,7 +108,7 @@ function Section({ name, t, lang, extraFeatures }: {
     case "solution":
       return <Solution t={t} />;
     case "features":
-      return <Features t={t} extra={extraFeatures} />;
+      return <Features t={t} lang={lang} extra={extraFeatures} />;
     case "film":
       return <ProductFilm t={t} />;
     case "how":

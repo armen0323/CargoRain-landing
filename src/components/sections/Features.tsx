@@ -1,75 +1,67 @@
-import { ArrowDownUp, Ban, BellRing, Bookmark, Hash, LayoutGrid, MapPin, MessagesSquare, Phone, Search, SlidersHorizontal, Users } from "lucide-react";
+import { ArrowRight, Hash, LayoutGrid, Users } from "lucide-react";
+import Link from "next/link";
 import type { ReactNode } from "react";
+import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import type { FeatureCard as ExtraFeature } from "@/lib/siteContent";
-import { photos } from "@/lib/photos";
-import { Photo } from "../ui/Photo";
-import { cx, delay, SectionHeading } from "../ui/primitives";
-import { FeatureDemo } from "./FeatureDemo";
-import { FilterLens } from "./FilterLens";
+import { solutionOf, SOLUTION_GROUPS } from "@/lib/solutions";
+import { SolutionIcon } from "../SolutionIcon";
+import { delay, SectionHeading } from "../ui/primitives";
 
-/** The heading of a spotlight: icon, title, body — the same shape wherever it sits. */
-function Lead({ icon, title, body, className }: { icon: ReactNode; title: string; body: string; className?: string }) {
-  return (
-    <div className={className}>
-      <span className="grid size-10 place-items-center border border-border-strong text-foreground">{icon}</span>
-      <h4 className="mt-5 text-lg font-semibold tracking-[-0.015em] text-balance sm:text-xl">{title}</h4>
-      <p className="mt-2.5 max-w-prose text-[15px] leading-relaxed text-pretty text-muted">{body}</p>
-    </div>
-  );
-}
-
-function Tile({ icon, title, body, badge, children, className, d = 0 }: { icon: ReactNode; title: string; body: string; badge?: string; children?: ReactNode; className?: string; d?: number }) {
-  return (
-    <article data-reveal style={delay(d)} className={cx("card group relative flex flex-col overflow-hidden p-6 transition-colors duration-200 hover:border-border-strong sm:p-7", className)}>
-      <div className="flex items-start justify-between gap-3">
-        <span className="grid size-10 place-items-center border border-border-strong text-foreground transition-colors duration-200 group-hover:bg-foreground group-hover:text-background">{icon}</span>
-        {badge && <span className="data border border-border px-2 py-1 text-[11px] font-medium tracking-[0.1em] text-muted uppercase">{badge}</span>}
-      </div>
-      <h4 className="mt-5 text-base font-semibold tracking-[-0.015em] sm:text-lg">{title}</h4>
-      <p className="mt-2 text-[15px] leading-relaxed text-muted">{body}</p>
-      {children && <div className="mt-6 flex-1">{children}</div>}
-    </article>
-  );
-}
+/**
+ * What the product does, as an index of its solutions.
+ *
+ * Every feature of CargoRain is a solution with a page of its own, and each of those pages opens with the
+ * working thing - the board you can filter, the alert rules, the roles. This block used to carry all of
+ * that inline: eleven spotlights with their demos, the home page's longest stretch by far, saying
+ * everything twice. It is a list of doors now, in the three families the product is sold in, and each demo
+ * waits behind the door it belongs to.
+ */
+const GROUP_ICONS: Record<string, ReactNode> = {
+  board: <LayoutGrid className="size-4" aria-hidden />,
+  docket: <Hash className="size-4" aria-hidden />,
+  community: <Users className="size-4" aria-hidden />,
+};
 
 function Group({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (
-    <div className="mt-12">
-      <h3 data-reveal className="data flex items-center gap-2.5 border-t border-border-strong pt-4 text-[11px] font-medium tracking-[0.18em] uppercase">
-        <span className="grid size-6 place-items-center bg-foreground text-background">{icon}</span>
-        {label}
+    <section className="mt-12 first:mt-10">
+      <h3 data-reveal className="flex items-center gap-2.5 border-b border-border-strong pb-3">
+        <span className="grid size-7 place-items-center bg-foreground text-background">{icon}</span>
+        <span className="data text-[12px] font-medium tracking-[0.16em] uppercase">{label}</span>
       </h3>
-      <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-6">{children}</div>
-    </div>
+      <ul className="grid sm:grid-cols-2 lg:grid-cols-4">{children}</ul>
+    </section>
   );
 }
 
-/**
- * A card an admin added in the panel beyond the ones this page has a hand-built block for. It carries its own
- * photo, so a new feature can be shown without a release of the site.
- */
-function ExtraCard({ card, index }: { card: ExtraFeature; index: number }) {
+/** One door: what it is called, what it is for, and the way in. */
+function Door({ lang, slug, title, body, badge, icon, more, i }: {
+  lang: Locale; slug: string; title: string; body: string; badge: string; icon: string; more: string; i: number;
+}) {
   return (
-    <article data-reveal style={delay(index * 60)} className="card group flex flex-col overflow-hidden transition-colors duration-200 hover:border-border-strong md:col-span-1 lg:col-span-2">
-      {card.image && (
-        // Uploaded in the panel, so its size is not known at build time: a fixed frame keeps the page from jumping
-        <div aria-hidden className="relative aspect-[16/10] overflow-hidden">
-          {/* eslint-disable-next-line @next/next/no-img-element -- the photo is uploaded in the panel and served
-              from whichever host the API runs on, which next/image would need listed at build time */}
-          <img src={card.image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover dark:brightness-[0.72] dark:saturate-[0.85]" />
-        </div>
-      )}
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
-        {card.badge && <span className="data mb-3 w-fit border border-border px-2 py-1 text-[11px] font-medium tracking-[0.1em] text-muted uppercase">{card.badge}</span>}
-        <h4 className="text-base font-semibold tracking-[-0.015em] sm:text-lg">{card.title}</h4>
-        {card.body && <p className="mt-2 text-[15px] leading-relaxed text-muted">{card.body}</p>}
-      </div>
-    </article>
+    <li data-reveal style={delay(i * 60)} className="border-b border-border sm:odd:border-r lg:[&:not(:nth-child(4n))]:border-r">
+      <Link href={`/${lang}/solutions/${slug}`} className="group flex h-full flex-col gap-3 p-5 transition-colors hover:bg-surface sm:p-6">
+        <span className="flex items-center justify-between gap-2">
+          <span className="grid size-10 shrink-0 place-items-center border border-border-strong text-foreground transition-colors group-hover:bg-foreground group-hover:text-background">
+            {icon && <SolutionIcon name={icon} className="size-5" />}
+          </span>
+          {badge && (
+            <span className="data border border-border px-2 py-0.5 text-[11px] font-medium tracking-[0.1em] text-muted uppercase">{badge}</span>
+          )}
+        </span>
+        <h4 className="text-[15px] leading-snug font-semibold tracking-[-0.015em] text-balance">{title}</h4>
+        <p className="line-clamp-3 text-[13px] leading-relaxed text-muted">{body}</p>
+        <span className="data mt-auto inline-flex items-center gap-1.5 pt-1 text-[11px] font-medium tracking-[0.12em] uppercase">
+          {more}
+          <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+        </span>
+      </Link>
+    </li>
   );
 }
 
-export function Features({ t, extra = [] }: { t: Dictionary; extra?: ExtraFeature[] }) {
+export function Features({ t, lang, extra = [] }: { t: Dictionary; lang: Locale; extra?: ExtraFeature[] }) {
   const f = t.features;
 
   return (
@@ -77,98 +69,53 @@ export function Features({ t, extra = [] }: { t: Dictionary; extra?: ExtraFeatur
       <div className="container-x">
         <SectionHeading eyebrow={f.eyebrow} title={f.title} subtitle={f.subtitle} />
 
-        {/* Pillar 1 — Board */}
-        <Group icon={<LayoutGrid className="size-4" aria-hidden />} label={f.groups.board}>
-          {/* The filter is the pillar's headline: the words on one side, the same thing to try by hand on the other */}
-          <article data-reveal className="card overflow-hidden p-6 sm:p-8 md:col-span-2 lg:col-span-6">
-            <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-10">
-              {/* Every lane at once, seen from above — the view a filter gives a dispatcher; the words sit on it */}
-              <div className="relative isolate flex min-h-80 overflow-hidden rounded-2xl border border-border">
-                <Photo
-                  src={photos.interchange}
-                  sizes="(min-width: 1024px) 40vw, 92vw"
-                  position="absolute"
-                  className="inset-0 -z-10"
-                  imgClassName="object-[50%_45%]"
-                >
-                  <span className="absolute inset-0 bg-[linear-gradient(to_top,oklch(0.14_0.03_262/0.94),oklch(0.14_0.03_262/0.72)_46%,oklch(0.14_0.03_262/0.2))]" />
-                </Photo>
-                <div className="relative flex flex-1 flex-col justify-end p-6 sm:p-8">
-                  <span className="grid size-10 place-items-center bg-signal text-white">
-                    <SlidersHorizontal className="size-5" aria-hidden />
-                  </span>
-                  <h4 className="mt-5 text-lg font-semibold tracking-[-0.015em] text-balance text-white sm:text-xl">{f.board.title}</h4>
-                  <p className="mt-2.5 max-w-prose text-[15px] leading-relaxed text-pretty text-white/80">{f.board.body}</p>
-                </div>
-              </div>
-              <FeatureDemo slug="board" t={t} />
-            </div>
-          </article>
+        {SOLUTION_GROUPS.map((group) => {
+          const doors = group.slugs.map((slug) => solutionOf(t, slug)).filter((one) => one.title !== "");
+          if (doors.length === 0) return null;
 
-          {/* Two things worth watching rather than reading, given equal room side by side */}
-          <article data-reveal className="card overflow-hidden p-6 sm:p-8 md:col-span-2 lg:col-span-6">
-            <div className="grid gap-10 lg:grid-cols-2">
-              <div>
-                <FilterLens t={t} />
-                <Lead className="mt-6" icon={<Search className="size-5" aria-hidden />} title={t.filterLens.title} body={t.filterLens.body} />
-              </div>
-              <div>
-                <FeatureDemo slug="map" t={t} />
-                <Lead className="mt-6" icon={<MapPin className="size-5" aria-hidden />} title={f.map.title} body={f.map.body} />
-              </div>
-            </div>
-          </article>
+          return (
+            <Group key={group.key} icon={GROUP_ICONS[group.key]} label={f.groups[group.key]}>
+              {doors.map((one, i) => (
+                <Door
+                  key={one.slug}
+                  lang={lang}
+                  slug={one.slug}
+                  title={one.title}
+                  body={one.body}
+                  badge={one.badge}
+                  icon={one.icon}
+                  more={t.common.learnMore}
+                  i={i}
+                />
+              ))}
+            </Group>
+          );
+        })}
 
-          <Tile icon={<BellRing className="size-5" />} title={f.matching.title} body={f.matching.body} className="lg:col-span-3" d={100}>
-            <FeatureDemo slug="matching" t={t} />
-          </Tile>
-
-          <Tile icon={<ArrowDownUp className="size-5" />} title={f.sort.title} body={f.sort.body} className="lg:col-span-3" d={50}>
-            <FeatureDemo slug="sort" t={t} />
-          </Tile>
-
-        </Group>
-
-        {/* Pillar 2 — Docket */}
-        <Group icon={<Hash className="size-4" aria-hidden />} label={f.groups.docket}>
-          <Tile icon={<Hash className="size-5" />} title={f.docket.title} body={f.docket.body} className="lg:col-span-3">
-            <FeatureDemo slug="docket" t={t} />
-          </Tile>
-
-          <Tile icon={<Bookmark className="size-5" />} title={f.workspace.title} body={f.workspace.body} className="lg:col-span-3" d={80}>
-            <FeatureDemo slug="workspace" t={t} />
-          </Tile>
-
-          <Tile icon={<Ban className="size-5" />} title={f.block.title} body={f.block.body} className="lg:col-span-3">
-            <FeatureDemo slug="block" t={t} />
-          </Tile>
-
-          <Tile icon={<Users className="size-5" />} title={f.teams.title} body={f.teams.body} className="lg:col-span-3" d={80}>
-            <FeatureDemo slug="teams" t={t} />
-          </Tile>
-        </Group>
-
-        {/* Pillar 3 — Community */}
-        <Group icon={<Users className="size-4" aria-hidden />} label={f.groups.community}>
-          <Tile icon={<Search className="size-5" />} title={f.search.title} body={f.search.body} className="lg:col-span-2">
-            <FeatureDemo slug="search" t={t} />
-          </Tile>
-
-          <Tile icon={<Phone className="size-5" />} title={f.contact.title} body={f.contact.body} className="lg:col-span-2" d={60}>
-            <FeatureDemo slug="contact" t={t} />
-          </Tile>
-
-          <Tile icon={<MessagesSquare className="size-5" />} title={f.forum.title} body={f.forum.body} badge={f.forum.badge} className="md:col-span-2 lg:col-span-2" d={120}>
-            <FeatureDemo slug="forum" t={t} />
-          </Tile>
-        </Group>
-
+        {/* Cards added in the panel. They have no page of their own yet, so they are read where they stand. */}
         {extra.length > 0 && (
-          <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
-            {extra.map((card, index) => (
-              <ExtraCard key={card.slug} card={card} index={index} />
+          <ul className="mt-12 grid border-t border-border-strong sm:grid-cols-2 lg:grid-cols-4">
+            {extra.map((card, i) => (
+              <li
+                key={card.slug}
+                data-reveal
+                style={delay(i * 60)}
+                className="flex flex-col gap-3 border-b border-border p-5 sm:p-6 sm:odd:border-r lg:[&:not(:nth-child(4n))]:border-r"
+              >
+                {card.image && (
+                  /* eslint-disable-next-line @next/next/no-img-element -- uploaded in the panel, served from the API host */
+                  <img src={card.image} alt="" loading="lazy" className="h-28 w-full border border-border object-cover dark:brightness-[0.8]" />
+                )}
+                <span className="flex items-center justify-between gap-2">
+                  <h4 className="text-[15px] leading-snug font-semibold tracking-[-0.015em] text-balance">{card.title}</h4>
+                  {card.badge && (
+                    <span className="data shrink-0 border border-border px-2 py-0.5 text-[11px] font-medium tracking-[0.1em] text-muted uppercase">{card.badge}</span>
+                  )}
+                </span>
+                <p className="text-[13px] leading-relaxed text-muted">{card.body}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </div>
     </section>
