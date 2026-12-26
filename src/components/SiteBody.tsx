@@ -53,6 +53,7 @@ export function SiteBody({ t, lang, sections, extraFeatures }: {
         announce={t.announce}
         solutionsLabel={t.solutions.navLabel}
         solutions={solutionsOf(t).map(({ slug, title, icon }) => ({ slug, title, icon }))}
+        sections={sections}
         // The header lies over whatever the page opens with. When that is the hero it is a photograph, and
         // the header has to be lit for it; an admin who drags another section to the top turns this off by
         // doing so, with nothing else to remember.

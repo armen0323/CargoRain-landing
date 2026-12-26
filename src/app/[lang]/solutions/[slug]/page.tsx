@@ -37,7 +37,7 @@ export default async function SolutionPage({ params }: PageProps<"/[lang]/soluti
   const { lang, slug } = await params;
   if (!hasLocale(lang) || !isSolutionSlug(slug)) notFound();
 
-  const { t } = await getSiteContent(lang);
+  const { t, sections } = await getSiteContent(lang);
   const s = t.solutions;
   const solution = solutionOf(t, slug);
   if (!solution.title) notFound();
@@ -45,7 +45,7 @@ export default async function SolutionPage({ params }: PageProps<"/[lang]/soluti
   const others = solutionsOf(t).filter((item) => item.slug !== slug).slice(0, 3);
 
   return (
-    <PageShell t={t} lang={lang}>
+    <PageShell t={t} lang={lang} sections={sections}>
       <article>
         <header className="pb-10 sm:pb-14">
           <div className="container-x">

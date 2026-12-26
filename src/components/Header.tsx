@@ -17,6 +17,8 @@ type Props = { lang: Locale; nav: Dictionary["nav"]; common: Dictionary["common"
   solutions: { slug: string; title: string; icon: string }[];
   /** Whether the page opens with a photograph the header has to be legible over */
   onPhoto?: boolean;
+  /** The blocks the home page shows, in order: a menu entry is offered only for a block that is there */
+  sections: string[];
 };
 
 export function ThemeToggle({ common }: { common: Dictionary["common"] }) {
@@ -100,7 +102,7 @@ export function LangSwitcher({ lang, label, className }: { lang: Locale; label: 
   );
 }
 
-export function Header({ lang, nav, common, announce, solutionsLabel, solutions, onPhoto = false }: Props) {
+export function Header({ lang, nav, common, announce, solutionsLabel, solutions, sections, onPhoto = false }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -118,12 +120,18 @@ export function Header({ lang, nav, common, announce, solutionsLabel, solutions,
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  // Absolute, not bare fragments: the header is on every page now, and "#how" from /contact goes nowhere.
-  // The solutions are a menu of their own, between these two.
-  const before = [{ href: `/${lang}#how`, label: nav.howItWorks }];
+  /*
+   * Absolute, not bare fragments: the header is on every page now, and "#how" from /contact goes nowhere.
+   * The solutions are a menu of their own, between these two.
+   *
+   * A link is offered only when its block is on the home page. Hiding Pricing in the panel used to leave
+   * its menu entry behind, pointing at an anchor that no longer existed.
+   */
+  const onPage = (key: string) => sections.includes(key);
+  const before = onPage("how") ? [{ href: `/${lang}#how`, label: nav.howItWorks }] : [];
   const after = [
-    { href: `/${lang}#pricing`, label: nav.pricing },
-    { href: `/${lang}#faq`, label: nav.faq },
+    ...(onPage("pricing") ? [{ href: `/${lang}#pricing`, label: nav.pricing }] : []),
+    ...(onPage("faq") ? [{ href: `/${lang}#faq`, label: nav.faq }] : []),
     { href: `/${lang}/contact`, label: nav.contact },
   ];
   const [menu, setMenu] = useState(false);
@@ -133,7 +141,7 @@ export function Header({ lang, nav, common, announce, solutionsLabel, solutions,
   const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
   const navRef = useRef<HTMLElement>(null);
   useEffect(() => {
-    const ids = ["how", "pricing", "faq"];
+    const ids = ["how", "pricing", "faq"].filter((id) => sections.includes(id));
     const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
     if (!els.length || !("IntersectionObserver" in window)) return;
     const visible = new Map<string, boolean>();
@@ -146,7 +154,7 @@ export function Header({ lang, nav, common, announce, solutionsLabel, solutions,
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [sections]);
   useEffect(() => {
     const measure = () => {
       const el = active ? navRef.current?.querySelector<HTMLElement>(`a[href="/${lang}#${active}"]`) : null;

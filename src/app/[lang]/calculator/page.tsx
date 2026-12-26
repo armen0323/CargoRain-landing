@@ -19,10 +19,10 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/calculator
 export default async function CalculatorPage({ params }: PageProps<"/[lang]/calculator">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const { t } = await getSiteContent(lang);
+  const { t, sections } = await getSiteContent(lang);
 
   return (
-    <PageShell t={t} lang={lang}>
+    <PageShell t={t} lang={lang} sections={sections}>
       <Calculator t={t} lang={lang} />
     </PageShell>
   );

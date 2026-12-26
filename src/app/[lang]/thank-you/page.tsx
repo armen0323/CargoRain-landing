@@ -19,10 +19,10 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/thank-you"
 export default async function ThankYouPage({ params }: PageProps<"/[lang]/thank-you">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const { t } = await getSiteContent(lang);
+  const { t, sections } = await getSiteContent(lang);
 
   return (
-    <PageShell t={t} lang={lang}>
+    <PageShell t={t} lang={lang} sections={sections}>
       <section className="py-20 sm:py-28">
         <div className="container-x">
           <div data-reveal className="mx-auto max-w-xl text-center">

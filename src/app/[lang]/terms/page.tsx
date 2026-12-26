@@ -16,11 +16,11 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/terms">) {
 export default async function LegalPage({ params }: PageProps<"/[lang]/terms">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const { t } = await getSiteContent(lang);
+  const { t, sections } = await getSiteContent(lang);
   const doc = t.terms;
 
   return (
-    <PageShell t={t} lang={lang}>
+    <PageShell t={t} lang={lang} sections={sections}>
       <section className="py-14 sm:py-20">
         <div className="container-x">
           <div data-reveal className="mx-auto max-w-2xl">

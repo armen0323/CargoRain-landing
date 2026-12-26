@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/contact">)
 export default async function ContactPage({ params }: PageProps<"/[lang]/contact"> ) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const { t } = await getSiteContent(lang);
+  const { t, sections } = await getSiteContent(lang);
   const c = t.contactPage;
 
   /* Only the channels an admin filled in, and each one is a link: a row you cannot act on is decoration. */
@@ -29,7 +29,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   ].filter(Boolean) as { icon: typeof Phone; label: string; value: string; href: string }[];
 
   return (
-    <PageShell t={t} lang={lang}>
+    <PageShell t={t} lang={lang} sections={sections}>
       <section className="pb-20 sm:pb-28">
         <div className="container-x">
           {/*

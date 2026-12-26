@@ -20,11 +20,11 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/solutions"
 export default async function SolutionsPage({ params }: PageProps<"/[lang]/solutions">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const { t } = await getSiteContent(lang);
+  const { t, sections } = await getSiteContent(lang);
   const solutions = solutionsOf(t);
 
   return (
-    <PageShell t={t} lang={lang}>
+    <PageShell t={t} lang={lang} sections={sections}>
       <section className="py-10 sm:py-14">
         <div className="container-x">
           <PageHeading title={t.solutions.title} subtitle={t.solutions.subtitle} />

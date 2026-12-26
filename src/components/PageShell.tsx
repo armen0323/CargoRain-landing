@@ -12,7 +12,7 @@ import type { Dictionary } from "@/i18n/get-dictionary";
  * The floating contact widget is deliberately left out. On /contact it would offer a second way to do the
  * thing the page is already asking for, and two asks in one screen weaken each other.
  */
-export function PageShell({ t, lang, children }: { t: Dictionary; lang: Locale; children: ReactNode }) {
+export function PageShell({ t, lang, sections, children }: { t: Dictionary; lang: Locale; sections: string[]; children: ReactNode }) {
   return (
     <>
       <a href="#main" className="sr-only z-[60] rounded-sm bg-brand px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
@@ -25,6 +25,7 @@ export function PageShell({ t, lang, children }: { t: Dictionary; lang: Locale; 
         announce={t.announce}
         solutionsLabel={t.solutions.navLabel}
         solutions={solutionsOf(t).map(({ slug, title, icon }) => ({ slug, title, icon }))}
+        sections={sections}
       />
       <main id="main" className="pt-24 sm:pt-28">{children}</main>
       <Footer t={t} lang={lang} />
