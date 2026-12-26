@@ -27,8 +27,9 @@ export function Solution({ t }: { t: Dictionary }) {
                 key={p.title}
                 data-reveal
                 style={delay(i * 110)}
-                className="group border-b border-border py-7 lg:border-r lg:border-b-0 lg:px-7 lg:first:pl-0 lg:last:border-r-0"
+                className="group flex flex-col border-b border-border py-7 lg:border-r lg:border-b-0 lg:px-7 lg:first:pl-0 lg:last:border-r-0"
               >
+                <div className="flex-1">
                 <div className="flex items-center justify-between">
                   <span className="grid size-9 place-items-center border border-border-strong text-foreground transition-colors group-hover:bg-foreground group-hover:text-background">
                     <Icon className="size-4" aria-hidden />
@@ -50,15 +51,18 @@ export function Solution({ t }: { t: Dictionary }) {
                     </li>
                   ))}
                 </ul>
+                </div>
                 {p.image && (
-                  /* eslint-disable-next-line @next/next/no-img-element -- the photo is uploaded in the panel and served
-                     from whichever host the API runs on, which next/image would need listed at build time */
-                  <img
-                    src={p.image}
-                    alt=""
-                    loading="lazy"
-                    className="mt-7 aspect-[16/10] w-full rounded-card border border-border object-cover dark:brightness-[0.8] dark:saturate-[0.9]"
-                  />
+                  <div className="mt-7 border-t border-border pt-7">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- the photo is uploaded in the panel and served
+                        from whichever host the API runs on, which next/image would need listed at build time */}
+                    <img
+                      src={p.image}
+                      alt=""
+                      loading="lazy"
+                      className="h-[200px] w-full object-cover dark:brightness-[0.8] dark:saturate-[0.9]"
+                    />
+                  </div>
                 )}
               </article>
             );
