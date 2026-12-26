@@ -148,22 +148,28 @@ export function Problem({ t }: { t: Dictionary }) {
 
         {/* The two readings of that day, facing each other across one rule */}
         <div className="mt-5 grid gap-x-10 border-t border-border pt-4 sm:grid-cols-2">
-          <ul>
+          <div>
+            <p className="mb-1.5 text-[11px] font-bold tracking-wider text-danger uppercase">{p.beforeLabel}</p>
+            <ul>
             {p.before.map((item) => (
               <li key={item} className="flex gap-2.5 py-1 text-[13px] text-muted">
                 <X className="mt-0.5 size-3.5 shrink-0 text-danger" strokeWidth={3} aria-hidden />
                 <span className="line-through decoration-border-strong/40">{item}</span>
               </li>
             ))}
-          </ul>
-          <ul className="sm:border-l sm:border-border sm:pl-10">
+            </ul>
+          </div>
+          <div className="mt-4 sm:mt-0 sm:border-l sm:border-border sm:pl-10">
+            <p className="mb-1.5 text-[11px] font-bold tracking-wider uppercase">{p.afterLabel}</p>
+            <ul>
             {p.after.map((item) => (
               <li key={item} className="flex gap-2.5 py-1 text-[13px]">
                 <Check className="mt-0.5 size-3.5 shrink-0 text-accent" strokeWidth={3} aria-hidden />
                 {item}
               </li>
             ))}
-          </ul>
+            </ul>
+          </div>
         </div>
       </div>
     </section>

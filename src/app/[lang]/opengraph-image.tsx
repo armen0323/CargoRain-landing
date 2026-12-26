@@ -1,8 +1,23 @@
 import { ImageResponse } from "next/og";
+import { defaultLocale, hasLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
 
-export const alt = "CargoRain — All-in-one platform for 3PL companies";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+/**
+ * The share card's alt text, in the visitor's language.
+ *
+ * A plain `export const alt` can only be one string, and this route serves three languages - so the
+ * description a screen reader or a slow connection gets came out English on every page, while the panel
+ * carried a translated one nobody used. `generateImageMetadata` gets the params, so it can read the right
+ * dictionary. One image, so one entry.
+ */
+export async function generateImageMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  const dict = await getDictionary(hasLocale(lang) ? lang : defaultLocale);
+  return [{ id: "og", alt: dict.meta.ogAlt, size, contentType }];
+}
 
 export default function OpengraphImage() {
   return new ImageResponse(
