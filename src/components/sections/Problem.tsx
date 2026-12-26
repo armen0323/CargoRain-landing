@@ -75,8 +75,25 @@ export function Problem({ t }: { t: Dictionary }) {
               </p>
             </div>
 
-            {/* The same day, on the board */}
-            <div className="flex min-h-0 flex-col rounded-card border border-white/20 bg-surface/95 p-3 shadow-lift backdrop-blur-sm" aria-hidden>
+            {/* The arrow out of the noise and into the board */}
+            <svg
+              aria-hidden
+              viewBox="0 0 120 60"
+              className="pointer-events-none absolute bottom-7 left-[40%] hidden h-9 w-20 text-white drop-shadow-[0_2px_3px_rgba(0,0,0,0.5)] sm:block"
+            >
+              <path d="M4 44C30 44 44 14 86 14" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+              <path d="M74 5l14 9-14 10" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+
+            {/*
+             * The same day, on the board. It is laid over the photo and runs off the right and the bottom of
+             * the frame, the way a screen held up in front of a photograph would: the picture stays a picture,
+             * and the board is plainly the thing on top of it.
+             */}
+            <div
+              className="relative flex min-h-0 flex-col rounded-card border border-white/25 bg-surface/95 p-3 shadow-lift backdrop-blur-sm sm:-mr-9 sm:-mb-9 sm:mt-1 sm:ml-6 sm:origin-right sm:[transform:perspective(1400px)_rotateY(-5deg)]"
+              aria-hidden
+            >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex w-fit rounded-sm bg-foreground px-2.5 py-1 text-[11px] font-bold tracking-wider whitespace-nowrap text-background uppercase">
                   {p.afterLabel}
