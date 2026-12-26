@@ -85,5 +85,5 @@ export function LiveEdits({ lang, children }: { lang: Locale; children: ReactNod
   // The server's page stays on screen until both the words and the page's own code are here: swapping it for
   // a blank one, even for an instant, is the flicker this whole approach exists to avoid.
   if (!content || !Body) return children;
-  return <Body t={content.t} lang={lang} sections={content.sections} extraFeatures={content.extraFeatures} />;
+  return <Body t={content.t} lang={lang} sections={content.sections} />;
 }

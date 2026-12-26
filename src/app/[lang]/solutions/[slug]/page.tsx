@@ -7,17 +7,23 @@ import { hasLocale, locales } from "@/i18n/config";
 import { pageMetadata } from "@/lib/pageMeta";
 import { FeatureDemo, hasFeatureDemo } from "@/components/sections/FeatureDemo";
 import { getSiteContent } from "@/lib/siteContent";
-import { isSolutionSlug, SOLUTION_SLUGS, solutionOf, solutionsOf } from "@/lib/solutions";
+import { SOLUTION_SLUGS, solutionOf, solutionsOf } from "@/lib/solutions";
 
+/**
+ * The eleven the site ships with are built ahead of time; a solution added in the panel is rendered the
+ * first time somebody asks for it, which is what `dynamicParams` does by default. Listing it here would
+ * mean a deploy for every card, which is the thing the panel exists to avoid.
+ */
 export function generateStaticParams() {
   return locales.flatMap((lang) => SOLUTION_SLUGS.map((slug) => ({ lang, slug })));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/solutions/[slug]">) {
   const { lang, slug } = await params;
-  if (!hasLocale(lang) || !isSolutionSlug(slug)) return {};
+  if (!hasLocale(lang)) return {};
   const { t } = await getSiteContent(lang);
   const solution = solutionOf(t, slug);
+  if (!solution.title) return {};
   return pageMetadata({
     lang,
     path: `/solutions/${slug}`,
@@ -36,7 +42,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/solutions/
  */
 export default async function SolutionPage({ params }: PageProps<"/[lang]/solutions/[slug]">) {
   const { lang, slug } = await params;
-  if (!hasLocale(lang) || !isSolutionSlug(slug)) notFound();
+  if (!hasLocale(lang)) notFound();
 
   const { t, sections } = await getSiteContent(lang);
   const s = t.solutions;

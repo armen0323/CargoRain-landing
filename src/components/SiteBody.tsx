@@ -6,7 +6,6 @@ import { MotionLevel } from "@/components/MotionLevel";
 import { RevealObserver } from "@/components/RevealObserver";
 import { EarlyAccess, Faq, Footer } from "@/components/sections/Closing";
 import { Calculator } from "@/components/sections/Calculator";
-import { Features } from "@/components/sections/Features";
 import { Hero } from "@/components/sections/Hero";
 import { HeroAnimation } from "@/components/sections/HeroAnimation";
 import { HowItWorks } from "@/components/sections/HowItWorks";
@@ -22,7 +21,6 @@ import { appearanceCss } from "@/lib/appearance";
 import { SiteAppearance } from "@/components/SiteAppearance";
 import { solutionsOf } from "@/lib/solutions";
 import type { Dictionary } from "@/i18n/get-dictionary";
-import type { FeatureCard } from "@/lib/landingMerge";
 
 /**
  * The page itself: the header, the sections an admin arranged, and the footer.
@@ -31,11 +29,10 @@ import type { FeatureCard } from "@/lib/landingMerge";
  * server and the editor's preview in the browser. That is the point of it being here rather than in page.tsx:
  * a preview built from a second implementation would drift, and an editor would be shown a lie.
  */
-export function SiteBody({ t, lang, sections, extraFeatures }: {
+export function SiteBody({ t, lang, sections }: {
   t: Dictionary;
   lang: Locale;
   sections: string[];
-  extraFeatures: FeatureCard[];
 }) {
   return (
     <>
@@ -66,7 +63,7 @@ export function SiteBody({ t, lang, sections, extraFeatures }: {
                 A marker rather than an id on the section itself: the sections are a dozen separate
                 components, and a zero-height sibling costs them nothing and cannot disturb their layout. */}
             <span data-section={key} aria-hidden className="block h-0 scroll-mt-24" />
-            <Section name={key} t={t} lang={lang} extraFeatures={extraFeatures} />
+            <Section name={key} t={t} lang={lang} />
           </Fragment>
         ))}
       </main>
@@ -85,11 +82,10 @@ export function SiteBody({ t, lang, sections, extraFeatures }: {
  * choice; a key this release has no component for is skipped rather than breaking the page, so the panel and
  * the site can be deployed in either order.
  */
-function Section({ name, t, lang, extraFeatures }: {
+function Section({ name, t, lang }: {
   name: string;
   t: Dictionary;
   lang: Locale;
-  extraFeatures: FeatureCard[];
 }): ReactNode {
   switch (name) {
     case "hero":
@@ -107,8 +103,6 @@ function Section({ name, t, lang, extraFeatures }: {
       return <Problem t={t} />;
     case "solution":
       return <Solution t={t} />;
-    case "features":
-      return <Features t={t} lang={lang} extra={extraFeatures} />;
     case "film":
       return <ProductFilm t={t} />;
     case "how":

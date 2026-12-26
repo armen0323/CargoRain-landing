@@ -9,7 +9,7 @@ import { getSiteContent } from "@/lib/siteContent";
 export default async function Page({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const { t, sections, extraFeatures } = await getSiteContent(lang);
+  const { t, sections } = await getSiteContent(lang);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -35,7 +35,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
       {/* Ordinary visits render the body below on the server and LiveEdits never does anything. In the admin
           panel's preview pane it takes over, rebuilding the page from words that have not been saved. */}
       <LiveEdits lang={lang}>
-        <SiteBody t={t} lang={lang} sections={sections} extraFeatures={extraFeatures} />
+        <SiteBody t={t} lang={lang} sections={sections} />
       </LiveEdits>
       <Analytics t={t.consent} lang={lang} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />

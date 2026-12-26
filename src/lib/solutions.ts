@@ -22,7 +22,12 @@ export const SOLUTION_GROUPS: { key: "board" | "docket" | "community"; slugs: So
   { key: "community", slugs: ["search", "contact", "forum"] },
 ];
 
-export const isSolutionSlug = (value: string): value is SolutionSlug =>
+/**
+ * Whether this is one of the eleven the site ships with. A card added in the panel is a solution too and
+ * has a page of its own: what makes that page real is a title written on the card, not a name in this
+ * file, so a page asks the content rather than this list.
+ */
+export const isBuiltInSolution = (value: string): value is SolutionSlug =>
   (SOLUTION_SLUGS as readonly string[]).includes(value);
 
 /** What a solution's page is built from. Everything past the title and the body is optional. */
@@ -57,13 +62,13 @@ const str = (source: Record<string, unknown>, key: string): string =>
  * eleven slugs times six fields times three languages of empty strings would be a hundred and ninety-eight
  * lines that say nothing. They are read loosely here instead, and a field nobody has written is "".
  */
-export function solutionOf(t: Dictionary, slug: SolutionSlug): Solution {
+export function solutionOf(t: Dictionary, slug: string): Solution {
   const features = t.features as unknown as Record<string, unknown>;
   const card = isRecord(features[slug]) ? features[slug] : {};
   const points = Array.isArray(card.points) ? card.points.filter((p): p is string => typeof p === "string") : [];
 
   return {
-    slug,
+    slug: slug as SolutionSlug,
     title: str(card, "title"),
     body: str(card, "body"),
     badge: str(card, "badge"),
@@ -81,5 +86,23 @@ export function solutionOf(t: Dictionary, slug: SolutionSlug): Solution {
 }
 
 /** Every solution that has a name, in menu order. One whose title an admin cleared is left out. */
-export const solutionsOf = (t: Dictionary): Solution[] =>
-  SOLUTION_SLUGS.map((slug) => solutionOf(t, slug)).filter((solution) => solution.title !== "");
+/**
+ * Every solution the site can show: the eleven it ships with, then whatever the panel has added.
+ *
+ * The added ones are found in the content rather than passed in. Each card the API sends carries its code
+ * name, and the merge files every card under that name, so a key here with a `slug` on it is a card -
+ * nothing the dictionary ships with has one. The eleven come from the list above all the same, so the menu
+ * is still there on a page rendered while the API is unreachable.
+ */
+export const solutionsOf = (t: Dictionary): Solution[] => {
+  const features = t.features as unknown as Record<string, unknown>;
+  const built = new Set<string>(SOLUTION_SLUGS);
+  const added = Object.keys(features).filter((key) => {
+    const card = features[key];
+    return !built.has(key) && isRecord(card) && typeof card.slug === "string";
+  });
+
+  return [...SOLUTION_SLUGS, ...added]
+    .map((slug) => solutionOf(t, slug))
+    .filter((solution) => solution.title !== "");
+};
