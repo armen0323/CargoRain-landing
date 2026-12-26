@@ -31,6 +31,18 @@ const SCREEN = {
  * same way. The cards keep their app icons, their group names and their unread badges; what they are
  * saying is ours, and stays editable.
  */
+/**
+ * The unread badges. The poster paints five that add up to 236, which is not what a dispatcher's morning
+ * looks like; ours sit on top of them and add up past a thousand, which is what the count below says.
+ */
+const BADGES = [
+  { x: "22.91%", y: "20.46%", n: "412" },
+  { x: "19.89%", y: "33.32%", n: "287" },
+  { x: "17.76%", y: "44.95%", n: "164" },
+  { x: "55.50%", y: "20.40%", n: "93" },
+  { x: "57.78%", y: "32.31%", n: "58" },
+];
+
 const CHATS = [
   { left: "9.5%", top: "24.5%", width: "11.3%" },
   { left: "6.2%", top: "36.5%", width: "13.9%" },
@@ -76,13 +88,25 @@ export function Problem({ t }: { t: Dictionary }) {
             </span>
           ))}
 
+          {/* How many are waiting in each */}
+          {BADGES.map((b) => (
+            <span
+              key={b.n}
+              aria-hidden
+              className="absolute flex h-[3.2%] min-w-[2.3%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#e8394a] px-[0.45cqw] text-[clamp(6px,0.8cqw,13px)] leading-none font-bold text-white shadow-[0_0.1cqw_0.35cqw_rgba(130,20,32,0.4)] [filter:blur(0.25px)]"
+              style={{ left: b.x, top: b.y }}
+            >
+              {b.n}
+            </span>
+          ))}
+
           {/* How much of it is waiting */}
           <p
             aria-hidden
             className="absolute flex items-baseline gap-[0.6cqw] text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]"
             style={{ left: "8.3%", top: "55%" }}
           >
-            <span className="data text-[clamp(13px,2.2cqw,34px)] leading-none font-bold tabular-nums">236</span>
+            <span className="data text-[clamp(13px,2.2cqw,34px)] leading-none font-bold tabular-nums">999+</span>
             <span className="text-[clamp(7px,0.95cqw,15px)] leading-none">{p.unread}</span>
           </p>
 
