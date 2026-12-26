@@ -60,13 +60,27 @@ const NAMES = ["Արամ", "Сергей", "Լիլիթ", "Гор", "Anna", "Да
 const GROUPS = ["Cargo · Group", "Ֆուռաներ ՀՀ", "Грузы Кавказ", "Logistics AM", "Բեռներ 24/7", "Перевозки ЕАЭС"];
 
 type CityKey = "yer" | "tbs" | "gyu" | "bat" | "ara" | "pot";
-/** The board rows: from, to, tonnes, body type, price, and whether it matches the filter. */
-const CARDS: [CityKey, CityKey, number, number, string, boolean][] = [
-  ["yer", "tbs", 20, 0, "$1,200", true],
-  ["gyu", "bat", 12, 1, "$950", false],
-  ["yer", "tbs", 18, 0, "$1,100", true],
-  ["ara", "pot", 22, 0, "$1,400", false],
-  ["yer", "tbs", 20, 2, "$1,250", true],
+/** The country the app prints after each city. */
+const COUNTRY: Record<CityKey, string> = { yer: "AM", gyu: "AM", ara: "AM", tbs: "GE", bat: "GE", pot: "GE" };
+/**
+ * The board rows. They carry what the app's own card carries - when it went up and for which day, the route
+ * with its countries, the price, the sizes, and whose load it is - because a visitor who has the app open
+ * has to recognise this row as the one they already read.
+ */
+type Row = {
+  from: CityKey; to: CityKey;
+  /** Days since it went up, and the day it is wanted for */
+  posted: number; date: string;
+  volume: number; /** kilograms, as the app shows them */ weight: number;
+  /** Index into the three body types */ body: number;
+  load: "FTL" | "LTL"; distance: number; price: string; company: string;
+  /** Whether it survives the filter */ match: boolean;
+};
+const CARDS: Row[] = [
+  { from: "yer", to: "tbs", posted: 1, date: "28.12", volume: 86, weight: 20000, body: 0, load: "FTL", distance: 277, price: "$1,200", company: "Vector Trans", match: true },
+  { from: "gyu", to: "bat", posted: 6, date: "26.12", volume: 45, weight: 12000, body: 1, load: "LTL", distance: 380, price: "$950", company: "Meridian Cargo", match: false },
+  { from: "yer", to: "tbs", posted: 2, date: "27.12", volume: 72, weight: 18000, body: 0, load: "FTL", distance: 277, price: "$1,100", company: "Northline Logistics", match: true },
+  { from: "yer", to: "tbs", posted: 3, date: "29.12", volume: 90, weight: 20000, body: 2, load: "FTL", distance: 277, price: "$1,250", company: "Delta Freight", match: true },
 ];
 /*
  * The map panel, on real geography.
@@ -78,18 +92,18 @@ const CARDS: [CityKey, CityKey, number, number, string, boolean][] = [
  *
  * The window is framed on Armenia itself, and Armenia's own border is drawn over the base map, because the
  * base maps carry no country lines: without it a close view is just pale land and the country cannot be
- * told apart. The phone covers the right of the panel from x=168, so the country is centred in the strip
+ * told apart. The phone covers the right of the panel from x=226, so the country is centred in the strip
  * that stays visible. Batumi and Poti fall outside that frame and are left off the map - they still ride
  * the board rows, where they belong.
  */
-const PANEL_W = 340;
+const PANEL_W = 410;
 const PANEL_H = 424;
 /** The middle of Armenia, in projection units: the frame is hung on it. */
 const ARMENIA_MID = { x: 396.95, y: 512.15 };
 /** Panel pixels per projection unit. Equal in both axes, so nothing is stretched. */
-const MAP_SCALE = 2.8;
+const MAP_SCALE = 3.8;
 /** The part of the panel the phone does not cover. */
-const VISIBLE_W = 168;
+const VISIBLE_W = 226;
 /** The slice of the projection the panel shows, in projection units. */
 const WINDOW = {
   x: ARMENIA_MID.x - VISIBLE_W / 2 / MAP_SCALE,
@@ -131,42 +145,23 @@ const BASEMAP = (() => {
 })();
 
 /**
- * The glyph on a board row. It used to be two coloured rectangles stacked by hand into something
- * truck-shaped; this is the same truck the rest of the site draws (lucide), so the rows read as the
- * app's own cards rather than as a sketch of them.
+ * The marks the row is drawn with: the same lucide icons the app's own card uses, and the ringed dot it
+ * draws by hand for the place a load starts from.
  */
-const ROW_ICON =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-  '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>' +
-  '<path d="M15 18H9"/>' +
-  '<path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>' +
-  '<circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>';
+const stroke = (viewBox: string, d: string) =>
+  `<svg viewBox="${viewBox}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const CLOCK_ICON = stroke("0 0 24 24", '<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/>');
+const CAL_ICON = stroke("0 0 24 24", '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/>');
+const DOT_ICON = stroke("0 0 16 16", '<circle cx="8" cy="8" r="3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/>');
+const PIN_ICON = stroke("0 0 24 24", '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="2.8"/>');
+/** Thousands split by a space, the way the app prints them. */
+const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
-/**
- * The phone's screen, drawn as an iPhone lock screen: the island with the status icons beside it, the
- * padlock, the date above the clock, and at the foot the torch and camera buttons with the home bar.
- * Everything but the notification is furniture - it is there so the notification is read as one that
- * arrived on a real phone.
- */
-const STATUS_ICONS =
-  '<div class="bar">' +
-  '<svg viewBox="0 0 17 11" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.7" y="5" width="3" height="6" rx="1"/>' +
-  '<rect x="9.4" y="2.6" width="3" height="8.4" rx="1"/><rect x="14.1" y="0" width="3" height="11" rx="1"/></svg>' +
-  '<svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">' +
-  '<path d="M1 4.1a10.5 10.5 0 0 1 14 0"/><path d="M3.6 7a6.8 6.8 0 0 1 8.8 0"/><path d="M6.3 9.7a3 3 0 0 1 3.4 0"/></svg>' +
-  '<svg viewBox="0 0 25 12" aria-hidden="true"><rect x="0.6" y="0.6" width="20" height="10.8" rx="3.1" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.1"/>' +
-  '<rect x="2.3" y="2.3" width="14" height="7.4" rx="1.9"/><path d="M22.4 4.1a2.4 2.4 0 0 1 0 3.8z" fill-opacity="0.5"/></svg>' +
-  '</div>';
-const LOCK_ICON =
-  '<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-  '<rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+/** The foot of the lock screen: the two buttons iOS keeps there, and the home bar. */
 const DOCK =
   '<div class="dock">' +
-  '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-  '<path d="M9 3h6v4l-1.5 2v12h-3V9L9 7z"/></svg></span>' +
-  '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-  '<path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.3l1.4-2h7.6l1.4 2h2.3A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/>' +
-  '<circle cx="12" cy="13" r="3.4"/></svg></span>' +
+  '<span>' + stroke("0 0 24 24", '<path d="M9 3h6v4l-1.5 2v12h-3V9L9 7z"/>') + '</span>' +
+  '<span>' + stroke("0 0 24 24", '<path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.3l1.4-2h7.6l1.4 2h2.3A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.4"/>') + '</span>' +
   '</div><div class="home"></div>';
 
 /* ---------- maths ---------- */
@@ -304,19 +299,27 @@ export function HeroAnimation({ t }: { t: Dictionary }) {
     const chipEls = [...app.querySelectorAll<HTMLElement>(".chip")];
     const count = app.querySelector<HTMLElement>(".count")!;
 
-    const rowHtml = (c: (typeof CARDS)[number]) =>
-      `<div class="truck">${ROW_ICON}</div><div><div class="route">${esc(city[c[0]])} → ${esc(city[c[1]])}</div>` +
-      `<div class="meta">${c[2]} ${esc(unit)} · ${esc(body[c[3]])}</div></div><div class="price">${esc(c[4])}</div>`;
-    const cards: Card[] = CARDS.map((c, i) => {
-      const e = add("abs card" + (i === 0 ? " hl" : ""), rowHtml(c), app);
+    const place = (k: CityKey) => `${esc(city[k])}, ${COUNTRY[k]}`;
+    const rowHtml = (r: Row) =>
+      `<div class="rail"><span>${CLOCK_ICON}<i>${r.posted}${esc(t.common.days)}</i></span>` +
+      `<span>${CAL_ICON}<i>${r.date}</i></span></div>` +
+      `<div class="body"><div class="head"><div class="route">` +
+      `<p>${DOT_ICON}<span>${place(r.from)}</span></p><span class="link"></span>` +
+      `<p>${PIN_ICON}<span>${place(r.to)}</span></p></div>` +
+      `<div class="pr"><div class="price">${esc(r.price)}</div></div></div>` +
+      `<div class="meta">${r.volume}${esc(t.common.m3)} · ${fmt(r.weight)}${esc(t.common.kg)} · ` +
+      `${esc(body[r.body])} · ${r.load} · ${fmt(r.distance)}${esc(t.common.km)}</div>` +
+      `<div class="co">${esc(r.company)}</div></div>`;
+    const cards: Card[] = CARDS.map((r, i) => {
+      const e = add("abs card" + (i === 0 ? " hl" : ""), rowHtml(r), app);
       let tag: HTMLElement | null = null;
-      if (c[5]) {
+      if (r.match) {
         tag = document.createElement("span");
         tag.className = "tag";
         tag.textContent = a.match;
-        e.querySelector(".route")!.appendChild(tag);
+        e.querySelector(".pr")!.appendChild(tag);
       }
-      return { e, match: c[5], tag };
+      return { e, match: r.match, tag };
     });
 
     const map = add(
@@ -342,19 +345,15 @@ export function HeroAnimation({ t }: { t: Dictionary }) {
     const routeLen = route.getTotalLength();
     route.style.strokeDasharray = `${routeLen}`;
 
-    const core = add(
-      "abs core",
-      `<div class="truck">${ROW_ICON}</div><div><div class="route">${esc(city.yer)} → ${esc(city.tbs)}</div>` +
-        `<div class="meta">20 ${esc(unit)} · ${esc(body[0])}</div></div><div class="price">$1,200</div>`,
-    );
+    const core = add("abs core", rowHtml(CARDS[0]));
 
     const phone = add(
       "abs phone",
-      `<div class="screen"><div class="notch"></div>${STATUS_ICONS}${LOCK_ICON}` +
+      `<div class="screen"><div class="notch"></div>` +
         `<div class="date">${esc(a.date)}</div><div class="time">09:41</div>` +
         `<div class="push"><div class="push-app"><img src="/brand-mark.png" alt="" width="18" height="18"/>CargoRain<span>${esc(t.hero.now)}</span></div>` +
         `<div class="push-t">${esc(a.push)}</div>` +
-        `<div class="push-b">${esc(city.yer)} → ${esc(city.tbs)} · 20 ${esc(unit)} · $1,200</div></div>${DOCK}</div>`,
+        `<div class="push-b">${esc(city.yer)} → ${esc(city.tbs)} · $1,200</div></div>${DOCK}</div>`,
     );
     const push = phone.querySelector<HTMLElement>(".push")!;
     const cta = add("abs cta", `<span>${esc(t.common.getDocket)}</span>`);
@@ -411,10 +410,10 @@ export function HeroAnimation({ t }: { t: Dictionary }) {
       set(glow, (g > 0 ? 1 : 0) * (1 - gOut), `scale(${easeOut(g) * 46 + Math.sin(time * 9) * 2})`);
       const born = back(P(time, 4.75, 5.3));
       const mv = easeInOut(P(time, 5.75, 6.6));
-      core.style.left = `${lerp(CX - 155, 50, mv)}px`;
-      core.style.top = `${lerp(CY - 36, 200, mv)}px`;
-      core.style.width = `${lerp(310, 500, mv)}px`;
-      core.style.height = `${lerp(72, 62, mv)}px`;
+      core.style.left = `${lerp(CX - 190, 50, mv)}px`;
+      core.style.top = `${lerp(CY - 48, 188, mv)}px`;
+      core.style.width = `${lerp(380, 430, mv)}px`;
+      core.style.height = `${lerp(96, 86, mv)}px`;
       core.style.boxShadow =
         `0 0 0 ${3 - 1.5 * mv}px var(--cr-blue), 0 0 ${40 * (1 - mv)}px ${6 * (1 - mv)}px color-mix(in srgb, var(--cr-blue) 70%, transparent)`;
       set(core, P(time, 4.75, 4.9) * (time < 6.62 ? 1 : 0), `scale(${time < 5.3 ? born : 1})`);
@@ -433,13 +432,13 @@ export function HeroAnimation({ t }: { t: Dictionary }) {
           ? `<strong>128</strong> ${esc(a.loads)}`
           : `<strong>${Math.round(lerp(128, 3, easeOut(cm)))}</strong> ${esc(cm >= 1 ? a.matches : a.loads)}`;
       const collapse = easeInOut(P(time, 8, 8.6));
-      let y = 124;
+      let y = 112;
       cards.forEach((c, i) => {
         const inP = i === 0 ? (time >= 6.6 ? 1 : 0) : easeOut(P(time, 6 + i * 0.12, 6.45 + i * 0.12));
         set(c.e, inP * (c.match ? 1 : 1 - collapse), `translateY(${(1 - inP) * 14}px) scaleY(${c.match ? 1 : Math.max(0.001, 1 - collapse)})`);
         c.e.style.top = `${y}px`;
         c.e.style.transformOrigin = "top";
-        y += 72 * (c.match ? 1 : 1 - collapse);
+        y += 94 * (c.match ? 1 : 1 - collapse);
         if (c.tag) c.tag.style.opacity = `${P(time, 8.6, 8.9)}`;
       });
 

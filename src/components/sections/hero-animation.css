@@ -198,11 +198,11 @@
 /* ---------- the one load card born from the swirl ---------- */
 .cr-hero .core {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  align-items: flex-start;
+  gap: 10px;
   border-radius: 14px;
   background: #fff;
-  padding: 0 16px;
+  padding: 10px 14px;
 }
 
 .cr-hero .glow {
@@ -314,7 +314,7 @@
 
 .cr-hero .count {
   position: absolute;
-  top: 98px;
+  top: 92px;
   left: 20px;
   font-size: 12px;
   font-weight: 600;
@@ -329,14 +329,13 @@
 .cr-hero .card {
   left: 20px;
   display: flex;
-  width: 500px;
-  height: 62px;
-  align-items: center;
-  gap: 12px;
+  width: 430px;
+  height: 86px;
+  gap: 10px;
   border: 1px solid var(--cr-line);
   border-radius: 12px;
   background: #fff;
-  padding: 0 14px;
+  padding: 9px 12px;
 }
 
 .cr-hero .card.hl {
@@ -344,57 +343,121 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--cr-blue) 18%, transparent);
 }
 
-.cr-hero .truck {
+/* When it went up, and the day it is wanted for: the two facts the app puts down the left. */
+.cr-hero .rail {
   display: flex;
   flex: none;
+  width: 32px;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: var(--cr-blue-soft);
-  color: var(--cr-blue);
-}
-
-.cr-hero .truck svg {
-  width: 21px;
-  height: 21px;
-}
-
-.cr-hero .route {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--cr-ink);
-}
-
-.cr-hero .meta {
-  margin-top: 2px;
-  font-size: 11.5px;
+  gap: 7px;
+  padding-top: 2px;
+  font-size: 9.5px;
+  line-height: 11px;
   color: var(--cr-muted);
 }
 
+.cr-hero .rail span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.cr-hero .rail svg {
+  width: 13px;
+  height: 13px;
+}
+
+.cr-hero .rail i {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.cr-hero .body {
+  min-width: 0;
+  flex: 1;
+}
+
+.cr-hero .head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* The route reads down, not across: two places, one under the other, joined by the line between. */
+.cr-hero .route p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--cr-ink);
+  white-space: nowrap;
+}
+
+.cr-hero .route svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  color: var(--cr-muted);
+}
+
+.cr-hero .link {
+  display: block;
+  margin-left: 6px;
+  width: 1px;
+  height: 8px;
+  background: #cbd5e1;
+}
+
+.cr-hero .pr {
+  flex: none;
+  text-align: right;
+}
+
 .cr-hero .price {
-  margin-left: auto;
   font-size: 15px;
+  line-height: 18px;
   font-weight: 800;
   color: var(--cr-ink);
   font-variant-numeric: tabular-nums;
 }
 
+.cr-hero .meta {
+  margin-top: 3px;
+  font-size: 10px;
+  line-height: 13px;
+  color: var(--cr-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cr-hero .co {
+  margin-top: 1px;
+  font-size: 10.5px;
+  line-height: 13px;
+  font-weight: 500;
+  color: var(--cr-blue);
+}
+
 .cr-hero .tag {
-  margin-left: 8px;
+  display: inline-block;
+  margin-top: 3px;
   border-radius: 6px;
   background: var(--cr-green-soft);
-  padding: 3px 7px;
-  font-size: 10px;
+  padding: 2px 6px;
+  font-size: 9.5px;
   font-weight: 700;
   color: var(--cr-green);
 }
 
 .cr-hero .map {
   top: 58px;
-  left: 540px;
-  width: 340px;
+  left: 470px;
+  width: 410px;
   height: 424px;
   overflow: hidden;
   border: 1px solid var(--cr-line);
@@ -416,10 +479,10 @@
 /* ---------- phone ---------- */
 .cr-hero .phone {
   top: 150px;
-  left: 738px;
-  width: 206px;
-  height: 420px;
-  border-radius: 32px;
+  left: 726px;
+  width: 218px;
+  height: 446px;
+  border-radius: 34px;
   background: #0f172a;
   padding: 9px;
   box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.7);
@@ -543,14 +606,14 @@
  */
 .cr-hero .push {
   position: absolute;
-  top: 150px;
-  right: 7px;
-  left: 7px;
+  top: 164px;
+  right: 6px;
+  left: 6px;
   border-radius: 22px;
   background: rgba(250, 250, 252, 0.86);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   backdrop-filter: blur(20px) saturate(180%);
-  padding: 10px 13px 12px;
+  padding: 10px 11px 11px;
   box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.45);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
   letter-spacing: -0.01em;
@@ -579,7 +642,7 @@
 
 .cr-hero .push-t {
   margin-top: 5px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   line-height: 1.2;
   color: #000;
@@ -587,7 +650,7 @@
 
 .cr-hero .push-b {
   margin-top: 1px;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.25;
   color: #1c1c1e;
 }
